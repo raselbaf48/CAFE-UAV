@@ -1,0 +1,5412 @@
+[
+  {
+    "id": "tx-others-10580-2026-09-1794131333173",
+    "created_at": "2026-11-08T09:48:53.173Z",
+    "createdAt": "2026-11-08T09:48:53.173Z",
+    "timestamp": 1794131333173,
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "memberName": "Flt Lt Farhan",
+    "rank": "Flt Lt",
+    "items": "T-Shirt",
+    "purpose": "T-Shirt",
+    "soldItems": [],
+    "amount": 500,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "OTHERS",
+    "batchExpenseId": "exp-others-1794131333173",
+    "paymentMethod": "Cash (Adjutant)",
+    "method": "Cash (Adjutant)",
+    "source": "Cash (Adjutant)",
+    "staffName": "Adjutant",
+    "cashDeductTarget": "PREV_MANAGER",
+    "isPrevManager": true
+  },
+  {
+    "id": "tx-others-10580-2026-09-1794131333174",
+    "created_at": "2026-11-08T09:48:53.173Z",
+    "createdAt": "2026-11-08T09:48:53.173Z",
+    "timestamp": 1794131333174,
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "memberName": "Flt Lt Farhan",
+    "rank": "Flt Lt",
+    "items": "Towel",
+    "purpose": "Towel",
+    "soldItems": [],
+    "amount": 60,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "OTHERS",
+    "batchExpenseId": "exp-others-1794131333173",
+    "paymentMethod": "Cash (Adjutant)",
+    "method": "Cash (Adjutant)",
+    "source": "Cash (Adjutant)",
+    "staffName": "Adjutant",
+    "cashDeductTarget": "PREV_MANAGER",
+    "isPrevManager": true
+  },
+  {
+    "id": "tx-others-10580-2026-09-1794131333175",
+    "created_at": "2026-11-08T09:48:53.173Z",
+    "createdAt": "2026-11-08T09:48:53.173Z",
+    "timestamp": 1794131333175,
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "memberName": "Flt Lt Farhan",
+    "rank": "Flt Lt",
+    "items": "Supply Items",
+    "purpose": "Supply Items",
+    "soldItems": [],
+    "amount": 240,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "OTHERS",
+    "batchExpenseId": "exp-others-1794131333173",
+    "paymentMethod": "Cash (Adjutant)",
+    "method": "Cash (Adjutant)",
+    "source": "Cash (Adjutant)",
+    "staffName": "Adjutant",
+    "cashDeductTarget": "PREV_MANAGER",
+    "isPrevManager": true
+  },
+  {
+    "id": "tx-others-10580-2026-09-1794131333176",
+    "created_at": "2026-11-08T09:48:53.173Z",
+    "createdAt": "2026-11-08T09:48:53.173Z",
+    "timestamp": 1794131333176,
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "memberName": "Flt Lt Farhan",
+    "rank": "Flt Lt",
+    "items": "Patch",
+    "purpose": "Patch",
+    "soldItems": [],
+    "amount": 320,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "OTHERS",
+    "batchExpenseId": "exp-others-1794131333173",
+    "paymentMethod": "Cash (Adjutant)",
+    "method": "Cash (Adjutant)",
+    "source": "Cash (Adjutant)",
+    "staffName": "Adjutant",
+    "cashDeductTarget": "PREV_MANAGER",
+    "isPrevManager": true
+  },
+  {
+    "id": "tx-unit_fund-10580-2026-09-1794131062218",
+    "created_at": "2026-11-08T09:44:22.220Z",
+    "createdAt": "2026-11-08T09:44:22.220Z",
+    "timestamp": 1794131062218,
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "memberName": "Flt Lt Farhan",
+    "rank": "Flt Lt",
+    "items": "Unit Fund Bill",
+    "purpose": "Unit Fund Bill",
+    "soldItems": [],
+    "amount": 300,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "UNIT_FUND",
+    "paymentMethod": "DUE",
+    "method": "DUE",
+    "source": "DUE"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-js99j",
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-2megs",
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ কফি (1), নরমাল বিস্কুট (2)",
+    "soldItems": [
+      {
+        "menuItemId": "02d2b676-3b4b-4e7d-9b58-477c53ede8ae",
+        "menuItemName": "দুধ কফি",
+        "price": 25,
+        "qty": 1,
+        "totalPrice": 25
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 2,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 35,
+    "totalAmount": 35,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-s4928",
+    "date": "30 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-gwk0d",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "লেবুর শরবত (1), চিকেন বিরিয়ানি (1), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 130,
+    "totalAmount": 130,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-bn48t",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), নরমাল বিস্কুট (3), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 49,
+    "totalAmount": 49,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-8ftpm",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-u4jlj",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), নরমাল বিস্কুট (3), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 49,
+    "totalAmount": 49,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-84mof",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-fqe7x",
+    "date": "29 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-xykc2",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (3)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 3,
+        "totalPrice": 45
+      }
+    ],
+    "amount": 45,
+    "totalAmount": 45,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-efhx0",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), ডিম পোচ (1), লেবুর শরবত (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      }
+    ],
+    "amount": 50,
+    "totalAmount": 50,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-wghvc",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), ডিম পোচ (1), লেবুর শরবত (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      }
+    ],
+    "amount": 50,
+    "totalAmount": 50,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791360103830-9855-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9855",
+    "bdNo": "9855",
+    "memberName": "Civilian Sanwar",
+    "rank": "Civilian",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 600,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791279268295-469153-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469153",
+    "bdNo": "469153",
+    "memberName": "Sgt Asad",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 917,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791265564414-468603-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/468603",
+    "bdNo": "468603",
+    "memberName": "Sgt Mobarak",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 969,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-476023-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/476023",
+    "bdNo": "476023",
+    "memberName": "LAC Rashed",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 70,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-475803-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/475803",
+    "bdNo": "475803",
+    "memberName": "LAC Tusar",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 10,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-475391-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/475391",
+    "bdNo": "475391",
+    "memberName": "LAC Zubayer",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 325,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-475296-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/475296",
+    "bdNo": "475296",
+    "memberName": "LAC Zakirul",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 394,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-475268-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/475268",
+    "bdNo": "475268",
+    "memberName": "LAC Nishad",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 2163,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474806-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474806",
+    "bdNo": "474806",
+    "memberName": "LAC Mehedi",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 153,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474758-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474758",
+    "bdNo": "474758",
+    "memberName": "LAC Hridoy",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 316,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474730-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474730",
+    "bdNo": "474730",
+    "memberName": "LAC Ashraful",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 390,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474608-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474608",
+    "bdNo": "474608",
+    "memberName": "LAC Joy",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 690,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474549-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474549",
+    "bdNo": "474549",
+    "memberName": "LAC Rakib",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 1002,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474455-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/474455",
+    "bdNo": "474455",
+    "memberName": "LAC Rasel",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 412,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-473856-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/473856",
+    "bdNo": "473856",
+    "memberName": "Cpl Akash",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 307,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-473673-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/473673",
+    "bdNo": "473673",
+    "memberName": "Cpl Shariful",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 539,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-473431-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/473431",
+    "bdNo": "473431",
+    "memberName": "Cpl Maraz",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 1322,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-472206-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/472206",
+    "bdNo": "472206",
+    "memberName": "Cpl Sajib",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 564,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-472026-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/472026",
+    "bdNo": "472026",
+    "memberName": "Cpl Koraishi",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 79,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471833-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/471833",
+    "bdNo": "471833",
+    "memberName": "Cpl Ahasan",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 810,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471467-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/471467",
+    "bdNo": "471467",
+    "memberName": "Cpl Omar",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 87,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471269-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/471269",
+    "bdNo": "471269",
+    "memberName": "Cpl Harun",
+    "rank": "Cpl",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 317,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471091-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/471091",
+    "bdNo": "471091",
+    "memberName": "Sgt Imran",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 714,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-470696-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/470696",
+    "bdNo": "470696",
+    "memberName": "SWO Mashiur",
+    "rank": "SWO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 958,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-470499-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/470499",
+    "bdNo": "470499",
+    "memberName": "Sgt Nahid",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 1119,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-470089-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/470089",
+    "bdNo": "470089",
+    "memberName": "Sgt Shohel",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 479,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-470076-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/470076",
+    "bdNo": "470076",
+    "memberName": "Sgt A. Gafur",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 10,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469965-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469965",
+    "bdNo": "469965",
+    "memberName": "Sgt Ripon",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 202,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469598-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469598",
+    "bdNo": "469598",
+    "memberName": "Sgt Mustakim",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 185,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469539-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469539",
+    "bdNo": "469539",
+    "memberName": "Sgt Shishir",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 219,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469412-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469412",
+    "bdNo": "469412",
+    "memberName": "Sgt Fokrul",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 729,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469153-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/469153",
+    "bdNo": "469153",
+    "memberName": "Sgt Asad",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 377,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-468991-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/468991",
+    "bdNo": "468991",
+    "memberName": "Sgt Mahid",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 40,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-468892-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/468892",
+    "bdNo": "468892",
+    "memberName": "Sgt Rubel",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 742,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-468582-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/468582",
+    "bdNo": "468582",
+    "memberName": "Sgt Riaz",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 565,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-467992-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/467992",
+    "bdNo": "467992",
+    "memberName": "Sgt Uzzal",
+    "rank": "Sgt",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 988,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-465722-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/465722",
+    "bdNo": "465722",
+    "memberName": "WO Shahin",
+    "rank": "WO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 230,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-465669-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/465669",
+    "bdNo": "465669",
+    "memberName": "WO A. Baten",
+    "rank": "WO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 415,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-465199-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/465199",
+    "bdNo": "465199",
+    "memberName": "WO Mojaffar",
+    "rank": "WO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 135,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-465170-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/465170",
+    "bdNo": "465170",
+    "memberName": "WO Jahid",
+    "rank": "WO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 325,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-464358-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "BD/464358",
+    "bdNo": "464358",
+    "memberName": "SWO Mostafa",
+    "rank": "SWO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 255,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-3-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-3",
+    "bdNo": "3",
+    "memberName": "Civ Akramul",
+    "rank": "Civ",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 442,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-2-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-2",
+    "bdNo": "2",
+    "memberName": "Civ Nur Nabi",
+    "rank": "Civ",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 70,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-18-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-18",
+    "bdNo": "18",
+    "memberName": "- Unit Guest",
+    "rank": "-",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 1119,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-17-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-17",
+    "bdNo": "17",
+    "memberName": "Wg Cdr Sonia",
+    "rank": "Wg Cdr",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 195,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-16-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-16",
+    "bdNo": "16",
+    "memberName": "WO Mizan",
+    "rank": "WO",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 30,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-15-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-15",
+    "bdNo": "15",
+    "memberName": "Flg Offr Musabbir",
+    "rank": "Flg Offr",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 308,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-14-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-14",
+    "bdNo": "14",
+    "memberName": "Wg Cdr Shohana",
+    "rank": "Wg Cdr",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 55,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-13-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-13",
+    "bdNo": "13",
+    "memberName": "Civ Sharif",
+    "rank": "Civ",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 233,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-12-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-12",
+    "bdNo": "12",
+    "memberName": "Civ Irfan",
+    "rank": "Civ",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 425,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-11-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-11",
+    "bdNo": "11",
+    "memberName": "LAC Nur Nobi",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 70,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-10-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10",
+    "bdNo": "10",
+    "memberName": "LAC Ashik",
+    "rank": "LAC",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 436,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-1-dueThis",
+    "date": "28 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-1",
+    "bdNo": "1",
+    "memberName": "Civ Tanvir",
+    "rank": "Civ",
+    "items": "ক্যান্টিন বিল (2026-09)",
+    "amount": 674,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-h7n7q",
+    "date": "27 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-8jiwn",
+    "date": "27 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-5ghj7",
+    "date": "27 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-vcca6",
+    "date": "27 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "গ্রিন টি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "da73d5ab-f0e9-4df1-b3bd-89ed86a1da4f",
+        "menuItemName": "গ্রিন টি",
+        "price": 8,
+        "qty": 1,
+        "totalPrice": 8
+      }
+    ],
+    "amount": 8,
+    "totalAmount": 8,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-pv1p0",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), ডিম পোচ (1), দুধ চা (1), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 52,
+    "totalAmount": 52,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-fsaso",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "লেবুর শরবত (2), চিকেন কারি (1), চিকেন হালিম (2), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 2,
+        "totalPrice": 100
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 340,
+    "totalAmount": 340,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-70ucm",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "পরোটা (1), ডিম পোচ (1), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 200,
+    "totalAmount": 200,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-v5jwx",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), ডিম পোচ (1), দুধ চা (2), নরমাল বিস্কুট (4), লেবুর শরবত (3), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 3,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 274,
+    "totalAmount": 274,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-r9dho",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ কফি (1), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "02d2b676-3b4b-4e7d-9b58-477c53ede8ae",
+        "menuItemName": "দুধ কফি",
+        "price": 25,
+        "qty": 1,
+        "totalPrice": 25
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 35,
+    "totalAmount": 35,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-tw52p",
+    "date": "24 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (1), ডিম ভাজি (1), ডিম পোচ (1), শার্মা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "dc82a6b4-6cea-4188-b6f1-7e176ec26cff",
+        "menuItemName": "শার্মা",
+        "price": 55,
+        "qty": 1,
+        "totalPrice": 55
+      }
+    ],
+    "amount": 103,
+    "totalAmount": 103,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-u23dh",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), লেবুর শরবত (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      }
+    ],
+    "amount": 44,
+    "totalAmount": 44,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-6b3nm",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "পরোটা (2), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-0oruh",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (2), লেবুর শরবত (1), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 90,
+    "totalAmount": 90,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-veyct",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 10,
+    "totalAmount": 10,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-bxho4",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (2), দুধ চা (3), নরমাল বিস্কুট (4), লেবুর শরবত (3), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 3,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 166,
+    "totalAmount": 166,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-xrzj8",
+    "date": "22 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (2), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-2xics",
+    "date": "21 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "দুধ চা (2), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 94,
+    "totalAmount": 94,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-x9q0u",
+    "date": "21 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), ডিম ভাজি (1), ডিম পোচ (1), দুধ চা (3), নরমাল বিস্কুট (4), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 114,
+    "totalAmount": 114,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-ru6tp",
+    "date": "21 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 22,
+    "totalAmount": 22,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-2plaz",
+    "date": "21 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-opgyf",
+    "date": "21 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "ডিম পোচ (1), দুধ চা (1), লেবুর শরবত (2), চিকেন পোলাও (1)",
+    "soldItems": [
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "b3785b27-f250-4000-85bf-3fbaf804cc63",
+        "menuItemName": "চিকেন পোলাও",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 117,
+    "totalAmount": 117,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-ly18v",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (2), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 2,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 92,
+    "totalAmount": 92,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-lxs35",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 22,
+    "totalAmount": 22,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-qdp4z",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-i3a9e",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-f1xsc",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), নরমাল বিস্কুট (8), লেবুর শরবত (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 8,
+        "totalPrice": 40
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 144,
+    "totalAmount": 144,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-661vu",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "নুডলস (1)",
+    "soldItems": [
+      {
+        "menuItemId": "5db26171-f6dc-4268-8d64-a5b53140e368",
+        "menuItemName": "নুডলস",
+        "price": 30,
+        "qty": 1,
+        "totalPrice": 30
+      }
+    ],
+    "amount": 30,
+    "totalAmount": 30,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-hay3w",
+    "date": "20 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "ডিম পোচ (1)",
+    "soldItems": [
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 15,
+    "totalAmount": 15,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-fgqn0",
+    "date": "19 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "চিকেন বিরিয়ানি (2)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 2,
+        "totalPrice": 140
+      }
+    ],
+    "amount": 140,
+    "totalAmount": 140,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-f2d3p",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (4), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 202,
+    "totalAmount": 202,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-7lt3p",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "নরমাল বিস্কুট (4), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 190,
+    "totalAmount": 190,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-nzfhw",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (4), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 202,
+    "totalAmount": 202,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-8l3yv",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (1), ডিম ভাজি (1), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 203,
+    "totalAmount": 203,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-6i5jd",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 182,
+    "totalAmount": 182,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-ntwd1",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (1), ডিম পোচ (2), পিজ্জা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 2,
+        "totalPrice": 170
+      }
+    ],
+    "amount": 215,
+    "totalAmount": 215,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-65gc9",
+    "date": "17 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (1), দুধ চা (2), নরমাল বিস্কুট (4), পিজ্জা (4)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "01f25dfb-fb9a-4c25-b52b-a29518ef92bb",
+        "menuItemName": "পিজ্জা",
+        "price": 85,
+        "qty": 4,
+        "totalPrice": 340
+      }
+    ],
+    "amount": 399,
+    "totalAmount": 399,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-pm9pw",
+    "date": "16 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), লেবুর শরবত (4)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 4,
+        "totalPrice": 40
+      }
+    ],
+    "amount": 52,
+    "totalAmount": 52,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-f1f3k",
+    "date": "16 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "দুধ চা (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 82,
+    "totalAmount": 82,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-29c82",
+    "date": "16 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "ডিম ভাজি (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 88,
+    "totalAmount": 88,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-u1je9",
+    "date": "16 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "ডিম ভাজি (1), ডিম পোচ (1), দুধ চা (3), নরমাল বিস্কুট (4), লেবুর শরবত (6), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 6,
+        "totalPrice": 60
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 219,
+    "totalAmount": 219,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-q60s3",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), কোল্ড কফি (1), লেবুর শরবত (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "c06d9508-2367-404d-b7ca-b5c9670a4b6c",
+        "menuItemName": "কোল্ড কফি",
+        "price": 40,
+        "qty": 1,
+        "totalPrice": 40
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      }
+    ],
+    "amount": 72,
+    "totalAmount": 72,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-wumap",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "দুধ চা (1), কোল্ড কফি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "c06d9508-2367-404d-b7ca-b5c9670a4b6c",
+        "menuItemName": "কোল্ড কফি",
+        "price": 40,
+        "qty": 1,
+        "totalPrice": 40
+      }
+    ],
+    "amount": 52,
+    "totalAmount": 52,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-cg6mc",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-bem4l",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "পরোটা (2), দুধ চা (1), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 92,
+    "totalAmount": 92,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-3h4se",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (4), দুধ চা (2), কোল্ড কফি (1), নরমাল বিস্কুট (4), লেবুর শরবত (2), চিকেন হালিম (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 4,
+        "totalPrice": 60
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "c06d9508-2367-404d-b7ca-b5c9670a4b6c",
+        "menuItemName": "কোল্ড কফি",
+        "price": 40,
+        "qty": 1,
+        "totalPrice": 40
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 2,
+        "totalPrice": 100
+      }
+    ],
+    "amount": 264,
+    "totalAmount": 264,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-37fkp",
+    "date": "15 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (5), ডিম পোচ (2), দুধ চা (3), চিকেন হালিম (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 5,
+        "totalPrice": 75
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 2,
+        "totalPrice": 100
+      }
+    ],
+    "amount": 241,
+    "totalAmount": 241,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-fzs9k",
+    "date": "14 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-qbivb",
+    "date": "14 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "পরোটা (2), দুধ চা (1), নরমাল বিস্কুট (3), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 107,
+    "totalAmount": 107,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-ghjzp",
+    "date": "14 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 27,
+    "totalAmount": 27,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-v0pz2",
+    "date": "14 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (2), দুধ চা (4), নরমাল বিস্কুট (8), লেবুর শরবত (1), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 4,
+        "totalPrice": 48
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 8,
+        "totalPrice": 40
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 178,
+    "totalAmount": 178,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-bpgus",
+    "date": "13 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 34,
+    "totalAmount": 34,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-9qj84",
+    "date": "13 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (2), লেবুর শরবত (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 104,
+    "totalAmount": 104,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-2vqxy",
+    "date": "13 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "দুধ চা (2), লেবুর শরবত (1), চিকেন বিরিয়ানি (1), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 154,
+    "totalAmount": 154,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-mmyim",
+    "date": "13 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (3), নরমাল বিস্কুট (4), লেবুর শরবত (2), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 146,
+    "totalAmount": 146,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-euvon",
+    "date": "13 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (1), ডিম পোচ (1), দুধ চা (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      }
+    ],
+    "amount": 54,
+    "totalAmount": 54,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-f7c20",
+    "date": "10 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-l8um3",
+    "date": "10 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-4demy",
+    "date": "10 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 27,
+    "totalAmount": 27,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-pzmx4",
+    "date": "10 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 1,
+        "totalPrice": 5
+      }
+    ],
+    "amount": 17,
+    "totalAmount": 17,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-9xge0",
+    "date": "10 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (3), নরমাল বিস্কুট (10), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 10,
+        "totalPrice": 50
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 96,
+    "totalAmount": 96,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-qowvx",
+    "date": "09 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-lm2mk",
+    "date": "09 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (4), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 102,
+    "totalAmount": 102,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-a0a07",
+    "date": "09 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-pk9b7",
+    "date": "09 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "দুধ চা (3), নরমাল বিস্কুট (5)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 5,
+        "totalPrice": 25
+      }
+    ],
+    "amount": 61,
+    "totalAmount": 61,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-hqabp",
+    "date": "09 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "ডিম ভাজি (1), দুধ চা (1), নরমাল বিস্কুট (4), লেবুর শরবত (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 130,
+    "totalAmount": 130,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-anw7h",
+    "date": "08 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "পরোটা (2), ডিম সিদ্ধ (2), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "4b63bf8e-cedb-4d4b-b25c-fd9451df7a49",
+        "menuItemName": "ডিম সিদ্ধ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 110,
+    "totalAmount": 110,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-4a68r",
+    "date": "08 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "পরোটা (2), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-33i0b",
+    "date": "08 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "পরোটা (2), ডিম পোচ (1), ডিম সিদ্ধ (1), চিকেন হালিম (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "4b63bf8e-cedb-4d4b-b25c-fd9451df7a49",
+        "menuItemName": "ডিম সিদ্ধ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 110,
+    "totalAmount": 110,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-rrmqj",
+    "date": "08 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (1), ডিম পোচ (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 30,
+    "totalAmount": 30,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-mjn8i",
+    "date": "08 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (6), ডিম সিদ্ধ (2), দুধ চা (1), নরমাল বিস্কুট (4), লেবুর শরবত (1), চিকেন হালিম (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 6,
+        "totalPrice": 90
+      },
+      {
+        "menuItemId": "4b63bf8e-cedb-4d4b-b25c-fd9451df7a49",
+        "menuItemName": "ডিম সিদ্ধ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "c6ca22ca-0a4a-4a2b-8b48-0d839d240e7b",
+        "menuItemName": "চিকেন হালিম",
+        "price": 50,
+        "qty": 2,
+        "totalPrice": 100
+      }
+    ],
+    "amount": 262,
+    "totalAmount": 262,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-oe75e",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "পরোটা (2), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-o6ab3",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (2), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 2,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 32,
+    "totalAmount": 32,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-rsee3",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "পরোটা (2), দুধ চা (1), নরমাল বিস্কুট (3), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 107,
+    "totalAmount": 107,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-nxfxx",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (2), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-4p5zl",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "পরোটা (2), দুধ চা (1), নরমাল বিস্কুট (1), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 1,
+        "totalPrice": 5
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 97,
+    "totalAmount": 97,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-sbtdp",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (2), দুধ চা (3), নরমাল বিস্কুট (6), লেবুর শরবত (2), চিকেন কারি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 6,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 2,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "5cc854fa-cdf0-43e9-a4cf-339f8a1dcbd3",
+        "menuItemName": "চিকেন কারি",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 166,
+    "totalAmount": 166,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-aezle",
+    "date": "07 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "ডিম পোচ (2), দুধ চা (2), রং চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0e5511c2-9014-4aeb-8e57-624d6994986a",
+        "menuItemName": "রং চা",
+        "price": 5,
+        "qty": 1,
+        "totalPrice": 5
+      }
+    ],
+    "amount": 59,
+    "totalAmount": 59,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-99w4f",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 82,
+    "totalAmount": 82,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-3b5a8",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "দুধ চা (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 82,
+    "totalAmount": 82,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-gbhgp",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 70,
+    "totalAmount": 70,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-fm7yv",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10394",
+    "bdNo": "10394",
+    "rank": "Flt Lt",
+    "memberName": "Hasib",
+    "items": "দুধ চা (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 82,
+    "totalAmount": 82,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-3czyd",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (2), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 100,
+    "totalAmount": 100,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-vp3r4",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), নরমাল বিস্কুট (4), লেবুর শরবত (1), চিকেন বিরিয়ানি (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 2,
+        "totalPrice": 140
+      }
+    ],
+    "amount": 194,
+    "totalAmount": 194,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-5lb85",
+    "date": "06 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (1), ডিম পোচ (1), চিকেন বিরিয়ানি (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "089a215f-20f3-47b2-983b-5a0a94cba18e",
+        "menuItemName": "চিকেন বিরিয়ানি",
+        "price": 70,
+        "qty": 1,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 100,
+    "totalAmount": 100,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-n0baf",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 15,
+    "totalAmount": 15,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-c7m7j",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      }
+    ],
+    "amount": 12,
+    "totalAmount": 12,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-xwcts",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10427",
+    "bdNo": "10427",
+    "rank": "Sqn Ldr",
+    "memberName": "Monawar",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 2,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 22,
+    "totalAmount": 22,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-xdfyw",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10394",
+    "bdNo": "10394",
+    "rank": "Flt Lt",
+    "memberName": "Hasib",
+    "items": "ডিম সিদ্ধ (1), দুধ চা (1), নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "4b63bf8e-cedb-4d4b-b25c-fd9451df7a49",
+        "menuItemName": "ডিম সিদ্ধ",
+        "price": 15,
+        "qty": 1,
+        "totalPrice": 15
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 42,
+    "totalAmount": 42,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-tk838",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "ডিম পোচ (2), দুধ চা (1), নরমাল বিস্কুট (4)",
+    "soldItems": [
+      {
+        "menuItemId": "1c0fd54a-2c76-4dd6-9a90-a69f158b3ce9",
+        "menuItemName": "ডিম পোচ",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      }
+    ],
+    "amount": 62,
+    "totalAmount": 62,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-bokob",
+    "date": "03 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (3), নরমাল বিস্কুট (8), লেবুর শরবত (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 3,
+        "totalPrice": 36
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 8,
+        "totalPrice": 40
+      },
+      {
+        "menuItemId": "3d86a07a-2c53-416a-abb6-52b0b448ca63",
+        "menuItemName": "লেবুর শরবত",
+        "price": 10,
+        "qty": 1,
+        "totalPrice": 10
+      }
+    ],
+    "amount": 86,
+    "totalAmount": 86,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-65gsg",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "দুধ চা (2), পাস্তা (ডিমসহ) (2)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "3dde1a4e-9b62-49a9-8b24-d758c2afc24a",
+        "menuItemName": "পাস্তা (ডিমসহ)",
+        "price": 35,
+        "qty": 2,
+        "totalPrice": 70
+      }
+    ],
+    "amount": 94,
+    "totalAmount": 94,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-0j7s9",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10580",
+    "bdNo": "10580",
+    "rank": "Flt Lt",
+    "memberName": "Farhan",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 27,
+    "totalAmount": 27,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-lxepn",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পাস্তা (ডিমসহ) (1)",
+    "soldItems": [
+      {
+        "menuItemId": "3dde1a4e-9b62-49a9-8b24-d758c2afc24a",
+        "menuItemName": "পাস্তা (ডিমসহ)",
+        "price": 35,
+        "qty": 1,
+        "totalPrice": 35
+      }
+    ],
+    "amount": 35,
+    "totalAmount": 35,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-fkfpm",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (4), পাস্তা (ডিমসহ) (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "3dde1a4e-9b62-49a9-8b24-d758c2afc24a",
+        "menuItemName": "পাস্তা (ডিমসহ)",
+        "price": 35,
+        "qty": 1,
+        "totalPrice": 35
+      }
+    ],
+    "amount": 67,
+    "totalAmount": 67,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-6odse",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10394",
+    "bdNo": "10394",
+    "rank": "Flt Lt",
+    "memberName": "Hasib",
+    "items": "দুধ চা (1), নরমাল বিস্কুট (3)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 3,
+        "totalPrice": 15
+      }
+    ],
+    "amount": 27,
+    "totalAmount": 27,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-ljh93",
+    "date": "02 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "দুধ চা (2), নরমাল বিস্কুট (7), পাস্তা (ডিমসহ) (1)",
+    "soldItems": [
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 7,
+        "totalPrice": 35
+      },
+      {
+        "menuItemId": "3dde1a4e-9b62-49a9-8b24-d758c2afc24a",
+        "menuItemName": "পাস্তা (ডিমসহ)",
+        "price": 35,
+        "qty": 1,
+        "totalPrice": 35
+      }
+    ],
+    "amount": 94,
+    "totalAmount": 94,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716923-t84xk",
+    "date": "01 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10554",
+    "bdNo": "10554",
+    "rank": "Flg Offr",
+    "memberName": "Sazid",
+    "items": "পরোটা (2), চিকেন অনিয়ন (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c5d4c577-81ab-43cf-88ca-d0e431661a2f",
+        "menuItemName": "চিকেন অনিয়ন",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 80,
+    "totalAmount": 80,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-uj2mr",
+    "date": "01 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9947",
+    "bdNo": "9947",
+    "rank": "Sqn Ldr",
+    "memberName": "Sabbir",
+    "items": "পরোটা (2), দুধ চা (2), নরমাল বিস্কুট (6), চিকেন অনিয়ন (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 6,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "c5d4c577-81ab-43cf-88ca-d0e431661a2f",
+        "menuItemName": "চিকেন অনিয়ন",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 134,
+    "totalAmount": 134,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716922-rqup7",
+    "date": "01 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-10649",
+    "bdNo": "10649",
+    "rank": "Flt Lt",
+    "memberName": "Ahsan",
+    "items": "পরোটা (3), ডিম ভাজি (1), চিকেন অনিয়ন (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 3,
+        "totalPrice": 45
+      },
+      {
+        "menuItemId": "2cb63ae0-6f65-48c7-92f5-77add415f5ea",
+        "menuItemName": "ডিম ভাজি",
+        "price": 18,
+        "qty": 1,
+        "totalPrice": 18
+      },
+      {
+        "menuItemId": "c5d4c577-81ab-43cf-88ca-d0e431661a2f",
+        "menuItemName": "চিকেন অনিয়ন",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 113,
+    "totalAmount": 113,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716921-e9jjv",
+    "date": "01 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9533",
+    "bdNo": "9533",
+    "rank": "Wg Cdr",
+    "memberName": "Farhan",
+    "items": "পরোটা (2), দুধ চা (1), নরমাল বিস্কুট (4), চিকেন অনিয়ন (1)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 2,
+        "totalPrice": 30
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 1,
+        "totalPrice": 12
+      },
+      {
+        "menuItemId": "0a1f36fc-aad0-4d45-a0d8-9222ca1ca07e",
+        "menuItemName": "নরমাল বিস্কুট",
+        "price": 5,
+        "qty": 4,
+        "totalPrice": 20
+      },
+      {
+        "menuItemId": "c5d4c577-81ab-43cf-88ca-d0e431661a2f",
+        "menuItemName": "চিকেন অনিয়ন",
+        "price": 50,
+        "qty": 1,
+        "totalPrice": 50
+      }
+    ],
+    "amount": 112,
+    "totalAmount": 112,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-sale-import-1791973716920-83p31",
+    "date": "01 Sep 26",
+    "monthKey": "2026-09",
+    "airman_id": "airman-9241",
+    "bdNo": "9241",
+    "rank": "Wg Cdr",
+    "memberName": "Aftab",
+    "items": "পরোটা (4), দুধ চা (2), চিকেন অনিয়ন (2)",
+    "soldItems": [
+      {
+        "menuItemId": "98b60d30-301c-49ea-9e99-7661e30fca39",
+        "menuItemName": "পরোটা",
+        "price": 15,
+        "qty": 4,
+        "totalPrice": 60
+      },
+      {
+        "menuItemId": "136e714f-1272-4723-a0a5-2048cb81e94f",
+        "menuItemName": "দুধ চা",
+        "price": 12,
+        "qty": 2,
+        "totalPrice": 24
+      },
+      {
+        "menuItemId": "c5d4c577-81ab-43cf-88ca-d0e431661a2f",
+        "menuItemName": "চিকেন অনিয়ন",
+        "price": 50,
+        "qty": 2,
+        "totalPrice": 100
+      }
+    ],
+    "amount": 184,
+    "totalAmount": 184,
+    "paymentMode": "DUE",
+    "type": "PURCHASE",
+    "status": "APPROVED",
+    "isImported": true,
+    "source": "POS_IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474806-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/474806",
+    "bdNo": "474806",
+    "memberName": "LAC Mehedi",
+    "rank": "LAC",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 266,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-474455-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/474455",
+    "bdNo": "474455",
+    "memberName": "LAC Rasel",
+    "rank": "LAC",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 622,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-473856-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/473856",
+    "bdNo": "473856",
+    "memberName": "Cpl Akash",
+    "rank": "Cpl",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 65,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471830-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/471830",
+    "bdNo": "471830",
+    "memberName": "Cpl Ismail",
+    "rank": "Cpl",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 186,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-471467-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/471467",
+    "bdNo": "471467",
+    "memberName": "Cpl Omar",
+    "rank": "Cpl",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 540,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-470076-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/470076",
+    "bdNo": "470076",
+    "memberName": "Sgt A. Gafur",
+    "rank": "Sgt",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 15,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-469965-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/469965",
+    "bdNo": "469965",
+    "memberName": "Sgt Ripon",
+    "rank": "Sgt",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 672,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-465917-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "BD/465917",
+    "bdNo": "465917",
+    "memberName": "WO Lutfar",
+    "rank": "WO",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 1335,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-13-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "airman-13",
+    "bdNo": "13",
+    "memberName": "Civ Sharif",
+    "rank": "Civ",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 332,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-1-dueLast",
+    "date": "28 Aug 26",
+    "monthKey": "2026-08",
+    "airman_id": "airman-1",
+    "bdNo": "1",
+    "memberName": "Civ Tanvir",
+    "rank": "Civ",
+    "items": "বকেয়া বিল (2026-08)",
+    "amount": 1018,
+    "type": "INITIAL_BILL",
+    "gateway": "DUE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT"
+  },
+  {
+    "id": "tx-import-BATCH-1791270591795-468892-adv",
+    "date": "25 Aug 26",
+    "monthKey": "2026-07",
+    "airman_id": "BD/468892",
+    "bdNo": "468892",
+    "memberName": "Sgt Rubel",
+    "rank": "Sgt",
+    "items": "অগ্রীম জমা / Advance (2026-07)",
+    "amount": 115,
+    "type": "BILL PAYMENT",
+    "gateway": "ADVANCE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT",
+    "billMonth": "2026-07"
+  },
+  {
+    "id": "tx-import-BATCH-1791265564414-469153-adv",
+    "date": "25 Aug 26",
+    "monthKey": "2026-07",
+    "airman_id": "BD/469153",
+    "bdNo": "469153",
+    "memberName": "Sgt Asad",
+    "rank": "Sgt",
+    "items": "অগ্রীম জমা / Advance (2026-07)",
+    "amount": 28,
+    "type": "BILL PAYMENT",
+    "gateway": "ADVANCE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT",
+    "billMonth": "2026-07"
+  },
+  {
+    "id": "tx-import-BATCH-1791265564414-468892-adv",
+    "date": "25 Aug 26",
+    "monthKey": "2026-07",
+    "airman_id": "BD/468892",
+    "bdNo": "468892",
+    "memberName": "Sgt Rubel",
+    "rank": "Sgt",
+    "items": "অগ্রীম জমা / Advance (2026-07)",
+    "amount": 115,
+    "type": "BILL PAYMENT",
+    "gateway": "ADVANCE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT",
+    "billMonth": "2026-07"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-475268-adv",
+    "date": "25 Aug 26",
+    "monthKey": "2026-07",
+    "airman_id": "BD/475268",
+    "bdNo": "475268",
+    "memberName": "LAC Nishad",
+    "rank": "LAC",
+    "items": "অগ্রীম জমা / Advance (2026-08)",
+    "amount": 700,
+    "type": "BILL PAYMENT",
+    "gateway": "ADVANCE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT",
+    "billMonth": "2026-07"
+  },
+  {
+    "id": "tx-import-BATCH-1791160058475-473431-adv",
+    "date": "25 Aug 26",
+    "monthKey": "2026-07",
+    "airman_id": "BD/473431",
+    "bdNo": "473431",
+    "memberName": "Cpl Maraz",
+    "rank": "Cpl",
+    "items": "অগ্রীম জমা / Advance (2026-08)",
+    "amount": 189,
+    "type": "BILL PAYMENT",
+    "gateway": "ADVANCE",
+    "billType": "CANTEEN",
+    "isImported": true,
+    "source": "IMPORT",
+    "billMonth": "2026-07"
+  }
+]
