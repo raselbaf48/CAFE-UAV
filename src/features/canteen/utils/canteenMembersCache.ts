@@ -3,6 +3,8 @@
  * Synchronous, zero-dependency local storage and memory cache.
  */
 
+import defaultCanteenMembersData from '../data/defaultCanteenMembers.json';
+
 let inMemoryMembersCache: any[] | null = null;
 
 export const CANTEEN_DELETED_MEMBERS_KEY = 'canteen_deleted_member_ids';
@@ -99,8 +101,11 @@ export function deduplicateCanteenMembers(members: any[]): any[] {
     const rank = String(m.Rank || m.rank || '').trim().toLowerCase();
     const surname = String(m.Surname || m.surname || m.Name || '').trim().toLowerCase();
 
-    // If Akramul #10226 is present, drop old ghost #3
+    // If Akramul #10226 is present, drop old ghost #3 and LAC Nur Nobi BD #11
     if (has10226Akramul && surname.includes('akramul') && (cleanBd === '3' || airmanId === 'airman-3')) {
+      continue;
+    }
+    if ((cleanBd === '11' || airmanId === 'airman-11') && surname.includes('nur nobi')) {
       continue;
     }
 
@@ -168,25 +173,40 @@ export function deduplicateCanteenMembers(members: any[]): any[] {
 
 /**
  * Returns cached members synchronously (0ms delay).
- * Checks memory first, then localStorage.
+ * Checks memory first, then localStorage, seamlessly merging with bundled 79-member seed if partial/empty.
  */
 export function getCanteenMembersCache(): any[] {
-  if (inMemoryMembersCache && inMemoryMembersCache.length > 0) {
+  if (inMemoryMembersCache && inMemoryMembersCache.length >= 70) {
     return deduplicateCanteenMembers(inMemoryMembersCache);
   }
-  if (typeof window === 'undefined') return [];
+  const bundledDefaults = Array.isArray(defaultCanteenMembersData) ? defaultCanteenMembersData : [];
+  if (typeof window === 'undefined') return deduplicateCanteenMembers(bundledDefaults);
   try {
     const raw = localStorage.getItem('canteen_members_cache');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const clean = deduplicateCanteenMembers(parsed);
-        inMemoryMembersCache = clean;
-        return clean;
+        const merged = parsed.length < 70
+          ? deduplicateCanteenMembers([...parsed, ...bundledDefaults])
+          : deduplicateCanteenMembers(parsed);
+        inMemoryMembersCache = merged;
+        if (parsed.length < 70 && merged.length >= 70) {
+          try {
+            localStorage.setItem('canteen_members_cache', JSON.stringify(merged));
+          } catch {}
+        }
+        return merged;
       }
     }
   } catch {}
-  return [];
+  const initialClean = deduplicateCanteenMembers(bundledDefaults);
+  inMemoryMembersCache = initialClean;
+  try {
+    if (initialClean.length > 0) {
+      localStorage.setItem('canteen_members_cache', JSON.stringify(initialClean));
+    }
+  } catch {}
+  return initialClean;
 }
 
 /**
@@ -194,7 +214,11 @@ export function getCanteenMembersCache(): any[] {
  */
 export function setCanteenMembersCache(members: any[]): void {
   if (!Array.isArray(members)) return;
-  const cleaned = deduplicateCanteenMembers(members);
+  const bundledDefaults = Array.isArray(defaultCanteenMembersData) ? defaultCanteenMembersData : [];
+  const baseList = members.length > 0 && members.length < 70
+    ? [...members, ...bundledDefaults]
+    : members;
+  const cleaned = deduplicateCanteenMembers(baseList);
   inMemoryMembersCache = cleaned;
   if (typeof window !== 'undefined') {
     try {

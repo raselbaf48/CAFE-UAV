@@ -95,8 +95,8 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
 
   const handleRankChange = (newRank: string) => {
     setRank(newRank);
-    const autoBn = newRank ? getMemberBanglaRank({ Rank: newRank }) : '';
-    setRankBn(autoBn || '');
+    const matchedBn = BAF_RANKS_WITH_BN.find(r => r.rank === newRank)?.bn || (newRank ? getMemberBanglaRank(newRank) : '');
+    setRankBn(newRank ? matchedBn : '');
   };
 
   const handleSurnameChange = (newSurname: string) => {
@@ -373,24 +373,84 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+          {/* Rank: English on Left, Bangla on Right */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="relative pt-1">
+              <div className="relative">
+                <select
+                  id="modal-member-rank-en"
+                  value={rank}
+                  onChange={(e) => handleRankChange(e.target.value)}
+                  className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 cursor-pointer transition-all"
+                >
+                  <option value="">Select Rank</option>
+                  {BAF_RANKS_WITH_BN.map(item => (
+                    <option key={item.rank} value={item.rank}>
+                      {item.rank === '-' ? '- (Without Rank)' : item.rank}
+                    </option>
+                  ))}
+                </select>
+                <label
+                  htmlFor="modal-member-rank-en"
+                  className="absolute left-3 top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 pointer-events-none transition-all duration-200 z-10"
+                >
+                  RANK (ENGLISH) <span className="text-rose-500">*</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="relative pt-1">
+              <div className="relative">
+                <input
+                  id="modal-member-rank-bn"
+                  type="text"
+                  placeholder=""
+                  value={rankBn}
+                  onChange={(e) => setRankBn(e.target.value)}
+                  className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                />
+                <label
+                  htmlFor="modal-member-rank-bn"
+                  className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                    rankBn.trim().length > 0
+                      ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                      : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                  }`}
+                >
+                  পদবি বাংলায় (RANK IN BN)
+                </label>
+              </div>
+            </div>
+          </div>
+
           {/* BD No */}
-          <div>
-            <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1">
-              BD No / সার্ভিস নম্বর <span className="text-rose-600 dark:text-rose-400">*</span>
-            </label>
-            <input
-              type="text"
-              inputMode="numeric"
-              placeholder="e.g. 474455 (শুধুমাত্র সংখ্যা)"
-              value={bdNo}
-              onChange={(e) => setBdNo(e.target.value.replace(/\D/g, ''))}
-              className={`w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3 py-2.5 text-xs font-mono font-bold border focus:outline-none focus:ring-2 ${
-                isDuplicateBd 
-                  ? 'border-rose-500/80 focus:ring-rose-500/30' 
-                  : 'border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500/30'
-              }`}
-            />
+          <div className="relative pt-1">
+            <div className="relative">
+              <input
+                id="modal-member-bd-no"
+                type="text"
+                inputMode="numeric"
+                placeholder=""
+                value={bdNo}
+                onChange={(e) => setBdNo(e.target.value.replace(/\D/g, ''))}
+                className={`peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-mono font-bold border focus:outline-none focus:ring-2 transition-all ${
+                  isDuplicateBd 
+                    ? 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/20' 
+                    : 'border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500/20'
+                }`}
+              />
+              <label
+                htmlFor="modal-member-bd-no"
+                className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                  bdNo.trim().length > 0
+                    ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 z-10'
+                    : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 peer-focus:z-10'
+                }`}
+              >
+                BD No / সার্ভিস নং <span className="text-rose-500">*</span>
+              </label>
+            </div>
             {isDuplicateBd && (
               <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400 mt-1">
                 ⚠️ এই BD নম্বর (#{cleanBd}) ইতিমধ্যে রয়েছে!
@@ -398,104 +458,106 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
             )}
           </div>
 
-          {/* Rank: English on Left, Bangla on Right */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1">
-                Rank / পদবি (English) <span className="text-rose-600 dark:text-rose-400">*</span>
-              </label>
-              <select
-                value={rank}
-                onChange={(e) => handleRankChange(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 cursor-pointer"
-              >
-                <option value="">-- পদবি নির্বাচন করুন (Select Rank) --</option>
-                {BAF_RANKS_WITH_BN.map(item => (
-                  <option key={item.rank} value={item.rank}>
-                    {item.rank === '-' ? '- (Without Rank)' : `${item.rank} — ${item.bn}`}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                পদবি বাংলায়
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. এলএসি, কর্পোরাল..."
-                value={rankBn}
-                onChange={(e) => setRankBn(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-              />
-            </div>
-          </div>
-
           {/* Name: Surname (EN) on Left, Bangla Name on Right */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1">
-                Surname / Name (EN) <span className="text-rose-600 dark:text-rose-400">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Jahid, Sonia..."
-                value={surname}
-                onChange={(e) => handleSurnameChange(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="relative pt-1">
+              <div className="relative">
+                <input
+                  id="modal-member-surname"
+                  type="text"
+                  placeholder=""
+                  value={surname}
+                  onChange={(e) => handleSurnameChange(e.target.value)}
+                  className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+                />
+                <label
+                  htmlFor="modal-member-surname"
+                  className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                    surname.trim().length > 0
+                      ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 z-10'
+                      : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 peer-focus:z-10'
+                  }`}
+                >
+                  SURNAME / NAME (EN) <span className="text-rose-500">*</span>
+                </label>
+              </div>
             </div>
 
-            <div>
-              <label className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                বাংলা নাম
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. জাহিদ, সোনিয়া..."
-                value={nameBn}
-                onChange={(e) => setNameBn(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-3 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-              />
+            <div className="relative pt-1">
+              <div className="relative">
+                <input
+                  id="modal-member-name-bn"
+                  type="text"
+                  placeholder=""
+                  value={nameBn}
+                  onChange={(e) => setNameBn(e.target.value)}
+                  className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                />
+                <label
+                  htmlFor="modal-member-name-bn"
+                  className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                    nameBn.trim().length > 0
+                      ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                      : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                  }`}
+                >
+                  বাংলা নাম (BANGLA NAME)
+                </label>
+              </div>
             </div>
           </div>
 
           {/* Contact (Optional) */}
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                Mobile / Contact (ঐচ্ছিক)
+          <div className="relative pt-1">
+            <div className="relative">
+              <input
+                id="modal-member-contact"
+                type="tel"
+                inputMode="numeric"
+                maxLength={11}
+                placeholder=""
+                value={contact}
+                onChange={(e) => setContact(e.target.value.replace(/\D/g, '').slice(0, 11))}
+                className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 pr-16 text-xs font-mono font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+              />
+              <label
+                htmlFor="modal-member-contact"
+                className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                  contact.trim().length > 0
+                    ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 z-10'
+                    : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 peer-focus:z-10'
+                }`}
+              >
+                CONTACT / মোবাইল নং (ঐচ্ছিক / OPTIONAL)
               </label>
-              {contact && (
-                <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                  {contact.length}/11 digits
-                </span>
-              )}
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500 dark:text-slate-400 pointer-events-none">
+                {contact ? `${contact.length}/11` : 'OPTIONAL'}
+              </span>
             </div>
-            <input
-              type="tel"
-              inputMode="numeric"
-              maxLength={11}
-              placeholder="e.g. 01712345678 (১১ ডিজিট)"
-              value={contact}
-              onChange={(e) => setContact(e.target.value.replace(/\D/g, '').slice(0, 11))}
-              className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3 py-2.5 text-xs font-mono font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
-            />
           </div>
 
           {/* Photo / DP URL (Optional) */}
-          <div>
-            <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1">
-              Photo URL / ছবি (ঐচ্ছিক)
-            </label>
-            <input
-              type="text"
-              placeholder="Image link / data URL..."
-              value={dp}
-              onChange={(e) => setDp(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
-            />
+          <div className="relative pt-1">
+            <div className="relative">
+              <input
+                id="modal-member-dp"
+                type="text"
+                placeholder=""
+                value={dp}
+                onChange={(e) => setDp(e.target.value)}
+                className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all"
+              />
+              <label
+                htmlFor="modal-member-dp"
+                className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                  dp.trim().length > 0
+                    ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 z-10'
+                    : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400 peer-focus:z-10'
+                }`}
+              >
+                PHOTO URL / ছবি (ঐচ্ছিক / OPTIONAL)
+              </label>
+            </div>
           </div>
 
           {/* Modal Actions */}

@@ -55,8 +55,8 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
   const cleanBdInitial = initialMember?.bdNo ? initialMember.bdNo.replace(/^BD\/?/i, '').trim() : '';
   const currentMgrBd = (canteenConfig.managerBdNo || '475268').replace(/^BD\/?/i, '').trim().toLowerCase();
   const isMasterManager = cleanBdInitial.toLowerCase() === '48456';
-  // ONLY Master ID 48456 directly enters Manager mode; all other users start in Customer mode
-  const isManager = isMasterManager;
+  // Master ID 48456 or a designated Manager who authenticated with PIN on Login Portal enters Manager mode
+  const isManager = isMasterManager || initialMember?.role === 'manager';
 
   const [activeTab, setActiveTab] = useState<string>(isManager ? 'manager_dashboard' : 'personal_portal');
 
@@ -152,6 +152,7 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
 
   // Cloud config synchronization & eager pre-warming on mount
   useEffect(() => {
+    document.title = 'CAFE UAV | Canteen Management';
     autoCheckInitialCleanSlate();
     const cleanupCloudSync = initCanteenCloudSync({ isLoginSync: true });
 

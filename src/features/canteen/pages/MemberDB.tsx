@@ -841,7 +841,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
   });
 
   const [members, setMembers] = useState<any[]>(() => {
-    if (globalMembersCache && globalMembersCache.length > 0) {
+    if (globalMembersCache && globalMembersCache.length >= 70) {
       return globalMembersCache;
     }
     const shared = getCanteenMembersCache();
@@ -849,16 +849,6 @@ export const MemberDB: React.FC<MemberDBProps> = ({
       globalMembersCache = shared;
       return shared;
     }
-    try {
-      const cached = localStorage.getItem('canteen_members_cache');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          globalMembersCache = parsed;
-          return parsed;
-        }
-      }
-    } catch {}
     return [];
   });
   const [loading, setLoading] = useState<boolean>(() => {
@@ -5006,48 +4996,6 @@ export const MemberDB: React.FC<MemberDBProps> = ({
           <button onClick={() => setPaymentDeleteSuccessMsg(null)} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-white p-1">
             <X className="w-3.5 h-3.5" />
           </button>
-        </div>
-      )}
-
-      {/* Cloud Quota and Data Recovery Alert Banner */}
-      {!isNoticeDismissed && members.length < 75 && (
-        <div className="p-3.5 bg-gradient-to-r from-amber-50 via-white to-amber-50 dark:from-amber-950/90 dark:via-slate-900 dark:to-amber-950/90 border border-amber-300 dark:border-amber-500/50 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md relative">
-          <div className="flex items-start sm:items-center space-x-3 pr-6 sm:pr-0">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0">
-              <AlertCircle className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-amber-900 dark:text-amber-200">
-                ক্লাউড ডাটাবেজ নোটিশ: আপনার ৭৮-৭৯ জন মেম্বার, ছবি (DP) ও সকল বিল Supabase ক্লাউডে সম্পূর্ণ সংরক্ষিত আছে।
-              </p>
-              <p className="text-[11px] text-amber-700 dark:text-amber-300/80 mt-0.5">
-                Supabase Egress Quota (HTTP 402) শেষ হওয়ায় সরাসরি সংযোগ সাময়িক স্থগিত। আপনি এক ক্লিকেই আনব্লক বা ডাটা রিকভার করতে পারেন।
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-end shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsRestoreModalOpen(true)}
-              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer shrink-0 flex items-center space-x-1.5 active:scale-95 transition-all"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-              <span>ডাটা আনব্লক / রিকভার করুন</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setIsNoticeDismissed(true);
-                try {
-                  sessionStorage.setItem('canteen_notice_dismissed', 'true');
-                } catch {}
-              }}
-              className="p-1.5 text-amber-600 dark:text-amber-400/80 hover:text-amber-900 dark:hover:text-white hover:bg-amber-100 dark:hover:bg-amber-900/50 rounded-lg transition-colors cursor-pointer"
-              title="নোটিশ বন্ধ করুন (Dismiss Notice)"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       )}
 

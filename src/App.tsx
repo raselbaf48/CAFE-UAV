@@ -109,6 +109,7 @@ export default function App() {
   const [standaloneView, setStandaloneView] = useState<'backup' | null>(null);
 
   useEffect(() => {
+    document.title = 'CAFE UAV | Canteen Management';
     const handleOpenStandalone = (e: any) => {
       if (e.detail === 'backup') {
         setStandaloneView(e.detail);

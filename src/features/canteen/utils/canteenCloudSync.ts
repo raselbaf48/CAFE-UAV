@@ -226,8 +226,8 @@ export const getCanteenCloudSyncStatus = (): CloudSyncStatus => syncStatus;
 // In-memory cache of the exact string representation last synced with the cloud
 const lastSyncedCloudHashes = new Map<string, string>();
 
-const SINGLE_USER_CANTEEN_BACKUP_MS = 5000; // 5 seconds trailing batch window (coalesces rapid edits)
-const MULTI_USER_CANTEEN_BACKUP_MS = 3500; // 3.5 seconds trailing debounce
+const SINGLE_USER_CANTEEN_BACKUP_MS = 2000; // 2 seconds trailing batch window (coalesces rapid edits)
+const MULTI_USER_CANTEEN_BACKUP_MS = 1500; // 1.5 seconds trailing debounce
 const MULTI_USER_POLL_TICKER_MS = 10000; // 10 seconds safety check ticker
 const CANTEEN_LAST_PULL_KEY = 'canteen_last_firebase_pull_at';
 const CANTEEN_MEMBERS_LAST_PULL_KEY = 'canteen_members_last_firebase_pull_at';
@@ -1404,7 +1404,10 @@ export async function pullAllCanteenDataFromCloud(options?: { isLoginSync?: bool
         if (!usedLocalFallback && !isFirestoreQuotaExceeded()) {
           const lastCanteenPullIso = typeof window !== 'undefined' ? localStorage.getItem(CANTEEN_LAST_PULL_KEY) || '' : '';
           const hasLocalCanteenCache = typeof window !== 'undefined' && Boolean(
-            localStorage.getItem('canteen_txs') || localStorage.getItem('canteen_menu_cache')
+            localStorage.getItem('canteen_txs') &&
+            localStorage.getItem('canteen_expenses') &&
+            localStorage.getItem('canteen_raw_inventory_items_v2') &&
+            localStorage.getItem('canteen_menu_cache')
           );
           const pendingQ = getPendingDeltaQueue();
           const hasCanteenPending = dirtyCanteenKeys.size > 0 || Object.keys(pendingQ.canteenData || {}).length > 0;
@@ -2052,11 +2055,18 @@ export async function syncCanteenMembersFromCloud(forceFull = false): Promise<vo
 
   try {
     const localCacheRaw = localStorage.getItem('canteen_members_cache');
-    const hasLocalCache = Boolean(localCacheRaw && localCacheRaw.length > 50);
+    let parsedLocalCount = 0;
+    try {
+      if (localCacheRaw) {
+        const parsed = JSON.parse(localCacheRaw);
+        if (Array.isArray(parsed)) parsedLocalCount = parsed.length;
+      }
+    } catch {}
+    const hasLocalCache = parsedLocalCount >= 70;
 
-    // If no local cache yet: download everything and warm up cache
+    // If no full local cache yet (< 70 members): download everything and warm up cache
     if (!hasLocalCache || forceFull) {
-      const data = await fetchCanteenMembersOnce(forceFull);
+      const data = await fetchCanteenMembersOnce(true);
       if (!data || data.length === 0) return;
 
       isApplyingMemberCloudPull = true;

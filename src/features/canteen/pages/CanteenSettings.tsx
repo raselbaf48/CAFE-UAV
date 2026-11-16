@@ -243,6 +243,14 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose }) => 
       badge: settings.name || 'CAFE UAV'
     },
     {
+      id: 'member_db',
+      label: 'Member Database',
+      description: 'Browse, search, edit member list, view dues, and manage members',
+      icon: <Users className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
+      color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+      badge: `${tableCounts.members} Members`
+    },
+    {
       id: 'display_lang',
       label: 'Item Display Language (প্রদর্শনের ভাষা)',
       description: 'Set whether Menu & Raw Inventory display item names in Bangla (বাংলা) or English',
@@ -269,22 +277,6 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose }) => 
       icon: <Store className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
       color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
       badge: `${dueShopsList.length} Shops`
-    },
-    {
-      id: 'member_db',
-      label: 'Member Database',
-      description: 'Browse, search, edit member list, view dues, and manage members',
-      icon: <Users className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />,
-      color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
-      badge: `${tableCounts.members} Members`
-    },
-    {
-      id: 'cloudsync',
-      label: 'Database Cloud Sync',
-      description: 'Real-time cloud backup, sync status, push/pull, and sync logs',
-      icon: <Cloud className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
-      color: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
-      badge: 'Local DB Active'
     }
   ];
 
@@ -393,8 +385,8 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose }) => 
       ) : (
         /* TOP VIEW 2: WHEN AN OPTION IS CLICKED, ONLY THAT OPTION COMES ON A SEPARATE PAGE ("Je option a click korbo sudhu oita alada page a asbe") */
         <div className="space-y-6">
-          {/* Subpage Top Bar with Back button */}
-          <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-3">
+          {/* Subpage Top Bar with Back button ONLY (no other option tabs shown at top) */}
+          <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center space-x-3 min-w-0">
                 <button
@@ -405,32 +397,11 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose }) => 
                   <ArrowLeft className="w-4 h-4 text-indigo-600 dark:text-indigo-400 group-hover:-translate-x-0.5 transition-transform" />
                   <span>Back</span>
                 </button>
-                <div className="h-6 w-px bg-slate-100 dark:bg-slate-800 shrink-0 hidden sm:block" />
+                <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 shrink-0 hidden sm:block" />
                 <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight truncate">
                   {sections.find(s => s.id === activeSection)?.label}
                 </h3>
               </div>
-            </div>
-
-            {/* Instant Option Switching Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pt-1 border-t border-slate-200 dark:border-slate-800/80">
-              {sections.map(s => {
-                const isCurrent = activeSection === s.id;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => handleSelectSection(s.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center space-x-1.5 ${
-                      isCurrent 
-                        ? 'bg-indigo-600 text-white shadow-sm ring-1 ring-indigo-400' 
-                        : 'bg-slate-100/90 dark:bg-slate-950/70 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
-                    }`}
-                  >
-                    <span>{s.label}</span>
-                  </button>
-                );
-              })}
             </div>
           </div>
 
@@ -1203,112 +1174,6 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose }) => 
           {activeSection === 'member_db' && (
             <div className="space-y-6">
               <CanteenMemberDB />
-            </div>
-          )}
-
-          {/* DEDICATED PAGE 4: DATABASE CLOUD SYNC */}
-          {activeSection === 'cloudsync' && (
-            <div className="space-y-6 animate-fadeIn max-w-md mx-auto">
-              <div className="flex flex-col items-center justify-center p-8 text-center bg-transparent">
-                <div className="w-16 h-16 rounded-full bg-indigo-50/80 dark:bg-[#1e2b4d] flex items-center justify-center mb-6">
-                  <Cloud className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Database Local Sync</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-8 max-w-sm">
-                  ক্যান্টিনের সমস্ত ডাটা লোকাল ডাটাবেসে সেভ বা রিলোড করুন।
-                </p>
-
-                {(isSyncingPush || isSyncingPull || syncStatusText) && syncProgress >= 0 && syncProgress <= 100 && (
-                  <div className="w-full mb-6 max-w-sm mx-auto">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">{syncStatusText || 'Processing...'}</span>
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{syncProgress}%</span>
-                    </div>
-                    <div className="w-full bg-white dark:bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-300 dark:border-slate-700">
-                      <div className="bg-gradient-to-r from-blue-500 to-indigo-500 h-2 rounded-full transition-all duration-300" style={{ width: `${syncProgress}%` }}></div>
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-4 w-full">
-                  <button 
-                    type="button"
-                    disabled={isSyncingPush || isSyncingPull}
-                    onClick={handlePushToCloud}
-                    className="relative group w-full overflow-hidden rounded-xl p-[1px] transition-all hover:shadow-[0_0_15px_-5px_rgba(59,130,246,0.3)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-600/40 to-indigo-600/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="relative flex flex-row items-center justify-center gap-2 w-full h-full bg-slate-50 dark:bg-[#1e293b] px-4 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700/50 transition-colors group-hover:bg-[#1e293b]/80">
-                      <Upload className={`w-4 h-4 text-blue-600 dark:text-blue-400 ${isSyncingPush ? 'animate-bounce' : ''}`} />
-                      <span className="text-sm font-medium tracking-wide text-slate-800 dark:text-slate-200 group-hover:text-white transition-colors">
-                        {isSyncingPush && syncProgress === 100 ? 'Success!' : isSyncingPush ? 'Uploading...' : 'Save to DB'}
-                      </span>
-                    </div>
-                  </button>
-
-                  <button 
-                    type="button"
-                    disabled={isSyncingPush || isSyncingPull}
-                    onClick={handlePullFromCloud}
-                    className="relative group w-full overflow-hidden rounded-xl p-[1px] transition-all hover:shadow-[0_0_15px_-5px_rgba(16,185,129,0.3)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-emerald-600/40 to-teal-600/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="relative flex flex-row items-center justify-center gap-2 w-full h-full bg-slate-50 dark:bg-[#1e293b] px-4 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700/50 transition-colors group-hover:bg-[#1e293b]/80">
-                      <Download className={`w-4 h-4 text-emerald-600 dark:text-emerald-400 ${isSyncingPull ? 'animate-bounce' : ''}`} />
-                      <span className="text-sm font-medium tracking-wide text-slate-800 dark:text-slate-200 group-hover:text-white transition-colors">
-                        {isSyncingPull && syncProgress === 100 ? 'Success!' : isSyncingPull ? 'Downloading...' : 'Reload from DB'}
-                      </span>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              {/* Cloud Sync Activity Logs - Exact style as Office Settings, ONLY Canteen logs */}
-              <div className="mt-8">
-                <div className="flex items-center justify-between mb-4 px-2">
-                  <h4 className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
-                    Recent Sync Logs
-                  </h4>
-                  {syncLogs.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={handleClearSyncLogs}
-                      className="text-[10px] font-bold text-slate-600 dark:text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer transition-colors"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Clear Logs</span>
-                    </button>
-                  )}
-                </div>
-
-                {syncLogs.length === 0 ? (
-                  <div className="text-center py-8 bg-slate-100/80 dark:bg-slate-800/30 rounded-2xl border border-slate-200 dark:border-slate-800">
-                    <p className="text-sm font-bold text-slate-500">No recent logs.</p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {syncLogs.map((log: any) => (
-                      <div key={log.id} className="p-4 bg-slate-50 dark:bg-[#1b2234] border border-slate-300 dark:border-slate-700/50 rounded-xl flex justify-between items-start">
-                        <div className="flex gap-3">
-                          <div className="pt-1.5 shrink-0">
-                            <div className={`w-2.5 h-2.5 rounded-full ${log.status === 'SUCCESS' ? 'bg-emerald-500' : 'bg-red-500'}`}></div>
-                          </div>
-                          <div>
-                            <p className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                              {log.type === 'PULL' ? 'Downloaded from Cloud' : 'Uploaded to Cloud'}
-                            </p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400">{log.message}</p>
-                          </div>
-                        </div>
-                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono text-right shrink-0 mt-1">
-                          {new Date(log.timestamp).toLocaleDateString()}<br/>
-                          {new Date(log.timestamp).toLocaleTimeString()}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
           )}
         </div>

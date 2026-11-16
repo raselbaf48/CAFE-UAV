@@ -1,26 +1,9 @@
 import {
-  collection,
-  deleteDoc,
-  doc,
-  enableNetwork,
-  getDoc,
-  getDocs,
-  getDocFromServer,
-  onSnapshot,
-  query,
-  setDoc,
-  where,
-  writeBatch,
-  increment,
-} from 'firebase/firestore';
-import {
   auth,
   db,
   firebaseConfig,
   isFirebaseConfigured,
   isFirestoreQuotaExceeded,
-  isFirestoreWebChannelDegraded,
-  setFirestoreWebChannelDegraded,
   isQuotaExceededError,
   setFirestoreQuotaExceeded,
   handleFirestoreError,
@@ -378,48 +361,25 @@ export async function probeFirebaseConnectionAndQuota(forceServerCheck = false):
   if (!forceServerCheck && isFirestoreQuotaExceeded()) {
     return { ok: false, quotaExceeded: true, errorMsg: 'Firestore daily quota exceeded' };
   }
-  if (isFirestoreWebChannelDegraded()) {
-    try {
-      const restOk = await probeFirestoreRestHealth(5000);
-      if (restOk.ok) {
-        if (isFirestoreQuotaExceeded()) setFirestoreQuotaExceeded(false);
-        return { ok: true, quotaExceeded: false };
-      }
-      if (restOk.quotaExceeded) {
-        setFirestoreQuotaExceeded(true, restOk.errorMsg || 'Quota exceeded');
-        return { ok: false, quotaExceeded: true, errorMsg: restOk.errorMsg };
-      }
-    } catch {}
-  }
   try {
-    await withFirestoreTimeout(getDocFromServer(doc(db, 'test', 'connection')), 6000, 'probe:connection');
-    setFirestoreWebChannelDegraded(false);
-    if (isFirestoreQuotaExceeded()) {
-      setFirestoreQuotaExceeded(false);
+    const restOk = await probeFirestoreRestHealth(6000);
+    if (restOk.ok) {
+      if (isFirestoreQuotaExceeded()) {
+        setFirestoreQuotaExceeded(false);
+      }
+      return { ok: true, quotaExceeded: false };
     }
-    return { ok: true, quotaExceeded: false };
+    if (restOk.quotaExceeded) {
+      setFirestoreQuotaExceeded(true, restOk.errorMsg || 'Quota exceeded');
+      return { ok: false, quotaExceeded: true, errorMsg: restOk.errorMsg };
+    }
+    return { ok: false, quotaExceeded: false, errorMsg: restOk.errorMsg };
   } catch (err: any) {
     const msg = err?.message || String(err);
     if (isQuotaExceededError(err)) {
       setFirestoreQuotaExceeded(true, msg);
       return { ok: false, quotaExceeded: true, errorMsg: msg };
     }
-    // Fallback to quick REST health check if SDK WebChannel/long-polling stalled
-    try {
-      const restOk = await probeFirestoreRestHealth(5000);
-      if (restOk.ok) {
-        setFirestoreWebChannelDegraded(true);
-        if (isFirestoreQuotaExceeded()) {
-          setFirestoreQuotaExceeded(false);
-        }
-        enableNetwork(db).catch(() => {});
-        return { ok: true, quotaExceeded: false };
-      }
-      if (restOk.quotaExceeded) {
-        setFirestoreQuotaExceeded(true, restOk.errorMsg || msg);
-        return { ok: false, quotaExceeded: true, errorMsg: restOk.errorMsg || msg };
-      }
-    } catch {}
     return { ok: false, quotaExceeded: false, errorMsg: msg };
   }
 }
@@ -478,6 +438,117 @@ function decodeFirestoreRestValue(val: any): any {
     return decodeFirestoreRestFields(val.mapValue?.fields);
   }
   return undefined;
+}
+
+function encodeFirestoreRestValue(val: any): Record<string, any> {
+  if (val === null || val === undefined) return { nullValue: null };
+  if (typeof val === 'boolean') return { booleanValue: val };
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return { integerValue: '0' };
+    if (Number.isInteger(val)) return { integerValue: String(val) };
+    return { doubleValue: val };
+  }
+  if (typeof val === 'string') return { stringValue: val };
+  if (Array.isArray(val)) {
+    return {
+      arrayValue: {
+        values: val.map((v) => encodeFirestoreRestValue(v === undefined ? null : v)),
+      },
+    };
+  }
+  if (typeof val === 'object') {
+    return {
+      mapValue: {
+        fields: encodeFirestoreRestFields(val),
+      },
+    };
+  }
+  return { stringValue: String(val) };
+}
+
+function encodeFirestoreRestFields(obj?: Record<string, any>): Record<string, any> {
+  const out: Record<string, any> = {};
+  if (!obj || typeof obj !== 'object') return out;
+  for (const [key, rawVal] of Object.entries(obj)) {
+    if (rawVal !== undefined) {
+      out[key] = encodeFirestoreRestValue(rawVal);
+    }
+  }
+  return out;
+}
+
+function buildRestWriteUpdateOp(collectionId: string, docId: string, data: Record<string, any>): Record<string, any> {
+  const docName = `projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/${collectionId}/${docId}`;
+  const fields = encodeFirestoreRestFields(data);
+  const fieldKeys = Object.keys(fields);
+  const validMaskKeys = fieldKeys.filter((k) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(k));
+  const writeOp: Record<string, any> = {
+    update: {
+      name: docName,
+      fields,
+    },
+  };
+  if (validMaskKeys.length > 0 && validMaskKeys.length === fieldKeys.length) {
+    writeOp.updateMask = { fieldPaths: validMaskKeys };
+  }
+  return writeOp;
+}
+
+async function commitRestWrites(writes: Record<string, any>[], timeoutMs = 15000, label = 'commit'): Promise<void> {
+  if (!isFirebaseConfigured || writes.length === 0 || typeof fetch !== 'function') return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new Error(`Device offline during ${label}`);
+  }
+  const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+    firebaseConfig.projectId
+  )}/databases/${encodeURIComponent(
+    firebaseConfig.firestoreDatabaseId
+  )}/documents:commit?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const headers = await getOptionalAuthHeaders();
+    const res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ writes }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => `HTTP ${res.status}`);
+      if (res.status === 429 || isQuotaExceededError(errText)) {
+        setFirestoreQuotaExceeded(true, errText);
+      }
+      throw new Error(`Firestore REST ${label} failed (${res.status}): ${errText.slice(0, 200)}`);
+    }
+  } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      throw new Error(`Firestore REST ${label} timeout after ${timeoutMs}ms`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function setSingleDocViaRest(
+  collectionId: string,
+  docId: string,
+  data: Record<string, any>,
+  timeoutMs = 10000
+): Promise<boolean> {
+  if (!isFirebaseConfigured || !db || !collectionId || !docId || isFirestoreQuotaExceeded()) return false;
+  try {
+    const writeOp = buildRestWriteUpdateOp(collectionId, docId, data);
+    await commitRestWrites([writeOp], timeoutMs, `set:${collectionId}/${docId}`);
+    return true;
+  } catch (err: any) {
+    if (isQuotaExceededError(err)) {
+      setFirestoreQuotaExceeded(true, err?.message);
+    }
+    return false;
+  }
 }
 
 function decodeFirestoreRestFields(fields?: Record<string, any>): Record<string, any> {
@@ -603,41 +674,57 @@ async function runQueryRestFallback(
   }
 }
 
+export async function fetchSingleDocViaRest(
+  collectionId: string,
+  docId: string,
+  timeoutMs = 8000
+): Promise<Record<string, any> | null> {
+  if (!isFirebaseConfigured || !collectionId || !docId || isFirestoreQuotaExceeded() || typeof fetch !== 'function') {
+    return null;
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      firebaseConfig.projectId
+    )}/databases/${encodeURIComponent(
+      firebaseConfig.firestoreDatabaseId
+    )}/documents/${encodeURIComponent(collectionId)}/${encodeURIComponent(docId)}?key=${encodeURIComponent(
+      firebaseConfig.apiKey
+    )}`;
+    const headers = await getOptionalAuthHeaders();
+    const res = await fetch(url, { method: 'GET', headers, signal: controller.signal });
+    if (res.ok) {
+      const docJson = await res.json();
+      if (docJson?.fields) {
+        return decodeFirestoreRestFields(docJson.fields);
+      }
+      return null;
+    }
+    if (res.status === 429) {
+      const errText = await res.text().catch(() => 'Quota exceeded');
+      setFirestoreQuotaExceeded(true, errText);
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function queryCollectionDocs(
   collectionId: string,
   sinceIso?: string,
-  sdkTimeoutMs = 10000,
+  _sdkTimeoutMs = 10000,
   restTimeoutMs = 15000
 ): Promise<any[]> {
   if (!isFirebaseConfigured || !db || isFirestoreQuotaExceeded()) return [];
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     throw new Error(`Device offline while querying ${collectionId}`);
   }
-  if (isFirestoreWebChannelDegraded()) {
-    return runQueryRestFallback(collectionId, sinceIso, restTimeoutMs);
-  }
-  try {
-    const colRef = collection(db, collectionId);
-    const q = sinceIso ? query(colRef, where('updatedAt', '>', sinceIso)) : colRef;
-    const snap = await withFirestoreTimeout(getDocs(q), sdkTimeoutMs, `list:${collectionId}`);
-    const list: any[] = [];
-    snap.forEach((docSnap) => {
-      list.push(docSnap.data());
-    });
-    return list;
-  } catch (err: any) {
-    if (isQuotaExceededError(err)) {
-      setFirestoreQuotaExceeded(true, err?.message);
-      throw err;
-    }
-    if (isPermissionDeniedError(err)) {
-      handleFirestoreError(err, OperationType.LIST, collectionId);
-    }
-    const restRows = await runQueryRestFallback(collectionId, sinceIso, restTimeoutMs);
-    setFirestoreWebChannelDegraded(true);
-    enableNetwork(db).catch(() => {});
-    return restRows;
-  }
+  return runQueryRestFallback(collectionId, sinceIso, restTimeoutMs);
 }
 
 async function commitSetOps(
@@ -648,7 +735,7 @@ async function commitSetOps(
   if (isFirestoreQuotaExceeded()) return 0;
 
   let written = 0;
-  const CHUNK_SIZE = 350;
+  const CHUNK_SIZE = 250;
   const chunks: Array<Array<{ path: string; docId: string; data: Record<string, any> }>> = [];
   for (let i = 0; i < ops.length; i += CHUNK_SIZE) {
     chunks.push(ops.slice(i, i + CHUNK_SIZE));
@@ -657,11 +744,8 @@ async function commitSetOps(
   const processChunk = async (chunk: Array<{ path: string; docId: string; data: Record<string, any> }>) => {
     if (isFirestoreQuotaExceeded()) return;
     try {
-      const batch = writeBatch(db);
-      for (const op of chunk) {
-        batch.set(doc(db, op.path, op.docId), op.data, { merge: true });
-      }
-      await withFirestoreTimeout(batch.commit(), 15000, `batch:${collectionLabel}`);
+      const writes = chunk.map((op) => buildRestWriteUpdateOp(op.path, op.docId, op.data));
+      await commitRestWrites(writes, 15000, `batch:${collectionLabel}`);
       written += chunk.length;
     } catch (err: any) {
       if (isQuotaExceededError(err)) {
@@ -673,39 +757,27 @@ async function commitSetOps(
       for (let j = 0; j < chunk.length; j += MINI_SIZE) {
         if (isFirestoreQuotaExceeded()) break;
         const mini = chunk.slice(j, j + MINI_SIZE);
-        const results = await Promise.allSettled(
-          mini.map((op) =>
-            withFirestoreTimeout(
-              setDoc(doc(db, op.path, op.docId), op.data, { merge: true }),
-              8000,
-              `setDoc:${op.path}/${op.docId}`
-            )
-          )
-        );
-        for (let k = 0; k < results.length; k++) {
-          const r = results[k];
-          if (r.status === 'fulfilled') {
-            written++;
-          } else {
-            const singleErr: any = r.reason;
-            if (isQuotaExceededError(singleErr)) {
-              setFirestoreQuotaExceeded(true, singleErr?.message);
-              throw singleErr;
-            }
-            if (!loggedOnce) {
-              loggedOnce = true;
-              console.warn(
-                `[FirebaseService] Failed writing ${mini[k].path}/${mini[k].docId}:`,
-                singleErr?.message || singleErr
-              );
-            }
+        try {
+          const miniWrites = mini.map((op) => buildRestWriteUpdateOp(op.path, op.docId, op.data));
+          await commitRestWrites(miniWrites, 10000, `mini:${collectionLabel}`);
+          written += mini.length;
+        } catch (singleErr: any) {
+          if (isQuotaExceededError(singleErr)) {
+            setFirestoreQuotaExceeded(true, singleErr?.message);
+            throw singleErr;
+          }
+          if (!loggedOnce) {
+            loggedOnce = true;
+            console.warn(
+              `[FirebaseService] Failed writing ${collectionLabel} mini-batch:`,
+              singleErr?.message || singleErr
+            );
           }
         }
       }
     }
   };
 
-  // Run up to 3 batches in parallel so bulk writes complete 3x faster
   const PARALLEL_BATCHES = 3;
   for (let b = 0; b < chunks.length; b += PARALLEL_BATCHES) {
     if (isFirestoreQuotaExceeded()) break;
@@ -742,26 +814,7 @@ async function fetchSyncManifestViaRest(): Promise<SyncManifest | null> {
 export async function fetchSyncManifestFromFirebase(): Promise<SyncManifest | null> {
   if (!isFirebaseConfigured || !db || isFirestoreQuotaExceeded()) return null;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
-  if (isFirestoreWebChannelDegraded()) {
-    return fetchSyncManifestViaRest();
-  }
-  try {
-    const snap = await withFirestoreTimeout(
-      getDoc(doc(db, 'system_meta', 'sync_manifest')),
-      6000,
-      'get:sync_manifest'
-    );
-    if (!snap.exists()) return null;
-    return snap.data() as SyncManifest;
-  } catch (err: any) {
-    if (isQuotaExceededError(err)) {
-      setFirestoreQuotaExceeded(true, err?.message);
-      return null;
-    }
-    const restManifest = await fetchSyncManifestViaRest();
-    if (restManifest) setFirestoreWebChannelDegraded(true);
-    return restManifest;
-  }
+  return fetchSyncManifestViaRest();
 }
 
 // -------------------- Sync Manifest --------------------
@@ -788,22 +841,19 @@ export async function publishSyncManifest(
     const safeCollections = changedCollections
       .filter((c) => typeof c === 'string' && c.trim().length > 0)
       .slice(0, 20);
-    await withFirestoreTimeout(
-      setDoc(
-        doc(db, 'system_meta', 'sync_manifest'),
-        {
-          id: 'sync_manifest',
-          revision: Date.now(),
-          updatedAt: nowIso,
-          updatedBySessionId: CLIENT_SESSION_ID.slice(0, 128),
-          updatedByBdNo: getCurrentBdNo() || 'system',
-          lastReason: clampStr(reason, 200) || 'delta_sync',
-          changedCollections: safeCollections,
-        },
-        { merge: true }
-      ),
-      8000,
-      'set:sync_manifest'
+    await setSingleDocViaRest(
+      'system_meta',
+      'sync_manifest',
+      {
+        id: 'sync_manifest',
+        revision: Date.now(),
+        updatedAt: nowIso,
+        updatedBySessionId: CLIENT_SESSION_ID.slice(0, 128),
+        updatedByBdNo: getCurrentBdNo() || 'system',
+        lastReason: clampStr(reason, 200) || 'delta_sync',
+        changedCollections: safeCollections,
+      },
+      8000
     );
   } catch (err: any) {
     if (isQuotaExceededError(err)) {
@@ -870,55 +920,7 @@ function ensureSharedManifestListener() {
   if (!isFirebaseConfigured || !db || isFirestoreQuotaExceeded()) return;
   if (manifestListeners.size === 0) return;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-  if (isFirestoreWebChannelDegraded()) {
-    startManifestRestPolling();
-    return;
-  }
-  if (sharedManifestUnsub) return;
-
-  let firstSnapshotReceived = false;
-  try {
-    sharedManifestWatchdog = setTimeout(() => {
-      if (!firstSnapshotReceived && sharedManifestUnsub) {
-        setFirestoreWebChannelDegraded(true);
-        detachSharedManifestSnapshot();
-        startManifestRestPolling();
-      }
-    }, 7500);
-
-    sharedManifestUnsub = onSnapshot(
-      doc(db, 'system_meta', 'sync_manifest'),
-      (snap) => {
-        firstSnapshotReceived = true;
-        if (sharedManifestWatchdog) {
-          clearTimeout(sharedManifestWatchdog);
-          sharedManifestWatchdog = null;
-        }
-        stopManifestRestPolling();
-        setFirestoreWebChannelDegraded(false);
-        if (!snap.exists()) return;
-        const data = snap.data() as SyncManifest;
-        if (data && data.updatedAt) {
-          latestManifestSnapshot = data;
-          manifestListeners.forEach((cb) => {
-            try {
-              cb(data);
-            } catch {}
-          });
-        }
-      },
-      (err) => {
-        if (isQuotaExceededError(err)) {
-          setFirestoreQuotaExceeded(true, err?.message);
-        }
-        detachSharedManifestSnapshot();
-        if (!isFirestoreQuotaExceeded() && manifestListeners.size > 0) {
-          setFirestoreWebChannelDegraded(true);
-          startManifestRestPolling();
-        }
-      }
-    );
-  } catch {}
+  startManifestRestPolling();
 }
 
 export function subscribeToSyncManifest(
@@ -939,9 +941,7 @@ export function subscribeToSyncManifest(
     sharedManifestOnlineBound = true;
     window.addEventListener('online', () => {
       if (manifestListeners.size > 0) {
-        setFirestoreWebChannelDegraded(false);
         stopManifestRestPolling();
-        if (db) enableNetwork(db).catch(() => {});
         ensureSharedManifestListener();
       }
     });
@@ -1346,32 +1346,17 @@ export async function deleteCanteenMembersFromFirebase(memberDocIds: string[]): 
   const uniqueIds = Array.from(new Set(memberDocIds.map((id) => sanitizeDocId(id)).filter(Boolean)));
   if (uniqueIds.length === 0) return 0;
 
-  let deleted = 0;
   try {
-    const batch = writeBatch(db);
-    uniqueIds.forEach((docId) => {
-      batch.delete(doc(db, 'canteen_members', docId));
-    });
-    await withFirestoreTimeout(batch.commit(), 10000, 'deleteBatch:canteen_members');
+    const writes = uniqueIds.map((docId) => ({
+      delete: `projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/canteen_members/${docId}`,
+    }));
+    await commitRestWrites(writes, 10000, 'deleteBatch:canteen_members');
     return uniqueIds.length;
   } catch (err: any) {
     if (isQuotaExceededError(err)) {
       setFirestoreQuotaExceeded(true, err?.message || 'Quota exceeded deleting canteen member');
-      return 0;
     }
-    for (const docId of uniqueIds) {
-      if (isFirestoreQuotaExceeded()) break;
-      try {
-        await withFirestoreTimeout(deleteDoc(doc(db, 'canteen_members', docId)), 6000, `delete:canteen_members/${docId}`);
-        deleted++;
-      } catch (singleErr: any) {
-        if (isQuotaExceededError(singleErr)) {
-          setFirestoreQuotaExceeded(true, singleErr?.message);
-          break;
-        }
-      }
-    }
-    return deleted;
+    return 0;
   }
 }
 
@@ -1393,30 +1378,17 @@ export async function pushCanteenDataKeyToFirebase(
   if (isFirestoreQuotaExceeded()) return false;
   const docId = sanitizeDocId(docKey);
   const nowIso = toIsoString(updatedAt || new Date().toISOString());
-  try {
-    await withFirestoreTimeout(
-      setDoc(
-        doc(db, 'canteen_data', docId),
-        {
-          docKey: clampStr(docKey, 128) || docId,
-          value: encodeNativeSettingValue(value),
-          updatedAt: nowIso,
-          updatedBy: clampStr(getCurrentBdNo() || 'canteen_user', 128) || 'canteen_user',
-        },
-        { merge: true }
-      ),
-      10000,
-      `set:canteen_data/${docKey}`
-    );
-    return true;
-  } catch (err: any) {
-    if (isQuotaExceededError(err)) {
-      setFirestoreQuotaExceeded(true, err?.message);
-      return false;
-    }
-    console.warn(`[FirebaseService] Failed pushing canteen_data/${docKey}:`, err?.message);
-    return false;
-  }
+  return setSingleDocViaRest(
+    'canteen_data',
+    docId,
+    {
+      docKey: clampStr(docKey, 128) || docId,
+      value: encodeNativeSettingValue(value),
+      updatedAt: nowIso,
+      updatedBy: clampStr(getCurrentBdNo() || 'canteen_user', 128) || 'canteen_user',
+    },
+    10000
+  );
 }
 
 export async function fetchCanteenDataFromFirebase(
@@ -1439,21 +1411,8 @@ export async function fetchCanteenDataFromFirebase(
 
 export async function fetchSingleCanteenDocFromFirebase(docKey: string): Promise<any | null> {
   if (!isFirebaseConfigured || !db || !docKey || isFirestoreQuotaExceeded()) return null;
-  try {
-    const snap = await withFirestoreTimeout(
-      getDoc(doc(db, 'canteen_data', sanitizeDocId(docKey))),
-      8000,
-      `get:canteen_data/${docKey}`
-    );
-    if (!snap.exists()) return null;
-    const d = snap.data() as any;
-    return d?.value ?? null;
-  } catch (err: any) {
-    if (isQuotaExceededError(err)) {
-      setFirestoreQuotaExceeded(true, err?.message);
-    }
-    return null;
-  }
+  const d = await fetchSingleDocViaRest('canteen_data', sanitizeDocId(docKey), 8000);
+  return d?.value ?? null;
 }
 
 // -------------------- 8. FULL MIGRATION TO FIREBASE --------------------

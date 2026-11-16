@@ -1,6 +1,5 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db, isFirebaseConfigured, isFirestoreQuotaExceeded, isQuotaExceededError, setFirestoreQuotaExceeded } from '../firebase';
-import { fetchUserProfilesFromFirebase, fetchCanteenMembersFromFirebase } from '../services/firebaseFirestoreService';
+import { fetchUserProfilesFromFirebase, fetchCanteenMembersFromFirebase, fetchSingleDocViaRest, setSingleDocViaRest } from '../services/firebaseFirestoreService';
 import { localDb } from '../services/localDatabase';
 import { logUserLogin, updatePresence } from '../services/presenceService';
 import { Airman, DetailedUserLogin, UserLoginRole, UserLoginStatus } from '../types';
@@ -856,12 +855,10 @@ export const recordLoginLog = async (airman: Airman, role: string = 'USER'): Pro
     if (isFirebaseConfigured && db && !isFirestoreQuotaExceeded()) {
       (async () => {
         try {
-          const histRef = doc(db, 'app_settings', 'baf_user_login_history');
           let cloudLogs: UserLoginLog[] = [];
           try {
-            const snap = await getDoc(histRef);
-            if (snap.exists()) {
-              const d = snap.data() as any;
+            const d = await fetchSingleDocViaRest('app_settings', 'baf_user_login_history', 6000);
+            if (d) {
               if (Array.isArray(d?.value)) {
                 cloudLogs = d.value;
               } else if (typeof d?.value === 'string') {
@@ -889,15 +886,16 @@ export const recordLoginLog = async (airman: Airman, role: string = 'USER'): Pro
             window.dispatchEvent(new CustomEvent('baf_login_history_updated', { detail: merged }));
           }
 
-          await setDoc(
-            histRef,
+          await setSingleDocViaRest(
+            'app_settings',
+            'baf_user_login_history',
             {
               settingKey: 'baf_user_login_history',
               value: merged,
               updatedAt: nowIso,
               updatedBy: cleanBd || 'user',
             },
-            { merge: true }
+            8000
           );
         } catch (fbErr: any) {
           if (isQuotaExceededError(fbErr)) {
@@ -923,20 +921,17 @@ export const clearLoginHistory = async (): Promise<void> => {
     }
     if (isFirebaseConfigured && db && !isFirestoreQuotaExceeded()) {
       const nowIso = new Date().toISOString();
-      await setDoc(
-        doc(db, 'app_settings', 'baf_user_login_history'),
+      await setSingleDocViaRest(
+        'app_settings',
+        'baf_user_login_history',
         {
           settingKey: 'baf_user_login_history',
           value: [],
           updatedAt: nowIso,
           updatedBy: 'admin',
         },
-        { merge: true }
-      ).catch((fbErr: any) => {
-        if (isQuotaExceededError(fbErr)) {
-          setFirestoreQuotaExceeded(true, fbErr?.message);
-        }
-      });
+        8000
+      );
     }
   } catch (e) {
     console.error('Failed to clear login history locally:', e);

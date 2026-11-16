@@ -8,15 +8,6 @@ import {
   User as FirebaseUserType,
   Auth,
 } from 'firebase/auth';
-import {
-  getFirestore,
-  initializeFirestore,
-  enableNetwork,
-  setLogLevel,
-  doc,
-  getDocFromServer,
-  Firestore,
-} from 'firebase/firestore';
 import firebaseConfigData from '../firebase-applet-config.json';
 
 export const firebaseConfig = firebaseConfigData;
@@ -29,26 +20,11 @@ export const isFirebaseConfigured = Boolean(
 );
 
 let appInstance: FirebaseApp | null = null;
-let dbInstance: Firestore | null = null;
 let authInstance: Auth | null = null;
 
 if (isFirebaseConfigured) {
   try {
-    setLogLevel('silent');
     appInstance = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-    try {
-      dbInstance = initializeFirestore(
-        appInstance,
-        {
-          experimentalAutoDetectLongPolling: true,
-          useFetchStreams: true,
-          ignoreUndefinedProperties: true,
-        } as any,
-        firebaseConfig.firestoreDatabaseId
-      );
-    } catch {
-      dbInstance = getFirestore(appInstance, firebaseConfig.firestoreDatabaseId);
-    }
     authInstance = getAuth(appInstance);
   } catch (err) {
     console.warn('[Firebase] Initialization notice:', err);
@@ -56,7 +32,12 @@ if (isFirebaseConfigured) {
 }
 
 export const app = appInstance as FirebaseApp;
-export const db = dbInstance as Firestore;
+export const db = isFirebaseConfigured
+  ? ({
+      projectId: firebaseConfig.projectId,
+      databaseId: firebaseConfig.firestoreDatabaseId || '(default)',
+    } as any)
+  : (null as any);
 export const auth = authInstance as Auth;
 export const googleAuthProvider = new GoogleAuthProvider();
 
@@ -290,58 +271,34 @@ if (typeof window !== 'undefined') {
 }
 
 export async function testConnection(): Promise<boolean> {
-  if (!isFirebaseConfigured || !dbInstance || isFirestoreQuotaExceeded()) return false;
+  if (!isFirebaseConfigured || !db || isFirestoreQuotaExceeded()) return false;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  if (typeof fetch !== 'function') return false;
+  const controller = new AbortController();
+  const restTimer = setTimeout(() => controller.abort(), 5000);
   try {
-    await Promise.race([
-      getDocFromServer(doc(dbInstance, 'test', 'connection')),
-      new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Firestore connection test timeout after 6500ms')), 6500);
-      }),
-    ]);
-    setFirestoreWebChannelDegraded(false);
-    if (isFirestoreQuotaExceeded()) {
-      setFirestoreQuotaExceeded(false);
+    const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      firebaseConfig.projectId
+    )}/databases/${encodeURIComponent(
+      firebaseConfig.firestoreDatabaseId
+    )}/documents/system_meta/sync_manifest?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+    const res = await fetch(restUrl, { method: 'GET', signal: controller.signal });
+    if (res.ok || res.status === 404) {
+      if (isFirestoreQuotaExceeded()) {
+        setFirestoreQuotaExceeded(false);
+      }
+      return true;
     }
-    return true;
-  } catch (error) {
-    if (isQuotaExceededError(error)) {
-      const msg = error instanceof Error ? error.message : String(error);
-      setFirestoreQuotaExceeded(true, msg);
+    if (res.status === 429) {
+      const text = await res.text().catch(() => 'Quota exceeded');
+      setFirestoreQuotaExceeded(true, text);
       return false;
     }
-    // Check HTTPS REST reachability; if REST works while WebChannel stalled, route queries directly via REST
-    if (typeof fetch === 'function') {
-      const controller = new AbortController();
-      const restTimer = setTimeout(() => controller.abort(), 5000);
-      try {
-        const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
-          firebaseConfig.projectId
-        )}/databases/${encodeURIComponent(
-          firebaseConfig.firestoreDatabaseId
-        )}/documents/test/connection?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
-        const res = await fetch(restUrl, { method: 'GET', signal: controller.signal });
-        if (res.ok || res.status === 404) {
-          setFirestoreWebChannelDegraded(true);
-          enableNetwork(dbInstance).catch(() => {});
-          return true;
-        }
-        if (res.status === 429) {
-          const text = await res.text().catch(() => 'Quota exceeded');
-          setFirestoreQuotaExceeded(true, text);
-          return false;
-        }
-      } catch {} finally {
-        clearTimeout(restTimer);
-      }
-    }
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn('Firestore connection check: client offline.');
-    }
+    return false;
+  } catch {
     return false;
   } finally {
-    if (timer !== undefined) clearTimeout(timer);
+    clearTimeout(restTimer);
   }
 }
 

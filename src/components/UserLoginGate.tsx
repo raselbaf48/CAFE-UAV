@@ -334,7 +334,6 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
       const currentMgrBd = (cfg.managerBdNo || '').replace(/^BD\/?/i, '').replace(/\D/g, '').trim().toLowerCase();
       const isMasterManager = cleanLower === '48456' || cleanDigits === '48456';
       const isCurrentManager = Boolean(currentMgrBd && (cleanLower === currentMgrBd || cleanDigits === currentMgrBd));
-      const isManager = isMasterManager; // ONLY Master ID 48456 gets direct manager mode
 
       // 1. Search Canteen Members Cache first (Primary source of truth for Canteen Member DB)
       const canteenList = getCanteenMembersCache();
@@ -344,6 +343,28 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
         const mBdRaw = String(m['BD No'] || m.bdNo || '').replace(/^BD\/?/i, '').trim().toLowerCase();
         return (cleanDigits && mBd === cleanDigits) || mBdRaw === cleanLower || mAid === cleanLower;
       });
+
+      const isRoleManager = String(matchedCanteenMember?.Role || matchedCanteenMember?.role || '').trim().toLowerCase() === 'manager';
+      const isDesignatedManagerLogin = isMasterManager || isCurrentManager || isRoleManager;
+
+      if (isDesignatedManagerLogin) {
+        const enteredPin = passwordInput.trim();
+        if (!enteredPin) {
+          setErrorMsg('ম্যানেজার লগইনের জন্য অনুগ্রহ করে PIN দিন (Please enter Manager PIN).');
+          return;
+        }
+        const expectedMgrKey = String(cfg.password || '1111').trim();
+        const isPinValid =
+          enteredPin === expectedMgrKey ||
+          (isMasterManager && (enteredPin === '1124' || enteredPin === '48456' || enteredPin === '1111'));
+        if (!isPinValid) {
+          setErrorMsg('ভুল ম্যানেজার পিন! সঠিক PIN প্রদান করুন (Invalid Manager PIN).');
+          setPasswordInput('');
+          return;
+        }
+      }
+
+      const isManager = isDesignatedManagerLogin;
 
       // 2. Search local single-member cache
       let localMemberData: any = null;
@@ -797,6 +818,21 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
                 {(() => {
                   const isUserIdFloating = isUserIdFocused || bdInput.trim().length > 0;
                   const isPinFloating = isPasswordFocused || passwordInput.trim().length > 0;
+                  const cleanTypedDigits = bdInput.replace(/\D/g, '').trim().toLowerCase();
+                  const currentCfg = getCanteenConfig();
+                  const activeMgrDigits = String(currentCfg?.managerBdNo || canteenConfig?.managerBdNo || '471467').replace(/\D/g, '').trim().toLowerCase();
+                  const isCanteenManagerTyped = Boolean(
+                    cleanTypedDigits && (
+                      cleanTypedDigits === '48456' ||
+                      (activeMgrDigits && cleanTypedDigits === activeMgrDigits) ||
+                      getCanteenMembersCache().some((m: any) => {
+                        const mBd = String(m['BD No'] || m.bdNo || '').replace(/\D/g, '').toLowerCase();
+                        const mRole = String(m.Role || m.role || '').trim().toLowerCase();
+                        return mBd === cleanTypedDigits && mRole === 'manager';
+                      })
+                    )
+                  );
+                  const shouldShowPinBox = activeTab !== 'Canteen' || isCanteenManagerTyped;
 
                   return (
                     <>
@@ -922,8 +958,8 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
                         )}
                       </div>
 
-                      {activeTab !== 'Canteen' && (
-                        <div className="text-left relative pt-1">
+                      {shouldShowPinBox && (
+                        <div className="text-left relative pt-1 animate-fadeIn">
                           <div className="relative">
                             <input
                               id="login-pin"

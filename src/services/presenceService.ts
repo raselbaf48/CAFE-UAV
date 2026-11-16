@@ -1,20 +1,12 @@
 import {
-  collection,
-  doc,
-  onSnapshot,
-  setDoc,
-  getDoc,
-} from 'firebase/firestore';
-import {
   db,
   isFirebaseConfigured,
   isFirestoreQuotaExceeded,
-  isFirestoreWebChannelDegraded,
-  setFirestoreWebChannelDegraded,
   isQuotaExceededError,
   setFirestoreQuotaExceeded,
   CLIENT_SESSION_ID,
 } from '../firebase';
+import { fetchSingleDocViaRest } from './firebaseFirestoreService';
 import { Rank, FlightName } from '../types';
 
 export interface UserPresence {
@@ -301,19 +293,9 @@ export const refreshLoginHistoryFromCloud = async (): Promise<any[]> => {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return local;
   }
-  if (isFirestoreWebChannelDegraded()) {
-    return local;
-  }
-  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const snap = await Promise.race([
-      getDoc(doc(db, 'app_settings', 'baf_user_login_history')),
-      new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Login history fetch timeout')), 6000);
-      }),
-    ]);
-    if (snap.exists()) {
-      const d = snap.data();
+    const d = await fetchSingleDocViaRest('app_settings', 'baf_user_login_history', 6000);
+    if (d) {
       const cloudLogs = extractCloudLogsFromDocData(d);
       if (cloudLogs) {
         const cloudUpdatedMs = d?.updatedAt ? Date.parse(String(d.updatedAt)) || 0 : 0;
@@ -332,8 +314,6 @@ export const refreshLoginHistoryFromCloud = async (): Promise<any[]> => {
     if (isQuotaExceededError(err)) {
       setFirestoreQuotaExceeded(true, (err as any)?.message);
     }
-  } finally {
-    if (timer !== undefined) clearTimeout(timer);
   }
   return local;
 };

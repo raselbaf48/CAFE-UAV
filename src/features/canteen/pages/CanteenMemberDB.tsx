@@ -1768,65 +1768,92 @@ export const CanteenMemberDB: React.FC = () => {
 
             {/* TAB 1: SINGLE MEMBER FORM */}
             {addMode === 'single' && (
-              <div className="space-y-3.5">
+              <div className="space-y-4 pt-1">
                 {/* Line 1: Rank (English) on Left, Rank in Bangla on Right - SIDE BY SIDE */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                      Rank / পদবি (English) <span className="text-rose-500">*</span>
-                    </label>
-                    <select
-                      value={singleMember.rank}
-                      onChange={(e) => {
-                        const newRank = e.target.value;
-                        setSingleMember({ 
-                          ...singleMember, 
-                          rank: newRank,
-                          rankBn: newRank ? getMemberBanglaRank(newRank) : ''
-                        });
-                      }}
-                      className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-                    >
-                      <option value="">-- পদবি নির্বাচন করুন (Select Rank) --</option>
-                      {BAF_RANKS_WITH_BN.map(item => (
-                        <option key={item.rank} value={item.rank}>
-                          {item.rank === '-' ? '- (পদবি ছাড়া / Without Rank)' : `${item.rank} — ${item.bn}`}
-                        </option>
-                      ))}
-                    </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="relative pt-1">
+                    <div className="relative">
+                      <select
+                        id="add-member-rank-en"
+                        value={singleMember.rank}
+                        onChange={(e) => {
+                          const newRank = e.target.value;
+                          const matchedBn = BAF_RANKS_WITH_BN.find(r => r.rank === newRank)?.bn || (newRank ? getMemberBanglaRank(newRank) : '');
+                          setSingleMember({ 
+                            ...singleMember, 
+                            rank: newRank,
+                            rankBn: newRank ? matchedBn : ''
+                          });
+                        }}
+                        className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all cursor-pointer"
+                      >
+                        <option value="">Select Rank</option>
+                        {BAF_RANKS_WITH_BN.map(item => (
+                          <option key={item.rank} value={item.rank}>
+                            {item.rank === '-' ? '- (Without Rank)' : item.rank}
+                          </option>
+                        ))}
+                      </select>
+                      <label
+                        htmlFor="add-member-rank-en"
+                        className="absolute left-3 top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 pointer-events-none transition-all duration-200 z-10"
+                      >
+                        RANK (ENGLISH) <span className="text-rose-500">*</span>
+                      </label>
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                      পদবি বাংলায় (Rank in BN)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. উইং কমাঃ..."
-                      value={singleMember.rankBn}
-                      onChange={(e) => setSingleMember({ ...singleMember, rankBn: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-inner font-sans"
-                    />
+                  <div className="relative pt-1">
+                    <div className="relative">
+                      <input
+                        id="add-member-rank-bn"
+                        type="text"
+                        placeholder=""
+                        value={singleMember.rankBn}
+                        onChange={(e) => setSingleMember({ ...singleMember, rankBn: e.target.value })}
+                        className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-inner font-sans transition-all"
+                      />
+                      <label
+                        htmlFor="add-member-rank-bn"
+                        className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                          singleMember.rankBn.trim().length > 0
+                            ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                            : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                        }`}
+                      >
+                        পদবি বাংলায় (RANK IN BN)
+                      </label>
+                    </div>
                   </div>
                 </div>
 
-                {/* Line 2: BD No (Only numeric digits, no role input needed) */}
-                <div>
-                  <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                    BD No / সার্ভিস নং <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="e.g. 474455 (শুধুমাত্র সংখ্যা)"
-                    value={singleMember.bdNo}
-                    onChange={(e) => setSingleMember({ ...singleMember, bdNo: e.target.value.replace(/\D/g, '') })}
-                    className={`w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold font-mono border focus:outline-none focus:ring-1 ${
-                      isDuplicateAddBd 
-                        ? 'border-rose-500/80 focus:ring-rose-500' 
-                        : 'border-slate-300 dark:border-slate-700 focus:ring-cyan-500'
-                    }`}
-                  />
+                {/* Line 2: BD No (Only numeric digits, floating label) */}
+                <div className="relative pt-1">
+                  <div className="relative">
+                    <input
+                      id="add-member-bd-no"
+                      type="text"
+                      inputMode="numeric"
+                      placeholder=""
+                      value={singleMember.bdNo}
+                      onChange={(e) => setSingleMember({ ...singleMember, bdNo: e.target.value.replace(/\D/g, '') })}
+                      className={`peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold font-mono border focus:outline-none focus:ring-2 transition-all ${
+                        isDuplicateAddBd 
+                          ? 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/20' 
+                          : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:ring-cyan-500/20'
+                      }`}
+                    />
+                    <label
+                      htmlFor="add-member-bd-no"
+                      className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                        singleMember.bdNo.trim().length > 0
+                          ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                          : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                      }`}
+                    >
+                      BD No / সার্ভিস নং <span className="text-rose-500">*</span>
+                    </label>
+                  </div>
                   {isDuplicateAddBd && (
                     <p className="text-[10px] font-bold text-rose-600 dark:text-rose-400 mt-1 flex items-center gap-1 animate-pulse">
                       ⚠️ এই BD নম্বর (#{singleMember.bdNo}) ইতিমধ্যে ব্যবহৃত হয়েছে!
@@ -1835,65 +1862,95 @@ export const CanteenMemberDB: React.FC = () => {
                 </div>
 
                 {/* Line 3: Surname / Name (English) on Left, Bangla Name on Right - SIDE BY SIDE */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                      Surname / Name (EN) <span className="text-rose-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Nishad, Sonia..."
-                      value={singleMember.surname}
-                      onChange={(e) => {
-                        const newSurname = e.target.value;
-                        const autoBn = getMemberBanglaName({ Surname: newSurname, "BD No": singleMember.bdNo });
-                        setSingleMember({ 
-                          ...singleMember, 
-                          surname: newSurname,
-                          nameBn: (!singleMember.nameBn || singleMember.nameBn === getMemberBanglaName({ Surname: singleMember.surname })) ? (autoBn || singleMember.nameBn || '') : singleMember.nameBn
-                        });
-                      }}
-                      className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-                    />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="relative pt-1">
+                    <div className="relative">
+                      <input
+                        id="add-member-surname"
+                        type="text"
+                        placeholder=""
+                        value={singleMember.surname}
+                        onChange={(e) => {
+                          const newSurname = e.target.value;
+                          const autoBn = getMemberBanglaName({ Surname: newSurname, "BD No": singleMember.bdNo });
+                          setSingleMember({ 
+                            ...singleMember, 
+                            surname: newSurname,
+                            nameBn: (!singleMember.nameBn || singleMember.nameBn === getMemberBanglaName({ Surname: singleMember.surname })) ? (autoBn || singleMember.nameBn || '') : singleMember.nameBn
+                          });
+                        }}
+                        className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                      />
+                      <label
+                        htmlFor="add-member-surname"
+                        className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                          singleMember.surname.trim().length > 0
+                            ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                            : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                        }`}
+                      >
+                        SURNAME / NAME (EN) <span className="text-rose-500">*</span>
+                      </label>
+                    </div>
                   </div>
 
-                  <div>
-                    <label className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                      বাংলা নাম (Bangla Name)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. নিশাদ, সোনিয়া..."
-                      value={singleMember.nameBn}
-                      onChange={(e) => setSingleMember({ ...singleMember, nameBn: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-inner font-sans"
-                    />
+                  <div className="relative pt-1">
+                    <div className="relative">
+                      <input
+                        id="add-member-name-bn"
+                        type="text"
+                        placeholder=""
+                        value={singleMember.nameBn}
+                        onChange={(e) => setSingleMember({ ...singleMember, nameBn: e.target.value })}
+                        className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-inner font-sans transition-all"
+                      />
+                      <label
+                        htmlFor="add-member-name-bn"
+                        className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                          singleMember.nameBn.trim().length > 0
+                            ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                            : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                        }`}
+                      >
+                        বাংলা নাম (BANGLA NAME)
+                      </label>
+                    </div>
                   </div>
                 </div>
 
-                {/* Line 4: Contact (Optional, but if given must be 11 numeric digits) */}
-                <div>
-                  <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1 flex items-center justify-between">
-                    <span>Contact / মোবাইল নং <span className="text-slate-500 font-normal text-[10px]">(ঐচ্ছিক / Optional)</span></span>
-                    <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                      {singleMember.contact ? `${singleMember.contact.length}/11` : 'Optional'}
+                {/* Line 4: Contact (Optional, floating label) */}
+                <div className="relative pt-1">
+                  <div className="relative">
+                    <input
+                      id="add-member-contact"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={11}
+                      placeholder=""
+                      value={singleMember.contact}
+                      onChange={(e) => setSingleMember({ ...singleMember, contact: e.target.value.replace(/\D/g, '').slice(0, 11) })}
+                      className={`peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 pr-16 text-xs font-bold border font-mono focus:outline-none focus:ring-2 transition-all ${
+                        singleMember.contact.length === 11
+                          ? 'border-emerald-500/60 focus:border-emerald-500 focus:ring-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                          : singleMember.contact.length > 0
+                          ? 'border-amber-500/60 focus:border-amber-500 focus:ring-amber-500/20'
+                          : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:ring-cyan-500/20'
+                      }`}
+                    />
+                    <label
+                      htmlFor="add-member-contact"
+                      className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                        singleMember.contact.trim().length > 0
+                          ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                          : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                      }`}
+                    >
+                      CONTACT / মোবাইল নং (ঐচ্ছিক / OPTIONAL)
+                    </label>
+                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500 dark:text-slate-400 pointer-events-none">
+                      {singleMember.contact ? `${singleMember.contact.length}/11` : 'OPTIONAL'}
                     </span>
-                  </label>
-                  <input
-                    type="tel"
-                    inputMode="numeric"
-                    maxLength={11}
-                    placeholder="e.g. 01712345678 (প্রদান করলে ১১ ডিজিট)"
-                    value={singleMember.contact}
-                    onChange={(e) => setSingleMember({ ...singleMember, contact: e.target.value.replace(/\D/g, '').slice(0, 11) })}
-                    className={`w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3 py-2.5 text-xs font-bold border font-mono focus:outline-none focus:ring-1 ${
-                      singleMember.contact.length === 11
-                        ? 'border-emerald-500/60 focus:ring-emerald-500 text-emerald-700 dark:text-emerald-300'
-                        : singleMember.contact.length > 0
-                        ? 'border-amber-500/60 focus:ring-amber-500'
-                        : 'border-slate-300 dark:border-slate-700 focus:ring-cyan-500'
-                    }`}
-                  />
+                  </div>
                   {singleMember.contact.length > 0 && singleMember.contact.length < 11 && (
                     <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1">
                       ⚠️ মোবাইল নম্বর অবশ্যই ১১ ডিজিটের হতে হবে (বর্তমানে {singleMember.contact.length} ডিজিট)
@@ -2100,7 +2157,7 @@ export const CanteenMemberDB: React.FC = () => {
                     {isSavingExcel && (
                       <div className="space-y-1.5 py-2">
                         <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
-                          <span>Uploading to Supabase Cloud...</span>
+                          <span>Uploading to Cloud...</span>
                           <span>{excelSaveProgress.saved} / {excelSaveProgress.total}</span>
                         </div>
                         <div className="w-full bg-slate-50 dark:bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-300 dark:border-slate-700">
@@ -2201,8 +2258,8 @@ export const CanteenMemberDB: React.FC = () => {
                         #{editMember.seniority || editMember.Seniority || '-'}
                       </span>
                     </div>
-                    <p className="text-[10px] text-emerald-300/80 font-medium mt-0.5">
-                      Synced with Office Biodata Register and Canteen database.
+                    <p className="text-[10px] text-emerald-600 dark:text-emerald-300/80 font-medium mt-0.5">
+                      Synced with Canteen database.
                     </p>
                   </div>
                 </div>
@@ -2218,69 +2275,110 @@ export const CanteenMemberDB: React.FC = () => {
               </div>
 
               {/* Line 1: Rank (English) on Left, Rank in Bangla on Right - SIDE BY SIDE */}
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                    Rank / পদবি (English)
-                  </label>
-                  <select
-                    value={editMember['Rank'] === 'Civilian' || editMember['Rank'] === 'CIV' ? 'Civ' : (editMember['Rank'] ?? '-')}
-                    onChange={(e) => {
-                      const newRank = e.target.value;
-                      setEditMember({ 
-                        ...editMember, 
-                        Rank: newRank,
-                        rankBn: getMemberBanglaRank(newRank)
-                      });
-                    }}
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-                  >
-                    {BAF_RANKS_WITH_BN.map(item => (
-                      <option key={item.rank} value={item.rank}>
-                        {item.rank === '-' ? '- (পদবি ছাড়া / Without Rank)' : `${item.rank} — ${item.bn}`}
-                      </option>
-                    ))}
-                  </select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="relative pt-1">
+                  <div className="relative">
+                    <select
+                      id="edit-member-rank-en"
+                      value={editMember['Rank'] === 'Civilian' || editMember['Rank'] === 'CIV' ? 'Civ' : (editMember['Rank'] ?? '-')}
+                      onChange={(e) => {
+                        const newRank = e.target.value;
+                        const matchedBn = BAF_RANKS_WITH_BN.find(r => r.rank === newRank)?.bn || getMemberBanglaRank(newRank);
+                        setEditMember({ 
+                          ...editMember, 
+                          Rank: newRank,
+                          rankBn: matchedBn
+                        });
+                      }}
+                      className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all cursor-pointer"
+                    >
+                      {BAF_RANKS_WITH_BN.map(item => (
+                        <option key={item.rank} value={item.rank}>
+                          {item.rank === '-' ? '- (Without Rank)' : item.rank}
+                        </option>
+                      ))}
+                    </select>
+                    <label
+                      htmlFor="edit-member-rank-en"
+                      className="absolute left-3 top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 pointer-events-none transition-all duration-200 z-10"
+                    >
+                      RANK (ENGLISH)
+                    </label>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1 flex items-center justify-between">
-                    <span>পদবি বাংলায় (Rank in Bangla)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. উইং কমাঃ..."
-                    value={editMember.rankBn ?? getMemberBanglaRank(editMember)}
-                    onChange={(e) => setEditMember({ ...editMember, rankBn: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-inner font-sans"
-                  />
+                <div className="relative pt-1">
+                  <div className="relative">
+                    {(() => {
+                      const valRankBn = String(editMember.rankBn ?? getMemberBanglaRank(editMember) ?? '');
+                      return (
+                        <>
+                          <input
+                            id="edit-member-rank-bn"
+                            type="text"
+                            placeholder=""
+                            value={valRankBn}
+                            onChange={(e) => setEditMember({ ...editMember, rankBn: e.target.value })}
+                            className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-inner font-sans transition-all"
+                          />
+                          <label
+                            htmlFor="edit-member-rank-bn"
+                            className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                              valRankBn.trim().length > 0
+                                ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                                : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                            }`}
+                          >
+                            পদবি বাংলায় (RANK IN BN)
+                          </label>
+                        </>
+                      );
+                    })()}
+                  </div>
                 </div>
               </div>
 
-              {/* Line 2: BD No (Only numeric digits) */}
-              <div>
-                <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                  BD No / সার্ভিস নং <span className="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  placeholder="e.g. 10580 (শুধুমাত্র সংখ্যা)"
-                  value={editMember['BD No'] || ''}
-                  onChange={(e) => {
-                    const clean = e.target.value.replace(/\D/g, '');
-                    setEditMember({ 
-                      ...editMember, 
-                      "BD No": clean,
-                      airman_id: `airman-${clean}`
-                    });
-                  }}
-                  className={`w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold font-mono border focus:outline-none focus:ring-1 ${
-                    isDuplicateEditBd 
-                      ? 'border-rose-500/80 focus:ring-rose-500' 
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-cyan-500'
-                  }`}
-                />
+              {/* Line 2: BD No (Only numeric digits, floating label) */}
+              <div className="relative pt-1">
+                <div className="relative">
+                  {(() => {
+                    const valBd = String(editMember['BD No'] || '');
+                    return (
+                      <>
+                        <input
+                          id="edit-member-bd-no"
+                          type="text"
+                          inputMode="numeric"
+                          placeholder=""
+                          value={valBd}
+                          onChange={(e) => {
+                            const clean = e.target.value.replace(/\D/g, '');
+                            setEditMember({ 
+                              ...editMember, 
+                              "BD No": clean,
+                              airman_id: `airman-${clean}`
+                            });
+                          }}
+                          className={`peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold font-mono border focus:outline-none focus:ring-2 transition-all ${
+                            isDuplicateEditBd 
+                              ? 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500/20' 
+                              : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:ring-cyan-500/20'
+                          }`}
+                        />
+                        <label
+                          htmlFor="edit-member-bd-no"
+                          className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                            valBd.trim().length > 0
+                              ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                              : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                          }`}
+                        >
+                          BD No / সার্ভিস নং <span className="text-rose-500">*</span>
+                        </label>
+                      </>
+                    );
+                  })()}
+                </div>
                 {isDuplicateEditBd && (
                   <p className="text-[10px] font-bold text-rose-600 dark:text-rose-400 mt-1 flex items-center gap-1 animate-pulse">
                     ⚠️ এই BD নম্বর (#{editMember['BD No']}) অন্য একজন সদস্যের রয়েছে!
@@ -2289,68 +2387,120 @@ export const CanteenMemberDB: React.FC = () => {
               </div>
 
               {/* Line 3: Surname / Name (English) on Left, Bangla Name on Right - SIDE BY SIDE */}
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1">
-                    Surname / Name (EN)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Sonia, Shohana..."
-                    value={editMember['Surname'] || ''}
-                    onChange={(e) => {
-                      const newSurname = e.target.value;
-                      const autoBn = getMemberBanglaName({ ...editMember, Surname: newSurname });
-                      setEditMember({ 
-                        ...editMember, 
-                        Surname: newSurname,
-                        nameBn: (!editMember.nameBn || editMember.nameBn === getMemberBanglaName(editMember)) ? (autoBn || editMember.nameBn || '') : editMember.nameBn
-                      });
-                    }}
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-2.5 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-                  />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="relative pt-1">
+                  <div className="relative">
+                    {(() => {
+                      const valSurname = String(editMember['Surname'] || '');
+                      return (
+                        <>
+                          <input
+                            id="edit-member-surname"
+                            type="text"
+                            placeholder=""
+                            value={valSurname}
+                            onChange={(e) => {
+                              const newSurname = e.target.value;
+                              const autoBn = getMemberBanglaName({ ...editMember, Surname: newSurname });
+                              setEditMember({ 
+                                ...editMember, 
+                                Surname: newSurname,
+                                nameBn: (!editMember.nameBn || editMember.nameBn === getMemberBanglaName(editMember)) ? (autoBn || editMember.nameBn || '') : editMember.nameBn
+                              });
+                            }}
+                            className="peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 text-xs font-bold border border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                          />
+                          <label
+                            htmlFor="edit-member-surname"
+                            className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                              valSurname.trim().length > 0
+                                ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                                : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                            }`}
+                          >
+                            SURNAME / NAME (EN)
+                          </label>
+                        </>
+                      );
+                    })()}
+                  </div>
                 </div>
 
-                <div>
-                  <label className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
-                    নাম বাংলায় (Name in BN)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. সোনিয়া, শোহানা..."
-                    value={editMember.nameBn ?? getMemberBanglaName(editMember)}
-                    onChange={(e) => setEditMember({ ...editMember, nameBn: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 placeholder-slate-600 rounded-xl px-2.5 py-2.5 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 shadow-inner font-sans"
-                  />
+                <div className="relative pt-1">
+                  <div className="relative">
+                    {(() => {
+                      const valNameBn = String(editMember.nameBn ?? getMemberBanglaName(editMember) ?? '');
+                      return (
+                        <>
+                          <input
+                            id="edit-member-name-bn"
+                            type="text"
+                            placeholder=""
+                            value={valNameBn}
+                            onChange={(e) => setEditMember({ ...editMember, nameBn: e.target.value })}
+                            className="peer w-full bg-slate-50 dark:bg-slate-950 text-emerald-700 dark:text-emerald-300 rounded-xl px-3.5 py-3 text-xs font-bold border border-emerald-300 dark:border-emerald-500/40 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-inner font-sans transition-all"
+                          />
+                          <label
+                            htmlFor="edit-member-name-bn"
+                            className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                              valNameBn.trim().length > 0
+                                ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 z-10'
+                                : 'top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-emerald-600 dark:peer-focus:text-emerald-400 peer-focus:z-10'
+                            }`}
+                          >
+                            বাংলা নাম (BANGLA NAME)
+                          </label>
+                        </>
+                      );
+                    })()}
+                  </div>
                 </div>
               </div>
 
-              {/* Line 4: Contact (Optional, but if given must be 11 numeric digits) */}
-              <div>
-                <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider block mb-1 flex items-center justify-between">
-                  <span>Contact / মোবাইল নং <span className="text-slate-500 font-normal text-[10px]">(ঐচ্ছিক / Optional)</span></span>
-                  <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                    {editMember['Contact'] ? `${String(editMember['Contact']).replace(/\D/g, '').length}/11` : 'Optional'}
-                  </span>
-                </label>
-                <input
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={11}
-                  placeholder="e.g. 017xxxxxxxx (প্রদান করলে ১১ ডিজিট)"
-                  value={editMember['Contact'] || ''}
-                  onChange={(e) => {
-                    const cleanNum = e.target.value.replace(/\D/g, '').slice(0, 11);
-                    setEditMember({ ...editMember, Contact: cleanNum });
-                  }}
-                  className={`w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-600 rounded-xl px-3 py-2.5 text-xs font-bold border font-mono focus:outline-none focus:ring-1 ${
-                    String(editMember['Contact'] || '').replace(/\D/g, '').length === 11
-                      ? 'border-emerald-500/60 focus:ring-emerald-500 text-emerald-700 dark:text-emerald-300'
-                      : String(editMember['Contact'] || '').length > 0
-                      ? 'border-amber-500/60 focus:ring-amber-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-cyan-500'
-                  }`}
-                />
+              {/* Line 4: Contact (Optional, floating label) */}
+              <div className="relative pt-1">
+                <div className="relative">
+                  {(() => {
+                    const valContact = String(editMember['Contact'] || '');
+                    const cleanDigitsLen = valContact.replace(/\D/g, '').length;
+                    return (
+                      <>
+                        <input
+                          id="edit-member-contact"
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={11}
+                          placeholder=""
+                          value={valContact}
+                          onChange={(e) => {
+                            const cleanNum = e.target.value.replace(/\D/g, '').slice(0, 11);
+                            setEditMember({ ...editMember, Contact: cleanNum });
+                          }}
+                          className={`peer w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white rounded-xl px-3.5 py-3 pr-16 text-xs font-bold border font-mono focus:outline-none focus:ring-2 transition-all ${
+                            cleanDigitsLen === 11
+                              ? 'border-emerald-500/60 focus:border-emerald-500 focus:ring-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                              : cleanDigitsLen > 0
+                              ? 'border-amber-500/60 focus:border-amber-500 focus:ring-amber-500/20'
+                              : 'border-slate-300 dark:border-slate-700 focus:border-cyan-500 focus:ring-cyan-500/20'
+                          }`}
+                        />
+                        <label
+                          htmlFor="edit-member-contact"
+                          className={`absolute left-3 pointer-events-none transition-all duration-200 ease-out select-none ${
+                            valContact.trim().length > 0
+                              ? 'top-0 -translate-y-1/2 text-[10px] font-black uppercase tracking-wider px-1.5 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 z-10'
+                              : 'top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-transparent peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[10px] peer-focus:font-black peer-focus:uppercase peer-focus:tracking-wider peer-focus:px-1.5 peer-focus:bg-white dark:peer-focus:bg-slate-900 peer-focus:text-cyan-600 dark:peer-focus:text-cyan-400 peer-focus:z-10'
+                          }`}
+                        >
+                          CONTACT / মোবাইল নং (ঐচ্ছিক / OPTIONAL)
+                        </label>
+                        <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500 dark:text-slate-400 pointer-events-none">
+                          {cleanDigitsLen > 0 ? `${cleanDigitsLen}/11` : 'OPTIONAL'}
+                        </span>
+                      </>
+                    );
+                  })()}
+                </div>
                 {String(editMember['Contact'] || '').replace(/\D/g, '').length > 0 && String(editMember['Contact'] || '').replace(/\D/g, '').length < 11 && (
                   <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1">
                     ⚠️ মোবাইল নম্বর অবশ্যই ১১ ডিজিটের হতে হবে (বর্তমানে {String(editMember['Contact'] || '').replace(/\D/g, '').length} ডিজিট)
@@ -2587,7 +2737,7 @@ export const CanteenMemberDB: React.FC = () => {
       {/* CANTEEN MANAGER SELECTION MODAL */}
       {showManagerModal && (
         (typeof document !== 'undefined' ? createPortal(<div className="fixed inset-0 bg-slate-900/65 dark:bg-slate-950/80 backdrop-blur-sm z-[220] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 w-full max-w-xl shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col space-y-5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 w-full max-w-2xl shadow-2xl animate-in zoom-in-95 max-h-[90vh] flex flex-col space-y-5">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center space-x-3">
@@ -2612,104 +2762,108 @@ export const CanteenMemberDB: React.FC = () => {
               </button>
             </div>
 
-            {/* Current Active Manager Card */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center space-x-4">
-              <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-indigo-500/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
-                {canteenConfig?.adminImage ? (
-                  <img
-                    src={resolveImageUrl(canteenConfig.adminImage)}
-                    alt={canteenConfig.managerName || 'Manager'}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  />
-                ) : (
-                  <span className="font-black text-slate-900 dark:text-white text-xl">
-                    {(canteenConfig?.managerName || 'M').charAt(0)}
-                  </span>
-                )}
-              </div>
-
-              <div className="space-y-1 min-w-0 flex-1">
-                <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[9px] font-black uppercase tracking-wider">
-                    CURRENT ACTIVE MANAGER
-                  </span>
-                  {canteenConfig?.managerBdNo && (
-                    <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
-                      BD: {canteenConfig.managerBdNo}
-                    </span>
-                  )}
-                </div>
-                <h4 className="text-base font-black text-slate-900 dark:text-white truncate">
-                  {canteenConfig?.managerName || 'No Manager Set Yet'}
-                </h4>
-                <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">
-                  {canteenConfig?.phone ? (
-                    <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                      <Phone className="w-3 h-3" />
-                      <span>{canteenConfig.phone}</span>
-                    </span>
+            {/* Side-by-Side Row: Left = Current Active Manager, Right = Manager System Key */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+              {/* LEFT: Current Active Manager Card */}
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center space-x-3.5 h-full">
+                <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-indigo-500/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+                  {canteenConfig?.adminImage ? (
+                    <img
+                      src={resolveImageUrl(canteenConfig.adminImage)}
+                      alt={canteenConfig.managerName || 'Manager'}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
                   ) : (
-                    <span className="text-slate-500 italic">No contact phone</span>
+                    <span className="font-black text-slate-900 dark:text-white text-xl">
+                      {(canteenConfig?.managerName || 'M').charAt(0)}
+                    </span>
                   )}
                 </div>
-              </div>
-            </div>
 
-            {/* System Key Settings Section */}
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <KeyRound className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  <label className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                    MANAGER SYSTEM KEY (ম্যানেজার সিস্টেম কি)
-                  </label>
+                <div className="space-y-1 min-w-0 flex-1">
+                  <div className="flex items-center flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[9px] font-black uppercase tracking-wider">
+                      CURRENT ACTIVE MANAGER
+                    </span>
+                    {canteenConfig?.managerBdNo && (
+                      <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">
+                        BD: {canteenConfig.managerBdNo}
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="text-base font-black text-slate-900 dark:text-white truncate">
+                    {canteenConfig?.managerName || 'No Manager Set Yet'}
+                  </h4>
+                  <div className="text-xs text-slate-700 dark:text-slate-300 font-mono">
+                    {canteenConfig?.phone ? (
+                      <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                        <Phone className="w-3 h-3" />
+                        <span>{canteenConfig.phone}</span>
+                      </span>
+                    ) : (
+                      <span className="text-slate-500 italic">No contact phone</span>
+                    )}
+                  </div>
                 </div>
-                <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded-md">
-                  Default: 1111
-                </span>
               </div>
-              
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <div className="relative flex-1">
-                  <input
-                    type={showSystemKeyInModal ? "text" : "password"}
-                    value={systemKeyInput}
-                    onChange={(e) => setSystemKeyInput(e.target.value)}
-                    maxLength={10}
-                    placeholder="1111"
-                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-4 pr-10 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white tracking-widest focus:outline-none focus:border-amber-400"
-                  />
+
+              {/* RIGHT: System Key Settings Section */}
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-2.5 h-full">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center space-x-1.5 min-w-0">
+                    <KeyRound className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <label className="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wider truncate">
+                      MANAGER SYSTEM KEY
+                    </label>
+                  </div>
+                  <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded-md shrink-0">
+                    Default: 1111
+                  </span>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1 min-w-0">
+                    <input
+                      type={showSystemKeyInModal ? "text" : "password"}
+                      value={systemKeyInput}
+                      onChange={(e) => setSystemKeyInput(e.target.value)}
+                      maxLength={10}
+                      placeholder="1111"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-3 pr-8 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white tracking-widest focus:outline-none focus:border-amber-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSystemKeyInModal(!showSystemKeyInModal)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer"
+                      title={showSystemKeyInModal ? "Hide Key" : "Show Key"}
+                    >
+                      {showSystemKeyInModal ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => setShowSystemKeyInModal(!showSystemKeyInModal)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 cursor-pointer"
-                    title={showSystemKeyInModal ? "Hide Key" : "Show Key"}
+                    onClick={handleSaveSystemKey}
+                    className="px-3 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-[11px] uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center space-x-1 shrink-0 cursor-pointer"
                   >
-                    {showSystemKeyInModal ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Update Key</span>
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleSaveSystemKey}
-                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
-                >
-                  <Check className="w-4 h-4" />
-                  <span>Update Key</span>
-                </button>
+                {keySaveSuccess ? (
+                  <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center space-x-1 animate-fadeIn">
+                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                    <span>সিস্টেম কি সফলভাবে পরিবর্তন ও সেভ করা হয়েছে!</span>
+                  </p>
+                ) : (
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400 leading-tight">
+                    এই System Key ব্যবহার করে ম্যানেজার লগইন ও মোডে প্রবেশ করা যাবে।
+                  </p>
+                )}
               </div>
-
-              {keySaveSuccess && (
-                <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center space-x-1 animate-fadeIn">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>সিস্টেম কি সফলভাবে পরিবর্তন ও সেভ করা হয়েছে!</span>
-                </p>
-              )}
-              <p className="text-[10px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                এই System Key ব্যবহার করে সাইডবার থেকে যে কেউ ম্যানেজার মোডে প্রবেশ করতে পারবে।
-              </p>
             </div>
 
             {/* Member Selection Section */}

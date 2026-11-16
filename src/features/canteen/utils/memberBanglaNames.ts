@@ -529,7 +529,9 @@ export function getMemberBanglaRank(rankOrMember: any): string {
 
   const str = String(rankOrMember).trim();
   if (str === '-') return '-';
-  if (str.toUpperCase().includes('CIV') || str.includes('বেসামরিক') || str.includes('সিভিলিয়ান')) return 'বেসামরিক';
+  const directMatch = BAF_RANKS_WITH_BN.find(r => r.rank.toLowerCase() === str.toLowerCase());
+  if (directMatch) return directMatch.bn;
+  if (str.toUpperCase().includes('CIV') || str.includes('বেসামরিক') || str.includes('সিভিলিয়ান')) return 'সিভিলিয়ান';
   if (names[`rank_${str}`]) return formatRankBn(names[`rank_${str}`]);
   return formatRankBn(str);
 }
