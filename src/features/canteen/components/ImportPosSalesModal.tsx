@@ -21,7 +21,7 @@ import { getMenuItemBanglaName } from '../utils/menuBanglaNames';
 import { formatItemNameBn } from '../pages/MemberDB';
 import { isSaleTransaction } from '../pages/PosSales';
 import { getCanteenMenuItemOrder } from '../utils/menuOrdering';
-import { toSutonny, fromSutonny } from '../utils/sutonnyConverter';
+import { fromSutonny } from '../utils/sutonnyConverter';
 
 export interface PosImportBatchItem {
   id: string;
@@ -311,13 +311,13 @@ function applyExcelTableStyles(
 
         const isEvenDataRow = (R - headerRowIdx) % 2 === 0;
         const cellBgColor = isHeaderRow 
-          ? '64748B' 
-          : (isEvenDataRow ? 'FFFFFF' : 'CBD5E1');
+          ? '475569' 
+          : (isEvenDataRow ? 'FFFFFF' : 'E2E8F0');
 
         cell.s = {
           font: {
-            name: 'SutonnyMJ',
-            sz: 16,
+            name: 'Arial',
+            sz: isHeaderRow ? 11 : 11,
             bold: isHeaderRow,
             color: { rgb: isHeaderRow ? 'FFFFFF' : '000000' }
           },
@@ -333,8 +333,8 @@ function applyExcelTableStyles(
         // Cells above table (e.g. member banner B1:C3)
         cell.s = {
           font: {
-            name: 'SutonnyMJ',
-            sz: 16,
+            name: 'Arial',
+            sz: 12,
             bold: C === startColIdx, // B column labels bold
             color: { rgb: '000000' }
           },
@@ -351,19 +351,17 @@ function applyExcelTableStyles(
 }
 
 /**
- * Calculates optimal autofit column widths for SutonnyMJ 16pt table sheets.
- * Guarantees menu item headers and cell values are never clipped or overflowed,
- * while ignoring upper banners to keep table columns proportional.
+ * Calculates optimal autofit column widths for Unicode Bengali (Arial 11pt) table sheets.
+ * Guarantees menu item headers and member names are cleanly visible on both Mobile & Desktop.
  */
 function calculateSheetColWidths(
   rows: any[][],
   minWidths: Record<number, number> = {},
-  defaultMin = 8,
+  defaultMin = 10,
   tableStartRow = 0,
   foodColStartIndex = 5
 ): Array<{ wch: number }> {
   const maxLens: number[] = [];
-  // Sample header row and top 15 rows — provides 100% accurate autofit without freezing the browser
   const sampleLimit = Math.min(rows.length, Math.max(tableStartRow + 15, 20));
   for (let rIdx = 0; rIdx < sampleLimit; rIdx++) {
     const row = rows[rIdx];
@@ -394,18 +392,17 @@ function calculateSheetColWidths(
   }
 
   return maxLens.map((len, cIdx) => {
-    if (cIdx === 0) return { wch: 4 }; // Spacer Col A
+    if (cIdx === 0) return { wch: 3 }; // Spacer Col A
     if (minWidths[cIdx] !== undefined) {
       return { wch: minWidths[cIdx] };
     }
-    // Food / Menu item columns: Tightly autofit compact columns (width 7-10) without huge blank gaps
     if (cIdx >= foodColStartIndex) {
-      const compactFit = Math.max(7, Math.min(Math.ceil((len || 6) * 0.75) + 1, 11));
+      const compactFit = Math.max(10, Math.min(Math.ceil((len || 8) * 1.05) + 2, 16));
       return { wch: compactFit };
     }
     const minW = minWidths[cIdx] || defaultMin;
-    const fitted = Math.max(minW, Math.ceil((len || minW) * 1.1) + 1);
-    return { wch: Math.min(fitted, 20) };
+    const fitted = Math.max(minW, Math.ceil((len || minW) * 1.15) + 2);
+    return { wch: Math.min(fitted, 24) };
   });
 }
 
@@ -975,65 +972,65 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         right: { style: 'thin', color: { rgb: '000000' } },
       };
 
-      // Shared style objects (avoids creating 120,000+ objects)
+      // Shared style objects using cross-platform Arial + Unicode Bengali (works identically on Mobile & Desktop)
       const bannerLabelStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
-        fill: { fgColor: { rgb: 'CBD5E1' } }
+        fill: { fgColor: { rgb: 'E2E8F0' } }
       };
       const bannerValStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'FFFFFF' } }
       };
       const headerCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: 'FFFFFF' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
         alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
         border: cellBorder,
-        fill: { fgColor: { rgb: '64748B' } }
+        fill: { fgColor: { rgb: '475569' } }
       };
       const evenRowCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'FFFFFF' } }
       };
       const oddRowCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, color: { rgb: '000000' } },
+        alignment: { horizontal: 'center', vertical: 'center' },
+        border: cellBorder,
+        fill: { fgColor: { rgb: 'E2E8F0' } }
+      };
+      const footerCellStyle = {
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'CBD5E1' } }
       };
-      const footerCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
-        alignment: { horizontal: 'center', vertical: 'center' },
-        border: cellBorder,
-        fill: { fgColor: { rgb: '94A3B8' } }
-      };
 
-      // Header row (Last column "মোট বিল" removed as requested)
+      // Header row in universal Unicode Bengali
       const headerRow = [
         '',
-        toSutonny('ক্রমিক নং'),
-        toSutonny('বিডি নং'),
-        toSutonny('পদবী'),
-        toSutonny('নাম'),
-        ...allMemberFoodCols.map(c => toSutonny(c.bn))
+        'ক্রমিক নং',
+        'বিডি নং',
+        'পদবী',
+        'নাম',
+        ...allMemberFoodCols.map(c => c.bn)
       ];
 
       // Pre-compute row heights template
       const officialWsRows: any[] = [];
-      officialWsRows[0] = { hpt: 18 };
-      officialWsRows[1] = { hpt: 26 };
-      officialWsRows[2] = { hpt: 26 };
-      officialWsRows[3] = { hpt: 16 };
-      officialWsRows[4] = { hpt: 38 }; // Header Row 5
+      officialWsRows[0] = { hpt: 16 };
+      officialWsRows[1] = { hpt: 24 };
+      officialWsRows[2] = { hpt: 24 };
+      officialWsRows[3] = { hpt: 14 };
+      officialWsRows[4] = { hpt: 36 }; // Header Row 5
       for (let r = 5; r <= 5 + sortedMembers.length; r++) {
-        officialWsRows[r] = { hpt: 26 };
+        officialWsRows[r] = { hpt: 24 };
       }
-      officialWsRows[6 + sortedMembers.length] = { hpt: 30 }; // Footer
+      officialWsRows[6 + sortedMembers.length] = { hpt: 28 }; // Footer
 
       // Generate 31 separate tabs (tab name '1'..'31') for the selected month
       for (let day = 1; day <= daysInMonth; day++) {
@@ -1047,14 +1044,14 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
 
         // Row 2: Title Banner (Col C: মাস, Col D: মাসের নাম)
         const titleRow = new Array(headerRow.length).fill('');
-        titleRow[2] = toSutonny('মাস');
-        titleRow[3] = toSutonny(formatBengaliMonthYear(selectedYm));
+        titleRow[2] = 'মাস';
+        titleRow[3] = formatBengaliMonthYear(selectedYm);
         rows.push(titleRow);
 
         // Row 3: Date Banner (Col C: তারিখ, Col D: তারিখের মান)
         const dateRow = new Array(headerRow.length).fill('');
-        dateRow[2] = toSutonny('তারিখ');
-        dateRow[3] = toSutonny(dayStrBn);
+        dateRow[2] = 'তারিখ';
+        dateRow[3] = dayStrBn;
         rows.push(dateRow);
 
         // Row 4: Spacer
@@ -1144,10 +1141,10 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
 
           const rowData = [
             '',
-            toSutonny(serBn),
+            serBn,
             bdDisplay,
-            toSutonny(rankBn),
-            toSutonny(memberNameBn),
+            rankBn,
+            memberNameBn,
             ...allMemberFoodCols.map((_, cIdx) => {
               const q = foodQtyMap.get(cIdx);
               return q && q > 0 ? q : '';
@@ -1160,7 +1157,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         const endMemberRowNumber = 5 + sortedMembers.length;
         const totalFooterRow: any[] = [
           '',
-          toSutonny('সর্বমোট'),
+          'সর্বমোট',
           '',
           '',
           '',
@@ -1190,11 +1187,11 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         worksheet['!views'] = [{ state: 'frozen', ySplit: 5, xSplit: 3, topLeftCell: 'D6', activePane: 'bottomRight' }];
         worksheet['!freeze'] = { xSplit: 3, ySplit: 5, topLeftCell: 'D6' };
 
-        // Set dynamic autofit column widths formatted for SutonnyMJ 16
+        // Set dynamic autofit column widths formatted for cross-platform Unicode Bengali
         worksheet['!cols'] = calculateSheetColWidths(
           rows,
-          { 0: 4, 1: 18, 2: 12, 3: 14, 4: 18 },
-          8,
+          { 0: 3, 1: 10, 2: 12, 3: 15, 4: 22 },
+          10,
           4,
           5
         );
@@ -1246,7 +1243,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
 
       await downloadExcelWithNativeFreeze(
         workbook,
-        `155_UASU_Canteen_MemberWise_31Days_Matrix_${selectedYm}.xlsx`,
+        `155_UASU_Canteen_DateWise_31Days_Matrix_${selectedYm}.xlsx`,
         { xSplit: 5, ySplit: 5, topLeftCell: 'F6' }
       );
     } catch (err: any) {
@@ -1306,12 +1303,12 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         });
       };
 
-      // Header row for Date-wise matrix
+      // Header row for Date-wise matrix (Unicode Bengali)
       const dateHeaderRow = [
         '',
-        toSutonny('ক্রমিক নং'),
-        toSutonny('তারিখ'),
-        ...allFoodColumns.map(c => toSutonny(c.bn))
+        'ক্রমিক নং',
+        'তারিখ',
+        ...allFoodColumns.map(c => c.bn)
       ];
 
       // Existing sales transactions in the system
@@ -1374,42 +1371,42 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         right: { style: 'thin', color: { rgb: '000000' } },
       };
 
-      // Shared style objects
+      // Shared style objects using cross-platform Arial + Unicode Bengali
       const bannerLabelStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
-        fill: { fgColor: { rgb: 'CBD5E1' } }
+        fill: { fgColor: { rgb: 'E2E8F0' } }
       };
       const bannerValStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'FFFFFF' } }
       };
       const headerCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: 'FFFFFF' } },
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
         alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
         border: cellBorder,
-        fill: { fgColor: { rgb: '64748B' } }
+        fill: { fgColor: { rgb: '475569' } }
       };
       const evenRowCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'FFFFFF' } }
       };
       const oddRowCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, color: { rgb: '000000' } },
+        font: { name: 'Arial', sz: 11, color: { rgb: '000000' } },
+        alignment: { horizontal: 'center', vertical: 'center' },
+        border: cellBorder,
+        fill: { fgColor: { rgb: 'E2E8F0' } }
+      };
+      const footerCellStyle = {
+        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '000000' } },
         alignment: { horizontal: 'center', vertical: 'center' },
         border: cellBorder,
         fill: { fgColor: { rgb: 'CBD5E1' } }
-      };
-      const footerCellStyle = {
-        font: { name: 'SutonnyMJ', sz: 16, bold: true, color: { rgb: '000000' } },
-        alignment: { horizontal: 'center', vertical: 'center' },
-        border: cellBorder,
-        fill: { fgColor: { rgb: '94A3B8' } }
       };
 
       // Pre-compute row heights template
@@ -1454,12 +1451,12 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         const bdDisplay = cleanDigits ? cleanDigits : rawBd.replace(/^BD[\/\-\s]*/i, '').trim();
 
         const rows: any[][] = [];
-        // Row 1: B1: 'র‌্যাংক ও নাম', C1: fullRankAndName (No serial number)
-        rows.push(['', toSutonny('র‌্যাংক ও নাম'), toSutonny(fullRankAndName)]);
+        // Row 1: B1: 'র‌্যাংক ও নাম', C1: fullRankAndName
+        rows.push(['', 'র‌্যাংক ও নাম', fullRankAndName]);
         // Row 2: B2: 'বিডি নং', C2: bdDisplay
-        rows.push(['', toSutonny('বিডি নং'), bdDisplay]);
+        rows.push(['', 'বিডি নং', bdDisplay]);
         // Row 3: B3: 'মাস', C3: formatBengaliMonthYear(selectedYm)
-        rows.push(['', toSutonny('মাস'), toSutonny(formatBengaliMonthYear(selectedYm))]);
+        rows.push(['', 'মাস', formatBengaliMonthYear(selectedYm)]);
         // Row 4: Spacer
         rows.push([]);
         // Row 5: Column Headers (Col B: 'ক্রমিক নং', Col C: 'তারিখ', Col D..: Foods)
@@ -1530,8 +1527,8 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
 
           const rowData: any[] = [
             '',
-            toSutonny(toBengaliNum(d)),
-            toSutonny(dStrBn)
+            toBengaliNum(d),
+            dStrBn
           ];
 
           allFoodColumns.forEach((_, cIdx) => {
@@ -1551,7 +1548,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         const endDayRowNumber = 5 + daysInMonth;
         const totalFooterRow: any[] = [
           '',
-          toSutonny('সর্বমোট'),
+          'সর্বমোট',
           '',
           ...allFoodColumns.map((_, cIdx) => {
             const totalQty = colFoodTotals[cIdx];
@@ -1579,14 +1576,11 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         ws['!views'] = [{ state: 'frozen', ySplit: 5, xSplit: 3, topLeftCell: 'D6', activePane: 'bottomRight' }];
         ws['!freeze'] = { xSplit: 3, ySplit: 5, topLeftCell: 'D6' };
 
-        // Dynamic autofit column widths formatted for SutonnyMJ 16
-        // Col B (width 18) fully shows 'র‌্যাংক ও নাম' without clipping
-        // Col C autofits to fullRankAndName (e.g. 'উইং কমাঃ আফতাব') with generous padding so it is 100% visible
-        const colCWidth = Math.max(34, Math.ceil(fullRankAndName.length * 1.8) + 12);
+        const colCWidth = Math.max(26, Math.ceil(fullRankAndName.length * 1.4) + 8);
         ws['!cols'] = calculateSheetColWidths(
           rows,
-          { 0: 4, 1: 18, 2: colCWidth },
-          8,
+          { 0: 3, 1: 16, 2: colCWidth },
+          10,
           4,
           3
         );
@@ -1664,7 +1658,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
 
       await downloadExcelWithNativeFreeze(
         workbook,
-        `155_UASU_Canteen_DateWise_Bill_Matrix_${selectedYm}${memberSuffix}.xlsx`,
+        `155_UASU_Canteen_MemberWise_Bill_Matrix_${selectedYm}${memberSuffix}.xlsx`,
         { xSplit: 3, ySplit: 5, topLeftCell: 'D6' }
       );
     } catch (err: any) {
@@ -2675,7 +2669,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
         id: importBatchId,
         createdAt: Date.now(),
         displayDate,
-        sourceName: file?.name || (detectedFormat === 'MEMBER_WISE_MATRIX' ? 'সদস্য ভিত্তিক ম্যাট্রিক্স' : detectedFormat === 'DATE_WISE_MATRIX' ? 'তারিখ ভিত্তিক ম্যাট্রিক্স' : 'লিস্ট ফাইল'),
+        sourceName: file?.name || (detectedFormat === 'MEMBER_WISE_MATRIX' ? 'তারিখ ভিত্তিক ম্যাট্রিক্স' : detectedFormat === 'DATE_WISE_MATRIX' ? 'সদস্য ভিত্তিক ম্যাট্রিক্স' : 'লিস্ট ফাইল'),
         templateType: detectedFormat || 'MEMBER_WISE_MATRIX',
         totalTransactions: newTransactions.length,
         totalAmount: summary.totalAmount,
@@ -3027,130 +3021,71 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
       <div className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700/80 rounded-3xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-slate-900 dark:text-slate-100">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-950/60 flex items-center justify-between shrink-0">
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/60 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30">
+            <div className="p-2.5 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                <span>POS Import (Excel / CSV)</span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
-                  {detectedFormat === 'MEMBER_WISE_MATRIX' 
-                    ? 'Format: সদস্য ভিত্তিক (Member-Wise)' 
-                    : detectedFormat === 'DATE_WISE_MATRIX'
-                    ? 'Format: তারিখ ভিত্তিক (Date-Wise)'
-                    : detectedFormat === 'LIST'
-                    ? 'Format: সাধারণ লিস্ট (List)'
-                    : 'XLSX / CSV'}
-                </span>
+              <h3 className="text-base font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                <span>POS Sales Import</span>
+                {detectedFormat && (
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
+                    {detectedFormat === 'MEMBER_WISE_MATRIX' 
+                      ? 'Date-Wise' 
+                      : detectedFormat === 'DATE_WISE_MATRIX'
+                      ? 'Member-Wise'
+                      : 'List'}
+                  </span>
+                )}
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                ১৫৫ ইউএএসইউ বিএএফ দৈনিক ক্যান্টিন বিল ও মাসিক সদস্য খতিয়ান অটো-ম্যাচিং ইমপোর্ট
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Import Excel or CSV sales sheets into POS
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            {/* Template Month Selection - Clearly indicated for Template Download ONLY */}
-            <div className="flex flex-col items-end">
-              <div className="flex items-center bg-slate-850 rounded-xl px-1.5 py-1 border border-slate-300 dark:border-slate-700/80 shadow-inner">
-                <button
-                  type="button"
-                  onClick={handlePrevTemplateMonth}
-                  className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-indigo-700 dark:text-indigo-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                  title="পূর্ববর্তী মাস (Previous Month)"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                </button>
-                <div className="px-2.5 py-0.5 text-center min-w-[110px] select-none">
-                  <span className="text-xs font-black text-slate-900 dark:text-white flex items-center justify-center space-x-1">
-                    <Calendar className="w-3 h-3 text-indigo-600 dark:text-indigo-400 mr-1" />
-                    <span>{formatBengaliMonthYear(templateMonth)}</span>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleNextTemplateMonth}
-                  className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-indigo-700 dark:text-indigo-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                  title="পরবর্তী মাস (Next Month)"
-                >
-                  <ChevronRight className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                </button>
-              </div>
-              <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold tracking-tight select-none mt-0.5">
-                * শুধুমাত্র টেমপ্লেট ডাউনলোডের মাস
-              </span>
-            </div>
-
-            {/* Template 1: Member-wise Matrix (31 Date tabs for selected Month) */}
-            <button
-              type="button"
-              onClick={handleDownloadOfficialMatrixTemplate}
-              className="flex items-center space-x-1.5 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/80 hover:bg-emerald-800 text-emerald-800 dark:text-emerald-200 border border-emerald-500/50 rounded-xl text-xs font-black tracking-wider transition-all shadow-sm cursor-pointer"
-              title={`১. সদস্য ভিত্তিক টেমপ্লেট ডাউনলোড (${formatBengaliMonthYear(templateMonth)} - ৩১ দিনের ৩১টি আলাদা ট্যাব)`}
-            >
-              <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>১. সদস্য ভিত্তিক ({formatBengaliMonthYear(templateMonth).split(' ')[0]})</span>
-            </button>
-
-            {/* Template 2: Date-wise Matrix (Member Fixed, Left: 1-31 Date) */}
-            <button
-              type="button"
-              onClick={() => handleDownloadDateWiseMatrixTemplate()}
-              className="flex items-center space-x-1.5 px-3 py-1.5 bg-teal-50 dark:bg-teal-900/80 hover:bg-teal-800 text-teal-800 dark:text-teal-200 border border-teal-500/50 rounded-xl text-xs font-black tracking-wider transition-all shadow-sm cursor-pointer"
-              title={`২. তারিখ ভিত্তিক টেমপ্লেট ডাউনলোড (${formatBengaliMonthYear(templateMonth)} - মেম্বার ডিবি ক্রমিক নং অনুযায়ী সবার আলাদা ট্যাব)`}
-            >
-              <Download className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-              <span>২. তারিখ ভিত্তিক ({formatBengaliMonthYear(templateMonth).split(' ')[0]})</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center justify-between px-6 bg-slate-100/90 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div className="flex items-center px-5 sm:px-6 bg-slate-50/60 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <div className="flex items-center space-x-2">
             <button
               type="button"
               onClick={() => setActiveTab('IMPORT')}
-              className={`flex items-center space-x-2 px-4 py-2.5 border-b-2 font-black text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center space-x-2 px-4 py-2.5 border-b-2 font-bold text-xs tracking-wide transition-all cursor-pointer ${
                 activeTab === 'IMPORT'
-                  ? 'border-emerald-400 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/30'
+                  ? 'border-emerald-500 text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/30'
                   : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>১. নতুন ইমপোর্ট (New Import)</span>
+              <span>New Import</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('HISTORY')}
-              className={`flex items-center space-x-2 px-4 py-2.5 border-b-2 font-black text-xs uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center space-x-2 px-4 py-2.5 border-b-2 font-bold text-xs tracking-wide transition-all cursor-pointer ${
                 activeTab === 'HISTORY'
-                  ? 'border-indigo-400 text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/30'
+                  ? 'border-indigo-500 text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/30'
                   : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               <History className="w-3.5 h-3.5" />
-              <span>২. ইমপোর্ট হিস্টোরি (Import History)</span>
+              <span>Import History</span>
               {posImportHistory.length > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 dark:bg-indigo-900/80 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 dark:bg-indigo-900/80 text-indigo-700 dark:text-indigo-200">
                   {posImportHistory.length}
                 </span>
               )}
             </button>
-          </div>
-
-          <div className="text-[11px] text-slate-600 dark:text-slate-400 font-medium hidden sm:block">
-            {activeTab === 'IMPORT' ? 'এক্সেল ফাইল নির্বাচন বা টেমপ্লেট ডাউনলোড করুন' : 'পূর্বে ইমপোর্ট করা ডাটা দেখা, এডিট ও রিমুভ করুন'}
           </div>
         </div>
 
@@ -3177,12 +3112,12 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
             <>
               {/* Step 1: Upload Box (If no file parsed yet) */}
               {parsedRows.length === 0 ? (
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500/60 rounded-3xl p-8 sm:p-12 text-center bg-slate-100/90 dark:bg-slate-950/40 hover:bg-emerald-950/10 transition-all cursor-pointer group flex flex-col items-center justify-center space-y-3"
+                className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500/70 rounded-2xl p-8 sm:p-10 text-center bg-slate-50/80 dark:bg-slate-950/40 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/15 transition-all cursor-pointer group flex flex-col items-center justify-center space-y-3"
               >
                 <input
                   type="file"
@@ -3191,189 +3126,138 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
                   accept=".xlsx, .xls, .csv"
                   className="hidden"
                 />
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-500/30 flex items-center justify-center group-hover:scale-105 transition-transform">
                   {isProcessing ? (
-                    <Loader2 className="w-7 h-7 animate-spin" />
+                    <Loader2 className="w-6 h-6 animate-spin" />
                   ) : (
-                    <Upload className="w-7 h-7" />
+                    <Upload className="w-6 h-6" />
                   )}
                 </div>
                 <div className="space-y-1 text-center">
-                  <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                    {isProcessing ? 'ফাইল প্রসেস করা হচ্ছে...' : 'ক্লিক করুন বা ড্র্যাগ করে ফেলুন (Drag & Drop)'}
+                  <h4 className="text-sm font-black text-slate-900 dark:text-white tracking-wide">
+                    {isProcessing ? 'Processing File...' : 'Upload Excel or CSV File'}
                   </h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
-                    সাপোর্টেড ফরম্যাট: .xlsx, .xls, .csv (১৫৫ ইউএএসইউ দৈনিক শিট ম্যাট্রিক্স অথবা সাধারণ কলাম লিস্ট)
-                  </p>
-                  <p className="text-[11px] text-indigo-700 dark:text-indigo-300 font-medium bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-500/30 px-3 py-1.5 rounded-xl max-w-xl mx-auto mt-2">
-                    💡 <strong>স্বয়ংক্রিয় মাস সনাক্তকরণ:</strong> আপনার ফাইলে যে মাস উল্লেখ থাকবে, সিস্টেম স্বয়ংক্রিয়ভাবে সেই মাসের হিসেবেই ডাটা ইমপোর্ট করবে। উপরের মাস নির্বাচনটি শুধুমাত্র টেমপ্লেট ডাউনলোডের জন্য।
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Click to browse or drag & drop (.xlsx, .xls, .csv)
                   </p>
                 </div>
               </div>
 
-              {/* Template Format Guideline Box with 2 Explicit Download Cards */}
-              <div className="bg-slate-100/90 dark:bg-slate-950/70 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 text-xs space-y-3.5 text-slate-700 dark:text-slate-300">
-                <div className="font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider flex items-center justify-between flex-wrap gap-2">
+              {/* Clean Template Download Section */}
+              <div className="bg-slate-50/90 dark:bg-slate-950/60 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <FileSpreadsheet className="w-4 h-4" />
-                    <span>১৫৫ ইউএএসইউ বিএএফ এক্সেল টেমপ্লেট ফরম্যাট (২টি মোড):</span>
+                    <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-xs font-black text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                      Download Excel Templates
+                    </span>
                   </div>
-                  <span className="text-[10px] text-slate-600 dark:text-slate-400 font-mono bg-white dark:bg-slate-900 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-800">
-                    অটো-ডিটেকশন সক্রিয় (স্বয়ংক্রিয় সনাক্তকরণ)
-                  </span>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                  {/* Card 1: Member-wise (Date Fixed per Tab, 31 Daily Tabs for Selected Month) */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950 border border-emerald-300 dark:border-emerald-500/40 space-y-2.5 flex flex-col justify-between shadow-lg">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-black text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 text-sm">
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400"></span>
-                          ১. সদস্য ভিত্তিক টেমপ্লেট (Member-wise)
-                        </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-300 font-mono font-bold border border-emerald-300 dark:border-emerald-500/40">
-                          ৩১ দিনের ৩১টি ট্যাব
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                        • <strong>মাসিক ৩১টি ট্যাব:</strong> নির্বাচিত মাসের <strong>১ থেকে ৩১ তারিখের জন্য ৩১টি আলাদা শিট ট্যাব</strong> তৈরি হবে。<br/>
-                        • <strong>ফ্রিজ প্যান:</strong> <strong>E কলাম</strong> (নাম পর্যন্ত) ও <strong>৫ নম্বর সারি</strong> ফিক্সড/লক থাকে。<br/>
-                        • <strong>ফরম্যাট ও কালার:</strong> আসল <strong>SutonnyMJ ১৬ সাইজ</strong> ফন্ট, <strong>সেল অটো-ফিট (Auto-fit)</strong>, সারিভিত্তিক অল্টারনেটিং কালার এবং বিডি নং-এ <strong>শুধু নম্বর (BD/ ছাড়া)</strong>।
-                      </p>
 
-                      {/* Month Selection preview in Card 1 - Bill style */}
-                      <div className="pt-1 space-y-1.5">
-                        <label className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                            <span>নির্বাচিত মাস:</span>
-                          </span>
-                        </label>
-                        <div className="flex items-center bg-slate-50 dark:bg-slate-950 rounded-xl px-1.5 py-1 border border-emerald-300 dark:border-emerald-500/40 shadow-inner justify-between">
-                          <button
-                            type="button"
-                            onClick={handlePrevTemplateMonth}
-                            className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-emerald-700 dark:text-emerald-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                            title="পূর্ববর্তী মাস (Previous Month)"
-                          >
-                            <ChevronLeft className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                          </button>
-                          <div className="px-2.5 py-0.5 text-center select-none">
-                            <span className="text-xs font-black text-slate-900 dark:text-white flex items-center justify-center space-x-1">
-                              <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mr-1" />
-                              <span>{formatBengaliMonthYear(templateMonth)}</span>
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={handleNextTemplateMonth}
-                            className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-emerald-700 dark:text-emerald-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                            title="পরবর্তী মাস (Next Month)"
-                          >
-                            <ChevronRight className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                          </button>
-                        </div>
+                  {/* Single Shared Month Picker */}
+                  <div className="flex items-center bg-white dark:bg-slate-900 rounded-xl px-1.5 py-1 border border-slate-300 dark:border-slate-700 shadow-sm self-start sm:self-auto">
+                    <button
+                      type="button"
+                      onClick={handlePrevTemplateMonth}
+                      className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                      title="Previous Month"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <div className="px-3 text-center min-w-[120px] select-none">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>{formatBengaliMonthYear(templateMonth)}</span>
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleNextTemplateMonth}
+                      className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                      title="Next Month"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Card 1: Date-Wise (31 Daily Tabs) */}
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3 shadow-sm">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-black text-slate-900 dark:text-white">
+                          Date-Wise Sheet
+                        </span>
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                          31 Daily Tabs
+                        </span>
                       </div>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Daily tabs (1–31) with all members & menu columns.
+                      </p>
                     </div>
 
                     <button
                       type="button"
                       onClick={handleDownloadOfficialMatrixTemplate}
-                      className="w-full mt-2 flex items-center justify-center space-x-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-600/30 transition-all cursor-pointer active:scale-95"
+                      disabled={downloadingTemplate !== null}
+                      className="w-full flex items-center justify-center space-x-2 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-60"
                     >
-                      <Download className="w-4 h-4 text-emerald-800 dark:text-emerald-200" />
-                      <span>১. সদস্য ভিত্তিক টেমপ্লেট (৩১টি ট্যাব) ডাউনলোড</span>
+                      {downloadingTemplate === 'OFFICIAL' ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Download className="w-4 h-4" />
+                      )}
+                      <span>Download Date-Wise (.xlsx)</span>
                     </button>
                   </div>
 
-                  {/* Card 2: Date-wise (Member Fixed, Left: Sl, Date 1-31) */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-b from-white dark:from-slate-900 to-slate-100 dark:to-slate-950 border border-teal-300 dark:border-teal-500/40 space-y-2.5 flex flex-col justify-between shadow-lg">
+                  {/* Card 2: Member-Wise (Per Member) */}
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3 shadow-sm">
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-black text-teal-700 dark:text-teal-300 flex items-center gap-1.5 text-sm">
-                          <span className="w-2.5 h-2.5 rounded-full bg-teal-400 shadow-sm shadow-teal-400"></span>
-                          ২. তারিখ ভিত্তিক টেমপ্লেট (Date-wise)
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-black text-slate-900 dark:text-white">
+                          Member-Wise Sheet
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/90 text-teal-700 dark:text-teal-300 font-mono font-bold border border-teal-300 dark:border-teal-500/40">
-                          Member Fixed
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                          Per Member
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                        • <strong>মেম্বার ডিবি ক্রমিক নং (Ser) অনুযায়ী আলাদা আলাদা ট্যাব:</strong> মেম্বার ডিবি-এর ১..N সিরিয়াল বজায় রেখে সব সদস্যের জন্য পৃথক ট্যাব তৈরি হয়।<br/>
-                        • <strong>সদস্য ফিক্সড:</strong> ব্যানারে নির্দিষ্ট সদস্যের ক্রমিক, <strong>পদবী, নাম ও বিডি নং (শুধু নম্বর)</strong> থাকে。<br/>
-                        • <strong>ফ্রিজ প্যান:</strong> <strong>C কলাম</strong> (তারিখ পর্যন্ত) ও <strong>৫ নম্বর সারি</strong> ফিক্সড/লক থাকে。<br/>
-                        • <strong>ছুটির দিন হাইড:</strong> শুক্র, শনি ও ছুটির দিনের সারি ডিফল্টভাবে হাইড থাকে (প্রয়োজনে আনহাইড করা যাবে)।<br/>
-                        • <strong>ফরম্যাট ও কালার:</strong> আসল <strong>SutonnyMJ ১৬ সাইজ</strong> ফন্ট, <strong>সেল অটো-ফিট (Auto-fit)</strong> এবং সারিভিত্তিক অল্টারনেটিং কালার।
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Member tabs with dates (1–31) & menu columns.
                       </p>
-
-                      {/* Month Selection - Bill Style */}
-                      <div className="pt-1 space-y-1.5">
-                        <label className="text-[10px] text-teal-700 dark:text-teal-300 font-bold flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-                            <span>টেমপ্লেটের মাস নির্বাচন (Month):</span>
-                          </span>
-                        </label>
-                        <div className="flex items-center bg-slate-50 dark:bg-slate-950 rounded-xl px-1.5 py-1 border border-teal-300 dark:border-teal-500/40 shadow-inner justify-between">
-                          <button
-                            type="button"
-                            onClick={handlePrevTemplateMonth}
-                            className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-teal-700 dark:text-teal-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                            title="পূর্ববর্তী মাস (Previous Month)"
-                          >
-                            <ChevronLeft className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                          </button>
-                          <div className="px-2.5 py-0.5 text-center select-none">
-                            <span className="text-xs font-black text-slate-900 dark:text-white flex items-center justify-center space-x-1">
-                              <Calendar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 mr-1" />
-                              <span>{formatBengaliMonthYear(templateMonth)}</span>
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={handleNextTemplateMonth}
-                            className="w-7 h-7 flex items-center justify-center bg-gradient-to-b from-slate-100 dark:from-slate-700 via-slate-100 dark:via-slate-800 to-slate-200 dark:to-slate-900 hover:from-slate-200 dark:hover:from-slate-600 hover:to-slate-300 dark:hover:to-slate-700 text-teal-700 dark:text-teal-300 hover:text-slate-900 dark:hover:text-white rounded-lg transition-all cursor-pointer border-t border-slate-300 dark:border-slate-600/80 border-x border-slate-300 dark:border-slate-700/80 border-b-[2.5px] border-b-slate-300 dark:border-b-slate-950 shadow-[0_2px_4px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] active:translate-y-[1.5px] active:border-b active:shadow-[0_0_1px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.6)]"
-                            title="পরবর্তী মাস (Next Month)"
-                          >
-                            <ChevronRight className="w-3.5 h-3.5 stroke-[2.5] drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Optional Member Selection Dropdown */}
-                      <div className="pt-1">
-                        <label className="text-[10px] text-teal-300/80 font-bold block mb-1">
-                          সদস্য নির্বাচন (ঐচ্ছিক):
-                        </label>
-                        <select
-                          value={dateTemplateMemberId}
-                          onChange={(e) => setDateTemplateMemberId(e.target.value)}
-                          className="w-full bg-slate-50 dark:bg-slate-950 border border-teal-300 dark:border-teal-500/40 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:border-teal-400 cursor-pointer"
-                        >
-                          <option value="ALL">সকল সদস্য ({sortedUnitMembers.length} জন - মেম্বার ডিবি ক্রমিক নং অনুযায়ী সবার আলাদা আলাদা ট্যাব)</option>
-                          {sortedUnitMembers.map((m: any, mIdx: number) => {
-                            const rank = formatRankBn(m.Rank || m.rank || '');
-                            const name = m.name_bn || m.NameBn || formatMemberNameBn(m.Surname || m.Name || '') || m.Surname || m.Name || '';
-                            const bd = m['BD No'] || m.airman_id || '';
-                            const cleanBd = String(bd).replace(/\D/g, '');
-                            return (
-                              <option key={m.airman_id || mIdx} value={m.airman_id || bd}>
-                                {String(mIdx + 1).padStart(2, '0')}. {rank} {name} {cleanBd ? `(${cleanBd})` : ''}
-                              </option>
-                            );
-                          })}
-                        </select>
-                      </div>
+                      <select
+                        value={dateTemplateMemberId}
+                        onChange={(e) => setDateTemplateMemberId(e.target.value)}
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:border-teal-500 cursor-pointer"
+                      >
+                        <option value="ALL">All Members ({sortedUnitMembers.length})</option>
+                        {sortedUnitMembers.map((m: any, mIdx: number) => {
+                          const rank = formatRankBn(getMemberBanglaRank(m) || m.Rank || m.rank || '');
+                          const name = getMemberBanglaName(m) || m.nameBn || m.Name_BN || m.name_bn || m.NameBn || formatMemberNameBn(m.Surname || m.Name || '') || m.Surname || m.Name || '';
+                          const bd = m['BD No'] || m.airman_id || '';
+                          const cleanBd = String(bd).replace(/\D/g, '');
+                          return (
+                            <option key={m.airman_id || mIdx} value={m.airman_id || bd}>
+                              {String(mIdx + 1).padStart(2, '0')}. {rank} {name} {cleanBd ? `(${cleanBd})` : ''}
+                            </option>
+                          );
+                        })}
+                      </select>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => handleDownloadDateWiseMatrixTemplate()}
-                      className="w-full mt-2 flex items-center justify-center space-x-2 py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-xs font-black shadow-md shadow-teal-600/30 transition-all cursor-pointer active:scale-95"
+                      disabled={downloadingTemplate !== null}
+                      className="w-full flex items-center justify-center space-x-2 py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer disabled:opacity-60"
                     >
-                      <Download className="w-4 h-4 text-teal-800 dark:text-teal-200" />
-                      <span>২. তারিখ ভিত্তিক টেমপ্লেট ডাউনলোড (XLSX)</span>
+                      {downloadingTemplate === 'DATEWISE' ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Download className="w-4 h-4" />
+                      )}
+                      <span>Download Member-Wise (.xlsx)</span>
                     </button>
                   </div>
                 </div>
@@ -3722,7 +3606,7 @@ export const ImportPosSalesModal: React.FC<ImportPosSalesModalProps> = ({
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="font-black text-slate-900 dark:text-white text-sm">{batch.displayDate}</span>
                                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-mono">
-                                  {batch.templateType === 'MEMBER_WISE_MATRIX' ? 'সদস্য ভিত্তিক' : batch.templateType === 'DATE_WISE_MATRIX' ? 'তারিখ ভিত্তিক' : 'লিস্ট'}
+                                  {batch.templateType === 'MEMBER_WISE_MATRIX' ? 'তারিখ ভিত্তিক' : batch.templateType === 'DATE_WISE_MATRIX' ? 'সদস্য ভিত্তিক' : 'লিস্ট'}
                                 </span>
                                 {batch.appliedMemberDue && (
                                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 font-bold">

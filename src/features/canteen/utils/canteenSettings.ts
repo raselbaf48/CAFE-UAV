@@ -16,12 +16,17 @@ export interface DisplayedItemName {
 
 export interface CanteenConfig {
   name: string;
+  unitName?: string;
+  baseName?: string;
   logoUrl: string;
   managerName: string;
   adminImage: string;
   phone: string;
   password: string;
   managerBdNo?: string;
+  masterManagerName?: string;
+  masterManagerBdNo?: string;
+  masterPin?: string;
   footer?: string;
   preOrderEnabled?: boolean;
   preOrderStartTime?: string; // HH:mm (24-hour format) e.g. "08:00"
@@ -34,12 +39,17 @@ export interface CanteenConfig {
 
 export const DEFAULT_CANTEEN_CONFIG: CanteenConfig = {
   name: 'CAFE UAV',
+  unitName: '155 UASU',
+  baseName: 'BAF BASE ZHR',
   logoUrl: '/155-uasu-baf-logo.png',
   managerName: '',
   adminImage: '',
   phone: '',
   password: '1111',
   managerBdNo: '',
+  masterManagerName: 'LAC Rizwan Islam',
+  masterManagerBdNo: '48456',
+  masterPin: '53539919',
   footer: 'Official Canteen of UAV | Integrity and Service',
   preOrderEnabled: true,
   preOrderStartTime: '18:00',
@@ -49,6 +59,49 @@ export const DEFAULT_CANTEEN_CONFIG: CanteenConfig = {
   menuDisplayLanguage: 'bn',
   inventoryDisplayLanguage: 'bn'
 };
+
+/**
+ * Checks if the currently logged-in Canteen user is the Master Manager (BD/48456 LAC Rizwan Islam).
+ */
+export function isMasterManagerSession(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const raw = sessionStorage.getItem('baf_canteen_auth_state_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.isMasterManager === true) return true;
+      const bd = String(parsed?.member?.bdNo || parsed?.member?.code || '').replace(/\D/g, '');
+      if (bd === '48456') return true;
+    }
+  } catch {}
+  return false;
+}
+
+/**
+ * Returns the clean canteen name without decorative plate emojis.
+ */
+export function getCleanCanteenName(config?: CanteenConfig): string {
+  const cfg = config || getCanteenConfig();
+  const cleaned = String(cfg?.name || '')
+    .replace(/🍽️/g, '')
+    .replace(/🍽/g, '')
+    .trim();
+  return cleaned || 'CAFE UAV';
+}
+
+/**
+ * Returns the canteen title for Bengali statement slips/canvas.
+ * Uses 'ক্যাফে ইউএভি' when the canteen name is the default 'CAFE UAV',
+ * or the user's custom canteen name when changed.
+ */
+export function getCanteenStatementTitle(config?: CanteenConfig): string {
+  const clean = getCleanCanteenName(config);
+  const normalized = clean.replace(/\s+/g, '').toUpperCase();
+  if (!normalized || normalized === 'CAFEUAV') {
+    return 'ক্যাফে ইউএভি';
+  }
+  return clean;
+}
 
 /**
  * Returns formatted item name based on current or provided display language setting.

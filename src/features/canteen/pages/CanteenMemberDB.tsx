@@ -1265,69 +1265,6 @@ export const CanteenMemberDB: React.FC = () => {
         </div>
       </div>
 
-      {/* Current Manager Banner Card (Only place to view & change Canteen Manager) */}
-      <div className="bg-gradient-to-r from-white dark:from-slate-900 via-indigo-950/40 to-slate-200 dark:to-slate-900 border border-indigo-300 dark:border-indigo-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
-        <div className="flex items-center space-x-3.5 min-w-0 flex-1">
-          {/* Manager Avatar */}
-          <div className="w-13 h-13 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-indigo-500/50 flex items-center justify-center font-black text-xl text-indigo-600 dark:text-indigo-400 overflow-hidden shrink-0 shadow-md">
-            {canteenConfig?.adminImage ? (
-              <img
-                src={resolveImageUrl(canteenConfig.adminImage)}
-                alt={canteenConfig.managerName || 'Manager'}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-              />
-            ) : (
-              <span>{(canteenConfig?.managerName || 'M').charAt(0)}</span>
-            )}
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center space-x-2 flex-wrap">
-              <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-indigo-500/25 border border-indigo-400/40 text-indigo-700 dark:text-indigo-300">
-                CURRENT MANAGER
-              </span>
-              {canteenConfig?.managerBdNo && (
-                <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
-                  BD: {canteenConfig.managerBdNo}
-                </span>
-              )}
-            </div>
-            <h3 className="text-base font-black text-slate-900 dark:text-white truncate leading-tight mt-0.5">
-              {canteenConfig?.managerName || 'No Manager Assigned Yet'}
-            </h3>
-            <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-              {canteenConfig?.phone && (
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1">
-                  <Phone className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                  <span>{canteenConfig.phone}</span>
-                </p>
-              )}
-              <span className="text-[10px] text-slate-500">•</span>
-              <span className="text-[11px] text-amber-600 dark:text-amber-400 font-mono font-bold flex items-center gap-1">
-                <KeyRound className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                <span>System Key: {canteenConfig?.password || '1111'}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Change Manager Button */}
-        <button
-          type="button"
-          onClick={() => {
-            setManagerSearchTerm('');
-            setShowManagerModal(true);
-          }}
-          className="w-full sm:w-auto px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center space-x-2 shadow-md shadow-indigo-950 transition-all cursor-pointer active:scale-95 shrink-0 border border-indigo-400/30"
-          title="Change Active Canteen Manager"
-        >
-          <ShieldCheck className="w-4 h-4 text-indigo-800 dark:text-indigo-200" />
-          <span>Change Manager</span>
-        </button>
-      </div>
-
       {/* Search & Filter Bar */}
       <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 md:p-4 space-y-3 shadow-md">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">

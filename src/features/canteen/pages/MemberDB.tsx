@@ -56,7 +56,7 @@ import {
   Camera
 } from 'lucide-react';
 import { supabase } from '../../../supabase';
-import { resolveImageUrl, fetchDirectImageUrl, getCanteenConfig, saveCanteenConfig } from '../utils/canteenSettings';
+import { resolveImageUrl, fetchDirectImageUrl, getCanteenConfig, saveCanteenConfig, getCleanCanteenName, getCanteenStatementTitle } from '../utils/canteenSettings';
 import { processGalleryImage } from '../utils/imageUpload';
 import { formatCanteenDate } from '../utils/dateUtils';
 import { DateNavigator, getTodayYMD } from '../components/DateNavigator';
@@ -125,7 +125,8 @@ import {
   fetchCanteenMenuOnce, 
   getCanteenMenuCache,
   setCanteenMenuCache,
-  normalizeCatalogKey
+  normalizeCatalogKey,
+  resolveMenuPriceForMonth
 } from '../utils/canteenMenuData';
 import { getCanteenMenuItemOrder, sortCanteenMenuItems } from '../utils/menuOrdering';
 import { playCelebrationSound } from '../utils/audioFeedback';
@@ -587,8 +588,8 @@ export const DEFAULT_MENU_PRICES: Record<string, number> = {
   'চিকেন স্যান্ডউইচ': 40
 };
 
-// Robust catalog price resolver with multi-spelling Bengali and English normalization
-export const lookupCatalogPrice = (itemName: string, catalog: any[] = []): number => {
+// Robust catalog price resolver with multi-spelling Bengali and English normalization & month-scope awareness
+export const lookupCatalogPrice = (itemName: string, catalog: any[] = [], monthKey?: string): number => {
   if (!itemName) return 0;
   const raw = String(itemName).trim();
   const clean = raw.toUpperCase().replace(/\s+/g, ' ');
@@ -610,7 +611,7 @@ export const lookupCatalogPrice = (itemName: string, catalog: any[] = []): numbe
              (normSearch && (normCEn === normSearch || normCBn === normSearch || normCBn === normBn));
     });
     if (direct && Number(direct.price ?? direct.Price) > 0) {
-      return Number(direct.price ?? direct.Price);
+      return resolveMenuPriceForMonth(direct, monthKey) || Number(direct.price ?? direct.Price);
     }
 
     const fuzzy = activeCatalog.find((c: any) => {
@@ -625,7 +626,7 @@ export const lookupCatalogPrice = (itemName: string, catalog: any[] = []): numbe
                              (normCBn && (normCBn.includes(normSearch) || normSearch.includes(normCBn)))));
     });
     if (fuzzy && Number(fuzzy.price ?? fuzzy.Price) > 0) {
-      return Number(fuzzy.price ?? fuzzy.Price);
+      return resolveMenuPriceForMonth(fuzzy, monthKey) || Number(fuzzy.price ?? fuzzy.Price);
     }
   }
 
@@ -1479,6 +1480,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
 
       if (!isAmountChangeCorrection) {
         let computedCharge: number | null = null;
+        const txMonth = getTxEffectiveMonth(tx);
 
         if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
           const liveGross = tx.soldItems.reduce((sum: number, si: any) => {
@@ -1488,10 +1490,21 @@ export const MemberDB: React.FC<MemberDBProps> = ({
             const idMatch = (si.menuItemId || si.id)
               ? menuCatalog.find((c: any) => String(c.id) === String(si.menuItemId || si.id))
               : null;
-            const idRate = idMatch ? Number(idMatch.price ?? idMatch.Price) : 0;
-            const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog) || lookupCatalogPrice(si.name || '', menuCatalog));
             const recordedPrice = Number(si.price ?? si.rate ?? 0);
-            const rate = liveCatRate > 0 ? liveCatRate : (recordedPrice > 0 ? recordedPrice : 0);
+            const idRate = idMatch ? resolveMenuPriceForMonth(idMatch, txMonth) : 0;
+            const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog, txMonth) || lookupCatalogPrice(si.name || '', menuCatalog, txMonth));
+            let rate = recordedPrice > 0 ? recordedPrice : (liveCatRate > 0 ? liveCatRate : 0);
+            if (idMatch) {
+              if (idMatch.priceApplyScope === 'initial') {
+                rate = Number(idMatch.price ?? idMatch.Price) || rate;
+              } else if (idMatch.priceApplyScope === 'running_month' && idMatch.priceEffectiveFromMonth && txMonth && /^\d{4}-\d{2}$/.test(txMonth)) {
+                if (txMonth >= idMatch.priceEffectiveFromMonth) {
+                  rate = Number(idMatch.price ?? idMatch.Price) || rate;
+                } else {
+                  rate = recordedPrice > 0 ? recordedPrice : (resolveMenuPriceForMonth(idMatch, txMonth) || rate);
+                }
+              }
+            }
             return sum + (rate * qty);
           }, 0);
           const discount = Number(tx.discount || 0);
@@ -1505,14 +1518,14 @@ export const MemberDB: React.FC<MemberDBProps> = ({
             if (match) {
               const nm = formatItemNameBn(match[1].trim()) || match[1].trim();
               const q = parseInt(match[2], 10) || 1;
-              const rate = lookupCatalogPrice(nm, menuCatalog);
+              const rate = lookupCatalogPrice(nm, menuCatalog, txMonth);
               if (rate > 0) {
                 liveSum += rate * q;
                 hasCatalogMatch = true;
               }
             } else {
               const nm = formatItemNameBn(part.trim()) || part.trim();
-              const rate = lookupCatalogPrice(nm, menuCatalog);
+              const rate = lookupCatalogPrice(nm, menuCatalog, txMonth);
               if (rate > 0) {
                 liveSum += rate;
                 hasCatalogMatch = true;
@@ -1832,7 +1845,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
       fullNumber = '880' + fullNumber;
     }
     const name = memberName ? memberName.trim() : 'সম্মানিত সদস্য';
-    let msg = `আসসালামু আলাইকুম ${name}, CAFE UAV ক্যান্টিন সংক্রান্ত বিষয়ে যোগাযোগ করছি।`;
+    let msg = `আসসালামু আলাইকুম ${name}, ${getCleanCanteenName(canteenConfig)} ক্যান্টিন সংক্রান্ত বিষয়ে যোগাযোগ করছি।`;
     if (dueAmount && dueAmount > 0) {
       msg += ` আপনার বর্তমান বকেয়া বিল ৳${dueAmount}।`;
     }
@@ -2765,18 +2778,30 @@ export const MemberDB: React.FC<MemberDBProps> = ({
       // Skip previous due initial bill - it is displayed in the বকেয়া বিল summary row
       if (itemsStr.includes('বকেয়া বিল')) return;
 
+      const txMonth = getTxEffectiveMonth(tx) || (statementMonth !== 'ALL' ? statementMonth : '');
+
       // 1. If tx has structured soldItems array (from POS)
       if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
         tx.soldItems.forEach((si: any) => {
           const rawName = String(si.menuItemName || si.name || 'ক্যান্টিন খাদ্যদ্রব্য').trim();
           const name = formatItemNameBn(rawName) || rawName;
           const qty = Number(si.qty || si.quantity || 1);
-          // Prioritize recorded purchase price so historical transactions stay accurate and match POS & DB Due!
           const recordedPrice = Number(si.price ?? si.rate ?? 0);
           const idMatch = (si.menuItemId || si.id) ? (menuCatalog.find((c: any) => String(c.id) === String(si.menuItemId || si.id))) : null;
-          const idRate = idMatch ? Number(idMatch.price ?? idMatch.Price) : 0;
-          const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog) || lookupCatalogPrice(si.name || '', menuCatalog));
-          const itemRate = recordedPrice > 0 ? recordedPrice : (liveCatRate > 0 ? liveCatRate : 0);
+          const idRate = idMatch ? resolveMenuPriceForMonth(idMatch, txMonth) : 0;
+          const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog, txMonth) || lookupCatalogPrice(si.name || '', menuCatalog, txMonth));
+          let itemRate = recordedPrice > 0 ? recordedPrice : (liveCatRate > 0 ? liveCatRate : 0);
+          if (idMatch) {
+            if (idMatch.priceApplyScope === 'initial') {
+              itemRate = Number(idMatch.price ?? idMatch.Price) || itemRate;
+            } else if (idMatch.priceApplyScope === 'running_month' && idMatch.priceEffectiveFromMonth && txMonth && /^\d{4}-\d{2}$/.test(txMonth)) {
+              if (txMonth >= idMatch.priceEffectiveFromMonth) {
+                itemRate = Number(idMatch.price ?? idMatch.Price) || itemRate;
+              } else {
+                itemRate = recordedPrice > 0 ? recordedPrice : (resolveMenuPriceForMonth(idMatch, txMonth) || itemRate);
+              }
+            }
+          }
           const itemTotal = itemRate > 0 ? itemRate * qty : (Number(tx.amount || 0) / (tx.soldItems.length || 1));
 
           if (!itemMap.has(name)) {
@@ -2801,7 +2826,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
           const name = formatItemNameBn(rawName) || rawName;
           const qty = parseInt(match[2], 10) || 1;
           const total = Number(tx.amount || 0);
-          let rate = lookupCatalogPrice(name, menuCatalog);
+          let rate = lookupCatalogPrice(name, menuCatalog, txMonth);
           if (rate <= 0) {
             rate = qty > 0 ? Math.round((total / qty) * 100) / 100 : total;
           }
@@ -2823,7 +2848,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
             name = formatItemNameBn(rawName) || rawName;
           }
           const total = Number(tx.amount || 0);
-          let rate = lookupCatalogPrice(name, menuCatalog);
+          let rate = lookupCatalogPrice(name, menuCatalog, txMonth);
           if (rate <= 0) rate = total;
 
           if (!itemMap.has(name)) {
@@ -2841,11 +2866,11 @@ export const MemberDB: React.FC<MemberDBProps> = ({
           if (match) {
             const q = parseInt(match[2], 10) || 1;
             const nm = formatItemNameBn(match[1].trim()) || match[1].trim();
-            const r = lookupCatalogPrice(nm, menuCatalog);
+            const r = lookupCatalogPrice(nm, menuCatalog, txMonth);
             parsed.push({ name: nm, qty: q, rate: r });
           } else {
             const nm = formatItemNameBn(p.trim()) || p.trim();
-            const r = lookupCatalogPrice(nm, menuCatalog);
+            const r = lookupCatalogPrice(nm, menuCatalog, txMonth);
             parsed.push({ name: nm, qty: 1, rate: r });
           }
         });
@@ -2879,7 +2904,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
         const rawName = itemsStr.trim();
         const name = formatItemNameBn(rawName) || rawName;
         const total = Number(tx.amount || 0);
-        let rate = lookupCatalogPrice(name, menuCatalog);
+        let rate = lookupCatalogPrice(name, menuCatalog, txMonth);
         if (rate <= 0) rate = total;
 
         if (!itemMap.has(name)) {
@@ -2895,12 +2920,14 @@ export const MemberDB: React.FC<MemberDBProps> = ({
     const rows: StatementItemRow[] = [];
     itemMap.forEach((val) => {
       const safeQty = val.qty > 0 ? val.qty : 1;
-      // 1. Direct catalog lookup for accurate unit price (দর)
-      let finalRate = lookupCatalogPrice(val.itemName, menuCatalog);
+      // 1. Check recorded rates from the month's transactions first so historical months keep their historical rate
+      let finalRate = val.rates.length > 0
+        ? Math.round(val.rates[val.rates.length - 1] * 100) / 100
+        : 0;
 
-      // 2. If not found in catalog, check recorded rates from transactions
-      if (finalRate <= 0 && val.rates.length > 0) {
-        finalRate = Math.round(val.rates[0] * 100) / 100;
+      // 2. Fallback to month-aware catalog lookup
+      if (finalRate <= 0) {
+        finalRate = lookupCatalogPrice(val.itemName, menuCatalog, statementMonth);
       }
 
       // 3. Fallback to unit cost
@@ -2912,10 +2939,13 @@ export const MemberDB: React.FC<MemberDBProps> = ({
         finalRate = val.total;
       }
 
-      // Calculate accurate total (পরিমাণ × দর)
-      const calculatedTotal = (finalRate > 0 && safeQty > 0)
-        ? Math.round(finalRate * safeQty * 100) / 100
-        : Math.round(val.total * 100) / 100;
+      const allSameRate = val.rates.length <= 1 || val.rates.every((r) => Math.abs(r - val.rates[0]) < 0.01);
+      // Calculate accurate total (পরিমাণ × দর) or use exact accumulated total when spanning multiple months with different rates
+      const calculatedTotal = (!allSameRate && val.total > 0)
+        ? Math.round(val.total * 100) / 100
+        : ((finalRate > 0 && safeQty > 0)
+            ? Math.round(finalRate * safeQty * 100) / 100
+            : Math.round(val.total * 100) / 100);
 
       rows.push({
         itemName: val.itemName,
@@ -3036,7 +3066,8 @@ export const MemberDB: React.FC<MemberDBProps> = ({
   ) => {
     const rank = getMemberBanglaRank(member) || formatRankBn(member.Rank || member.rank || '');
     const surname = getMemberBanglaName(member) || formatMemberNameBn(member.Surname || member.surname || '');
-    const fileName = `ক্যাফে_ইউএভি_${rank}_${surname}_বিল.png`;
+    const statementTitle = getCanteenStatementTitle(canteenConfig);
+    const fileName = `${statementTitle.replace(/\s+/g, '_')}_${rank}_${surname}_বিল.png`;
 
     let file = statementImageFile;
     let blob = statementImageBlob;
@@ -3104,7 +3135,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
       try {
         await navigator.share({
           files: [file],
-          title: `ক্যাফে ইউএভি - ${rank} ${surname}`,
+          title: `${statementTitle} - ${rank} ${surname}`,
           text: shareText
         });
         return;
@@ -3147,7 +3178,8 @@ export const MemberDB: React.FC<MemberDBProps> = ({
   ) => {
     const rank = getMemberBanglaRank(member) || formatRankBn(member.Rank || member.rank || '');
     const surname = getMemberBanglaName(member) || formatMemberNameBn(member.Surname || member.surname || '');
-    const fileName = `ক্যাফে_ইউএভি_${rank}_${surname}_বিল.png`;
+    const statementTitle = getCanteenStatementTitle(canteenConfig);
+    const fileName = `${statementTitle.replace(/\s+/g, '_')}_${rank}_${surname}_বিল.png`;
 
     let contact = (member.Contact || member.contact || member['Mobile No'] || '').trim();
     if (!contact) {
@@ -4418,15 +4450,28 @@ export const MemberDB: React.FC<MemberDBProps> = ({
         return;
       }
 
+      const txMonth = getTxEffectiveMonth(tx) || (statementMonth !== 'ALL' ? statementMonth : '');
+
       if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
         tx.soldItems.forEach((si: any) => {
           const name = String(si.menuItemName || si.name || 'ক্যান্টিন খাদ্যদ্রব্য').trim();
           const qty = Number(si.qty || si.quantity || 1);
           const recordedPrice = Number(si.price ?? si.rate ?? 0);
           const idMatch = (si.menuItemId || si.id) ? (menuCatalog.find((c: any) => String(c.id) === String(si.menuItemId || si.id))) : null;
-          const idRate = idMatch ? Number(idMatch.price ?? idMatch.Price) : 0;
-          const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog) || lookupCatalogPrice(si.name || '', menuCatalog));
-          const itemRate = recordedPrice > 0 ? recordedPrice : (liveCatRate > 0 ? liveCatRate : 0);
+          const idRate = idMatch ? resolveMenuPriceForMonth(idMatch, txMonth) : 0;
+          const liveCatRate = idRate > 0 ? idRate : (lookupCatalogPrice(name, menuCatalog, txMonth) || lookupCatalogPrice(si.name || '', menuCatalog, txMonth));
+          let itemRate = recordedPrice > 0 ? recordedPrice : (liveCatRate > 0 ? liveCatRate : 0);
+          if (idMatch) {
+            if (idMatch.priceApplyScope === 'initial') {
+              itemRate = Number(idMatch.price ?? idMatch.Price) || itemRate;
+            } else if (idMatch.priceApplyScope === 'running_month' && idMatch.priceEffectiveFromMonth && txMonth && /^\d{4}-\d{2}$/.test(txMonth)) {
+              if (txMonth >= idMatch.priceEffectiveFromMonth) {
+                itemRate = Number(idMatch.price ?? idMatch.Price) || itemRate;
+              } else {
+                itemRate = recordedPrice > 0 ? recordedPrice : (resolveMenuPriceForMonth(idMatch, txMonth) || itemRate);
+              }
+            }
+          }
           const itemTotal = itemRate > 0 ? itemRate * qty : (Number(tx.amount || 0) / (tx.soldItems.length || 1));
           addItem(name, qty, itemTotal, itemRate);
         });
@@ -4440,7 +4485,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
           const name = match[1].trim();
           const qty = parseInt(match[2], 10) || 1;
           const total = Number(tx.amount || 0);
-          let rate = lookupCatalogPrice(name, menuCatalog);
+          let rate = lookupCatalogPrice(name, menuCatalog, txMonth);
           if (rate <= 0) rate = qty > 0 ? Math.round((total / qty) * 100) / 100 : total;
           addItem(name, qty, total, rate);
         } else {
@@ -4449,7 +4494,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
             name = `ক্যান্টিন বিল (${formatBengaliMonthYear(tx.monthKey || statementMonth)})`;
           }
           const total = Number(tx.amount || 0);
-          let rate = lookupCatalogPrice(name, menuCatalog);
+          let rate = lookupCatalogPrice(name, menuCatalog, txMonth);
           if (rate <= 0) rate = total;
           addItem(name, 1, total, rate);
         }
@@ -4460,11 +4505,11 @@ export const MemberDB: React.FC<MemberDBProps> = ({
           if (match) {
             const q = parseInt(match[2], 10) || 1;
             const nm = match[1].trim();
-            const r = lookupCatalogPrice(nm, menuCatalog);
+            const r = lookupCatalogPrice(nm, menuCatalog, txMonth);
             parsed.push({ name: nm, qty: q, rate: r });
           } else {
             const nm = p.trim();
-            const r = lookupCatalogPrice(nm, menuCatalog);
+            const r = lookupCatalogPrice(nm, menuCatalog, txMonth);
             parsed.push({ name: nm, qty: 1, rate: r });
           }
         });
@@ -4700,7 +4745,8 @@ export const MemberDB: React.FC<MemberDBProps> = ({
 
     const rank = getMemberBanglaRank(statementMember) || formatRankBn(statementMember.Rank || statementMember.rank || '');
     const surname = getMemberBanglaName(statementMember) || formatMemberNameBn(statementMember.Surname || statementMember.surname || '');
-    const fileName = `ক্যাফে_ইউএভি_${rank}_${surname}_বিল.png`;
+    const statementTitle = getCanteenStatementTitle(canteenConfig);
+    const fileName = `${statementTitle.replace(/\s+/g, '_')}_${rank}_${surname}_বিল.png`;
 
     let isCancelled = false;
 
@@ -4767,7 +4813,8 @@ export const MemberDB: React.FC<MemberDBProps> = ({
     try {
       const rank = getMemberBanglaRank(statementMember) || formatRankBn(statementMember?.['Rank'] || statementMember?.rank || '');
       const surname = getMemberBanglaName(statementMember) || formatMemberNameBn(statementMember?.['Surname'] || statementMember?.surname || 'Member');
-      const fileName = `ক্যাফে_ইউএভি_${rank}_${surname}_বিল.png`;
+      const statementTitle = getCanteenStatementTitle(canteenConfig);
+      const fileName = `${statementTitle.replace(/\s+/g, '_')}_${rank}_${surname}_বিল.png`;
 
       let blob = statementImageBlob;
       if (!blob) {
@@ -6306,7 +6353,7 @@ export const MemberDB: React.FC<MemberDBProps> = ({
                 <div className="text-center mb-5">
                   <div className="flex items-center justify-center space-x-2 text-2xl sm:text-3xl font-black text-black tracking-tight">
                     <span>🍽️</span>
-                    <span>ক্যাফে ইউএভি</span>
+                    <span>{getCanteenStatementTitle(canteenConfig)}</span>
                     <span>🍽️</span>
                   </div>
                   <p className="text-sm sm:text-base font-bold text-slate-700 mt-1">

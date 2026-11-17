@@ -2566,9 +2566,13 @@ ${combinedText.substring(0, 30000)}
     }
   });
 
-// 8.1. Direct Load Official 155 UASU Parade State Roster (01 Jul - 31 Aug)
+  // Allow browser caching for pre-bundled deps, hashed assets, and static media while keeping HTML/API fresh
   app.use((req, res, next) => {
-    if (!req.path.startsWith('/node_modules/.vite/')) {
+    if (req.path.startsWith('/assets/')) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.(?:png|jpg|jpeg|webp|svg|ico|woff2?|ttf)$/i.test(req.path)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    } else if (!req.path.startsWith('/node_modules/.vite/')) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');
       res.setHeader('Expires', '0');

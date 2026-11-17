@@ -6,7 +6,7 @@ import {
   Clock, Filter, ChevronRight, X, Utensils, Receipt, FileText,
   PieChart, Award, Eye, Download, Layers, ShieldCheck
 } from 'lucide-react';
-import { resolveImageUrl } from '../utils/canteenSettings';
+import { resolveImageUrl, getCanteenConfig, getCleanCanteenName, CanteenConfig } from '../utils/canteenSettings';
 import { formatCanteenDate, toYMDDate } from '../utils/dateUtils';
 import { getSafeCanteenTransactions } from '../utils/canteenCloudSync';
 
@@ -16,6 +16,16 @@ interface CafePerformanceViewProps {
 }
 
 export const CafePerformanceView: React.FC<CafePerformanceViewProps> = ({ members, catalog }) => {
+  const [canteenConfig, setCanteenConfig] = useState<CanteenConfig>(() => getCanteenConfig());
+
+  useEffect(() => {
+    const handleCfg = (e: any) => {
+      setCanteenConfig(e?.detail ? { ...getCanteenConfig(), ...e.detail } : getCanteenConfig());
+    };
+    window.addEventListener('canteen_settings_updated', handleCfg);
+    return () => window.removeEventListener('canteen_settings_updated', handleCfg);
+  }, []);
+
   // Date filtering state
   const todayYMD = useMemo(() => toYMDDate(new Date()), []);
   const [dateFilterMode, setDateFilterMode] = useState<'today' | 'yesterday' | 'week' | 'month' | 'custom' | 'all'>('today');
@@ -1340,8 +1350,10 @@ export const CafePerformanceView: React.FC<CafePerformanceViewProps> = ({ member
 
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 space-y-3 font-mono text-xs">
               <div className="text-center pb-2 border-b border-slate-200 dark:border-slate-800">
-                <h4 className="font-black text-slate-900 dark:text-white text-sm">🍽️ CAFE UAV 🍽️</h4>
-                <p className="text-[10px] text-slate-600 dark:text-slate-400">Air Force Base Canteen</p>
+                <h4 className="font-black text-slate-900 dark:text-white text-sm">{canteenConfig.name || '🍽️ CAFE UAV 🍽️'}</h4>
+                <p className="text-[10px] text-slate-600 dark:text-slate-400">
+                  {[canteenConfig.unitName || '155 UASU', canteenConfig.baseName || 'BAF BASE ZHR'].filter(Boolean).join(' • ')}
+                </p>
                 <p className="text-[10px] text-slate-500">Tx ID: {String(selectedTxForReceipt.id).slice(-8)}</p>
               </div>
 
@@ -1402,7 +1414,7 @@ export const CafePerformanceView: React.FC<CafePerformanceViewProps> = ({ member
                 <Printer className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <div>
                   <h3 className="text-base font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                    CAFE UAV - DAILY SALES REPORT
+                    {getCleanCanteenName(canteenConfig)} - DAILY SALES REPORT
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">Report Date: {activeDateLabel}</p>
                 </div>
@@ -1419,8 +1431,10 @@ export const CafePerformanceView: React.FC<CafePerformanceViewProps> = ({ member
             {/* Printable Paper Body */}
             <div id="cafe-printable-report" className="bg-white text-slate-900 p-6 rounded-2xl overflow-y-auto flex-1 space-y-6 font-sans">
               <div className="text-center border-b-2 border-slate-200 dark:border-slate-900 pb-4">
-                <h2 className="text-2xl font-black tracking-widest uppercase">CAFE UAV</h2>
-                <h4 className="text-sm font-bold uppercase text-slate-600">DAILY SALES & PERFORMANCE STATEMENT</h4>
+                <h2 className="text-2xl font-black tracking-widest uppercase">{getCleanCanteenName(canteenConfig)}</h2>
+                <h4 className="text-sm font-bold uppercase text-slate-600">
+                  {[canteenConfig.unitName || '155 UASU', canteenConfig.baseName || 'BAF BASE ZHR'].filter(Boolean).join(' • ')} — DAILY SALES & PERFORMANCE STATEMENT
+                </h4>
                 <p className="text-xs text-slate-500 mt-1 font-mono">Statement Period: {activeDateLabel}</p>
               </div>
 

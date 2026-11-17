@@ -6,7 +6,7 @@ import { supabase } from '../../../supabase';
 import { resolveImageUrl, getItemDisplayName } from '../utils/canteenSettings';
 import { queuePushKeyToCloud, pushKeyToCloud } from '../utils/canteenCloudSync';
 import { processGalleryImage } from '../utils/imageUpload';
-import { getCanteenMenuCache, fetchCanteenMenuOnce, setCanteenMenuCache, updateSingleMenuItemInCache, isOneTimeBoxItem, normalizeCatalogKey, deduplicateCanteenMenuItems, saveUserMenuOverride, getUserMenuOverrides } from '../utils/canteenMenuData';
+import { getCanteenMenuCache, fetchCanteenMenuOnce, setCanteenMenuCache, updateSingleMenuItemInCache, isOneTimeBoxItem, normalizeCatalogKey, deduplicateCanteenMenuItems, saveUserMenuOverride, getUserMenuOverrides, getRunningMonthKeyForMenu, applyMenuPriceUpdateToTransactions } from '../utils/canteenMenuData';
 import { calculateMenuItemStockInfo, getRawInventoryItems, getMenuRecipes } from '../utils/recipeManager';
 import { getMenuItemBanglaName, saveMenuItemBanglaName, getMenuBanglaNamesMap } from '../utils/menuBanglaNames';
 import { sortCanteenMenuItems } from '../utils/menuOrdering';
@@ -145,15 +145,18 @@ export const MenuManagement: React.FC = () => {
   const [showAdd, setShowAdd] = useState(false);
   const [editingItem, setEditingItem] = useState<any | null>(null);
   const [formData, setFormData] = useState({ name_bn: '', name_en: '', price: '', max: '', DP: '' });
+  const [priceApplyScope, setPriceApplyScope] = useState<'running_month' | 'initial'>('running_month');
 
   const openAddModal = () => {
     setEditingItem(null);
+    setPriceApplyScope('running_month');
     setFormData({ name_bn: '', name_en: '', price: '', max: '50', DP: '' });
     setShowAdd(true);
   };
 
   const openEditModal = (item: any) => {
     setEditingItem(item);
+    setPriceApplyScope('running_month');
     setFormData({
       name_bn: item.name_bn || item['Name (BN)'] || getMenuItemBanglaName(item) || '',
       name_en: item.name_en || item.name || '',
@@ -179,6 +182,12 @@ export const MenuManagement: React.FC = () => {
       const oldNameBn = String(editingItem.name_bn || '').trim();
       const nowIso = new Date().toISOString();
 
+      const runningMonthKey = getRunningMonthKeyForMenu();
+      const effectiveFromMonth = priceApplyScope === 'running_month' ? runningMonthKey : 'initial';
+      const resolvedPreviousPrice = priceApplyScope === 'running_month'
+        ? ((oldPrice > 0 && oldPrice !== priceNum) ? oldPrice : (Number(editingItem.previousPrice) || oldPrice || priceNum))
+        : priceNum;
+
       const updatedItem = {
         ...editingItem,
         name_bn: nameBn,
@@ -187,6 +196,9 @@ export const MenuManagement: React.FC = () => {
         name_en: nameEn,
         name: nameEn,
         price: priceNum,
+        priceApplyScope,
+        priceEffectiveFromMonth: effectiveFromMonth,
+        previousPrice: resolvedPreviousPrice,
         max: maxNum,
         stock: maxNum,
         DP: dpTrimmed,
@@ -212,107 +224,19 @@ export const MenuManagement: React.FC = () => {
       localStorage.setItem('canteen_menu_items_catalog_v1', JSON.stringify(updated));
       setCanteenMenuCache(updated);
 
-      // Recalculate and update past transactions in canteen_txs in real-time
-      try {
-        const rawTxs = localStorage.getItem('canteen_txs');
-        if (rawTxs) {
-          const txs = JSON.parse(rawTxs);
-          let txsChanged = false;
-          const updatedTxs = txs.map((tx: any) => {
-            let hasItem = false;
-            let newSoldItems = tx.soldItems;
-
-            if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
-              newSoldItems = tx.soldItems.map((si: any) => {
-                const matchesId = String(si.menuItemId || si.id) === String(editingItem.id);
-                const normSi = normalizeCatalogKey(si.menuItemName || si.name || '');
-                const matchesName = (normSi && (
-                  normSi === normalizeCatalogKey(oldNameEn) ||
-                  normSi === normalizeCatalogKey(nameEn) ||
-                  normSi === normalizeCatalogKey(oldNameBn) ||
-                  normSi === normalizeCatalogKey(nameBn) ||
-                  normSi.includes(normalizeCatalogKey(nameEn)) ||
-                  normSi.includes(normalizeCatalogKey(nameBn))
-                ));
-
-                if (matchesId || matchesName) {
-                  hasItem = true;
-                  txsChanged = true;
-                  return {
-                    ...si,
-                    menuItemId: editingItem.id,
-                    menuItemName: nameBn || nameEn,
-                    price: priceNum
-                  };
-                }
-                return si;
-              });
-
-              if (hasItem) {
-                const totalGross = newSoldItems.reduce(
-                  (sum: number, si: any) => sum + (Number(si.price || 0) * Number(si.qty || si.quantity || 1)),
-                  0
-                );
-                const discount = Number(tx.discount || 0);
-                const newAmount = Math.max(0, totalGross - discount);
-                return {
-                  ...tx,
-                  soldItems: newSoldItems,
-                  items: newSoldItems.map((si: any) => `${si.menuItemName} (${si.qty || 1})`).join(', '),
-                  originalAmount: totalGross,
-                  amount: newAmount
-                };
-              }
-            } else if (tx.items && typeof tx.items === 'string') {
-              const normItems = normalizeCatalogKey(tx.items);
-              const isMatch = normItems.includes(normalizeCatalogKey(oldNameEn)) ||
-                normItems.includes(normalizeCatalogKey(nameEn)) ||
-                normItems.includes(normalizeCatalogKey(oldNameBn)) ||
-                normItems.includes(normalizeCatalogKey(nameBn));
-              if (isMatch) {
-                const parts = tx.items.split(',').map((s: string) => s.trim()).filter(Boolean);
-                let liveSum = 0;
-                let matched = false;
-                for (const part of parts) {
-                  const match = part.match(/^(.+?)\s*\(([0-9]+)\)$/);
-                  if (match) {
-                    const nm = match[1].trim();
-                    const q = parseInt(match[2], 10) || 1;
-                    const normPart = normalizeCatalogKey(nm);
-                    if (
-                      normPart === normalizeCatalogKey(oldNameEn) || 
-                      normPart === normalizeCatalogKey(nameEn) || 
-                      normPart === normalizeCatalogKey(oldNameBn) || 
-                      normPart === normalizeCatalogKey(nameBn)
-                    ) {
-                      liveSum += priceNum * q;
-                      matched = true;
-                    }
-                  }
-                }
-                if (matched && liveSum > 0) {
-                  txsChanged = true;
-                  const discount = Number(tx.discount || 0);
-                  return {
-                    ...tx,
-                    originalAmount: liveSum,
-                    amount: Math.max(0, liveSum - discount)
-                  };
-                }
-              }
-            }
-            return tx;
-          });
-
-          if (txsChanged) {
-            localStorage.setItem('canteen_txs', JSON.stringify(updatedTxs));
-            queuePushKeyToCloud('canteen_txs');
-            window.dispatchEvent(new Event('canteen_txs_updated'));
-          }
-        }
-      } catch (err) {
-        console.warn('Error updating past txs on menu price change:', err);
-      }
+      // Recalculate and update transactions in canteen_txs according to selected Price Apply Scope
+      applyMenuPriceUpdateToTransactions({
+        itemId: editingItem.id,
+        nameEn,
+        nameBn,
+        oldNameEn,
+        oldNameBn,
+        newPrice: priceNum,
+        oldPrice,
+        applyScope: priceApplyScope,
+        runningMonthKey,
+        pushToCloud: pushKeyToCloud
+      });
 
       // Sync updated menu item to Cloud & Supabase immediately (0ms)
       queuePushKeyToCloud('canteen_daily_menu');
@@ -658,6 +582,55 @@ export const MenuManagement: React.FC = () => {
                             <input required type="number" min="0" value={formData.max ?? ""} onChange={e => setFormData({...formData, max: e.target.value})} className="w-full px-4 py-2.5 border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white font-mono font-bold rounded-xl outline-none focus:border-emerald-500 text-xs sm:text-sm" placeholder="50" />
                         </div>
                     </div>
+
+                    {editingItem && (
+                      <div className="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-500/25 rounded-2xl p-3 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <label className="text-[10px] font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                            <span>Price Apply Option (নতুন মূল্য কার্যকর হবে)</span>
+                          </label>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setPriceApplyScope('running_month')}
+                            className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2 ${
+                              priceApplyScope === 'running_month'
+                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-[11px] font-black">Running Month (চলতি মাস)</span>
+                                <span className="text-[8px] font-black uppercase px-1.5 py-0.2 rounded bg-white/20">Default</span>
+                              </div>
+                              <p className={`text-[9px] leading-snug mt-0.5 ${priceApplyScope === 'running_month' ? 'text-indigo-100' : 'text-slate-500'}`}>
+                                চলতি মাসের বিল নতুন দামে, আগের মাস আগের দামে থাকবে।
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setPriceApplyScope('initial')}
+                            className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2 ${
+                              priceApplyScope === 'initial'
+                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <span className="text-[11px] font-black block">From Initial (শুরু থেকে)</span>
+                              <p className={`text-[9px] leading-snug mt-0.5 ${priceApplyScope === 'initial' ? 'text-indigo-100' : 'text-slate-500'}`}>
+                                শুরু থেকে সকল মাসের বিল নতুন দামে হবে।
+                              </p>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     <div className="space-y-2">
                         <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">Photo / DP (আইটেমের ছবি)</label>
                         <div className="flex items-center gap-3 p-3 bg-slate-100/90 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl">

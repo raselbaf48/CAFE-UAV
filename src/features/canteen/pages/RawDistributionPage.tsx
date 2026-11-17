@@ -41,7 +41,7 @@ import {
   getEffectiveRawUnitCost,
   formatRecipeRawItemsString
 } from '../utils/recipeManager';
-import { resolveImageUrl } from '../utils/canteenSettings';
+import { resolveImageUrl, getCanteenConfig, getCleanCanteenName } from '../utils/canteenSettings';
 import { playCelebrationSound } from '../utils/audioFeedback';
 import { pushKeyToCloud, pullKeyFromCloud } from '../utils/canteenCloudSync';
 import { saveMenuItemBanglaName, getMenuItemBanglaName } from '../utils/menuBanglaNames';
@@ -803,9 +803,10 @@ export const RawDistributionPage: React.FC = () => {
   // Copy Scaled Requisition text
   const handleCopyMarketList = () => {
     if (!scalerMenu) return;
+    const cfg = getCanteenConfig();
     const lines = [
       `📋 *Kitchen Production Requisition*`,
-      `🏢 CAFE UAV (155 UASU BAF)`,
+      `🏢 ${getCleanCanteenName(cfg)} (${[cfg.unitName || '155 UASU', cfg.baseName || 'BAF BASE ZHR'].filter(Boolean).join(' • ')})`,
       `🍲 *Menu Dish:* ${scalerMenu.name}`,
       `👥 *Batch Size:* ${scalerPaxCount} Persons`,
       `📅 *Date:* ${new Date().toLocaleDateString('en-GB')}`,

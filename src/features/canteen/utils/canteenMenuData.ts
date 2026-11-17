@@ -17,6 +17,10 @@ export interface CanteenMenuItem {
   image?: string;
   created_at?: string;
   updated_at?: string;
+  priceApplyScope?: 'running_month' | 'initial';
+  priceEffectiveFromMonth?: string;
+  previousPrice?: number;
+  priceHistoryByMonth?: Record<string, number>;
   [key: string]: any;
 }
 
@@ -848,4 +852,371 @@ export function findMemberWithArchiveFallback(identifier: string, activeMembers?
     return (cleanId && mBd === cleanId) || mAirman === identifier.toLowerCase() || mAirman === `airman-${cleanId}`;
   }) || null;
 }
+
+const MONTH_NAME_MAP_FOR_MENU: Record<string, string> = {
+  jan: '01', january: '01',
+  feb: '02', february: '02',
+  mar: '03', march: '03',
+  apr: '04', april: '04',
+  may: '05',
+  jun: '06', june: '06',
+  jul: '07', july: '07',
+  aug: '08', august: '08',
+  sep: '09', sept: '09', september: '09',
+  oct: '10', october: '10',
+  nov: '11', november: '11',
+  dec: '12', december: '12',
+};
+
+export function getTxMonthKeyForMenu(dateStr?: string): string {
+  if (!dateStr) return '';
+  const s = String(dateStr).trim();
+  const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})/);
+  if (isoMatch) {
+    return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}`;
+  }
+  const dmyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (dmyMatch) {
+    const p1 = parseInt(dmyMatch[1], 10);
+    const p2 = parseInt(dmyMatch[2], 10);
+    const month = p2 <= 12 ? p2 : p1;
+    return `${dmyMatch[3]}-${String(month).padStart(2, '0')}`;
+  }
+  const textMatch = s.match(/([A-Za-z]+)\s+(\d{4})/);
+  if (textMatch) {
+    const mCode = MONTH_NAME_MAP_FOR_MENU[textMatch[1].toLowerCase()];
+    if (mCode) return `${textMatch[2]}-${mCode}`;
+  }
+  const d = new Date(s);
+  if (!isNaN(d.getTime())) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+  return '';
+}
+
+export function getTxEffectiveMonthKey(tx: any): string {
+  if (!tx) return '';
+  if (tx.monthKey && /^\d{4}-\d{2}$/.test(String(tx.monthKey).trim())) {
+    return String(tx.monthKey).trim();
+  }
+  return getTxMonthKeyForMenu(tx.date || tx.timestamp || tx.created_at || tx.createdAt);
+}
+
+export function getRunningMonthKeyForMenu(): string {
+  const d = new Date();
+  const sysKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  if (typeof window === 'undefined') return sysKey;
+  try {
+    const txsRaw = localStorage.getItem('canteen_txs');
+    const txs = txsRaw ? JSON.parse(txsRaw) : [];
+    if (Array.isArray(txs) && txs.length > 0) {
+      const validMonths = new Set<string>();
+      txs.forEach((tx: any) => {
+        if (!tx || tx.status === 'VOID') return;
+        const mKey = getTxEffectiveMonthKey(tx);
+        if (mKey && /^\d{4}-\d{2}$/.test(mKey)) {
+          validMonths.add(mKey);
+        }
+      });
+      if (validMonths.size > 0) {
+        if (validMonths.has(sysKey)) return sysKey;
+        const sorted = Array.from(validMonths).sort();
+        return sorted[sorted.length - 1];
+      }
+    }
+  } catch {}
+  return sysKey;
+}
+
+export function resolveMenuPriceForMonth(item: any, monthKey?: string): number {
+  if (!item) return 0;
+  const currentPrice = Number(item.price) || 0;
+  if (!monthKey || monthKey === 'ALL' || !/^\d{4}-\d{2}$/.test(monthKey)) {
+    return currentPrice;
+  }
+  if (item.priceHistoryByMonth && typeof item.priceHistoryByMonth === 'object') {
+    const exactMonthPrice = Number(item.priceHistoryByMonth[monthKey]);
+    if (exactMonthPrice > 0) {
+      return exactMonthPrice;
+    }
+  }
+  const scope = item.priceApplyScope;
+  const effectiveFrom = item.priceEffectiveFromMonth;
+  const prevPrice = Number(item.previousPrice);
+  if (
+    scope === 'running_month' &&
+    effectiveFrom &&
+    effectiveFrom !== 'initial' &&
+    /^\d{4}-\d{2}$/.test(effectiveFrom) &&
+    monthKey < effectiveFrom &&
+    prevPrice > 0
+  ) {
+    return prevPrice;
+  }
+  return currentPrice;
+}
+
+export interface ApplyMenuPriceUpdateParams {
+  itemId: string;
+  nameEn: string;
+  nameBn?: string;
+  oldNameEn?: string;
+  oldNameBn?: string;
+  newPrice: number;
+  oldPrice?: number;
+  applyScope: 'running_month' | 'initial';
+  runningMonthKey?: string;
+  pushToCloud?: (key: string, val: any) => Promise<any>;
+}
+
+export function applyMenuPriceUpdateToTransactions(params: ApplyMenuPriceUpdateParams): void {
+  if (typeof window === 'undefined') return;
+  const {
+    itemId,
+    nameEn,
+    nameBn = '',
+    oldNameEn = '',
+    oldNameBn = '',
+    newPrice,
+    oldPrice = 0,
+    applyScope,
+    runningMonthKey: providedRunningMonth,
+    pushToCloud
+  } = params;
+
+  try {
+    const runningMonthKey = providedRunningMonth || getRunningMonthKeyForMenu();
+    const rawTxs = localStorage.getItem('canteen_txs');
+    if (!rawTxs) return;
+    const txs = JSON.parse(rawTxs);
+    if (!Array.isArray(txs) || txs.length === 0) return;
+
+    const cleanId = String(itemId || '').trim().toLowerCase();
+    const normNewEn = normalizeCatalogKey(nameEn);
+    const normNewBn = normalizeCatalogKey(nameBn);
+    const normOldEn = normalizeCatalogKey(oldNameEn || nameEn);
+    const normOldBn = normalizeCatalogKey(oldNameBn || nameBn);
+
+    const isMatchingName = (candidate: string): boolean => {
+      if (!candidate) return false;
+      const normCand = normalizeCatalogKey(candidate);
+      if (!normCand) return false;
+      return Boolean(
+        (normNewEn && normCand === normNewEn) ||
+        (normNewBn && normCand === normNewBn) ||
+        (normOldEn && normCand === normOldEn) ||
+        (normOldBn && normCand === normOldBn)
+      );
+    };
+
+    const menuCatalog = getCanteenMenuCache();
+    let txsChanged = false;
+    const memberDueDelta: Record<string, number> = {};
+
+    const updatedTxs = txs.map((tx: any) => {
+      if (!tx || tx.status === 'VOID') return tx;
+      let txModified = false;
+      const oldTxAmount = Number(tx.originalAmount ?? tx.amount ?? 0);
+      const txMonth = getTxEffectiveMonthKey(tx) || runningMonthKey;
+      const shouldApplyNewPrice =
+        applyScope === 'initial' ||
+        !txMonth ||
+        !/^\d{4}-\d{2}$/.test(txMonth) ||
+        txMonth >= runningMonthKey;
+
+      let updatedSoldItems = tx.soldItems;
+      let newCalculatedTotal = 0;
+
+      if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
+        let hasMatchedSoldItem = false;
+        updatedSoldItems = tx.soldItems.map((si: any) => {
+          const siId = String(si.menuItemId || si.id || '').trim().toLowerCase();
+          const siName = String(si.menuItemName || si.name || '').trim();
+          const isMatch = (cleanId && siId === cleanId) || isMatchingName(siName);
+
+          if (isMatch) {
+            hasMatchedSoldItem = true;
+            const recordedRate = Number(si.price ?? si.rate ?? si.unitPrice ?? 0);
+            let targetRate = recordedRate;
+
+            if (shouldApplyNewPrice) {
+              targetRate = newPrice;
+            } else {
+              // Previous month when 'running_month' is selected: preserve recorded price, or lock oldPrice if missing
+              targetRate = recordedRate > 0 ? recordedRate : (oldPrice > 0 ? oldPrice : newPrice);
+            }
+
+            const targetName = nameEn || si.menuItemName || si.name;
+            if (recordedRate !== targetRate || si.menuItemName !== targetName) {
+              txModified = true;
+            }
+            const qty = Number(si.quantity ?? si.qty ?? 1);
+            newCalculatedTotal += targetRate * qty;
+            return {
+              ...si,
+              menuItemName: targetName,
+              price: targetRate,
+              rate: targetRate
+            };
+          } else {
+            const qty = Number(si.quantity ?? si.qty ?? 1);
+            const rate = Number(si.price ?? si.rate ?? si.unitPrice ?? 0);
+            newCalculatedTotal += rate * qty;
+            return si;
+          }
+        });
+
+        if (!hasMatchedSoldItem) {
+          txModified = false;
+        }
+      } else if (typeof tx.items === 'string' && tx.items.trim()) {
+        // String-only tx.items e.g. "সিঙ্গারা (2), চা (1)"
+        const parts = tx.items.split(',').map((s: string) => s.trim()).filter(Boolean);
+        let hasMatchedStringItem = false;
+        let stringTotal = 0;
+        const rebuiltSoldItems: any[] = [];
+
+        parts.forEach((p: string) => {
+          const m = p.match(/^(.*?)\s*(?:\((\d+)\)|x\s*(\d+))?$/i);
+          const rawName = m ? m[1].trim() : p.trim();
+          const qty = m ? parseInt(m[2] || m[3] || '1', 10) : 1;
+          if (!rawName || rawName.toLowerCase().includes('bill settlement') || rawName.toLowerCase().includes('wallet deposit')) {
+            return;
+          }
+          if (isMatchingName(rawName)) {
+            hasMatchedStringItem = true;
+            const targetRate = shouldApplyNewPrice
+              ? newPrice
+              : (oldPrice > 0 ? oldPrice : newPrice);
+            stringTotal += targetRate * qty;
+            rebuiltSoldItems.push({
+              menuItemId: itemId,
+              menuItemName: nameEn || rawName,
+              quantity: qty,
+              price: targetRate,
+              rate: targetRate
+            });
+          } else {
+            const normPart = normalizeCatalogKey(rawName);
+            const catItem = menuCatalog.find((c: any) =>
+              normalizeCatalogKey(c.name || '') === normPart ||
+              normalizeCatalogKey(c.name_en || '') === normPart ||
+              normalizeCatalogKey(c.nameBn || '') === normPart ||
+              normalizeCatalogKey(c.name_bn || '') === normPart
+            );
+            const catRate = catItem ? resolveMenuPriceForMonth(catItem, txMonth) : 0;
+            stringTotal += catRate * qty;
+            rebuiltSoldItems.push({
+              menuItemId: catItem?.id || rawName,
+              menuItemName: catItem?.name || rawName,
+              quantity: qty,
+              price: catRate,
+              rate: catRate
+            });
+          }
+        });
+
+        if (hasMatchedStringItem && stringTotal > 0) {
+          txModified = true;
+          newCalculatedTotal = stringTotal;
+          updatedSoldItems = rebuiltSoldItems;
+        }
+      }
+
+      if (!txModified) return tx;
+      txsChanged = true;
+
+      let updatedItemsStr = tx.items;
+      if (typeof updatedItemsStr === 'string' && nameEn) {
+        if (oldNameEn && oldNameEn.toLowerCase() !== nameEn.toLowerCase()) {
+          const escapedOld = oldNameEn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          updatedItemsStr = updatedItemsStr.replace(new RegExp(escapedOld, 'gi'), nameEn);
+        }
+        if (oldNameBn && nameBn && oldNameBn !== nameBn) {
+          const escapedOldBn = oldNameBn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          updatedItemsStr = updatedItemsStr.replace(new RegExp(escapedOldBn, 'gi'), nameBn);
+        }
+      }
+
+      const finalAmount = newCalculatedTotal > 0 ? newCalculatedTotal : oldTxAmount;
+      const diff = finalAmount - oldTxAmount;
+      const isCreditOrUnpaid =
+        tx.type === 'DUE' ||
+        tx.status === 'UNPAID' ||
+        tx.status === 'PARTIAL' ||
+        (!tx.isSettlement && tx.type !== 'SETTLEMENT' && tx.type !== 'CASH');
+
+      if (diff !== 0 && isCreditOrUnpaid && (tx.bdNo || tx.memberId)) {
+        const cleanBd = String(tx.bdNo || tx.memberId || '').replace(/^airman-/i, '');
+        if (cleanBd && cleanBd !== 'GUEST' && cleanBd !== 'WALK-IN') {
+          memberDueDelta[cleanBd] = (memberDueDelta[cleanBd] || 0) + diff;
+        }
+      }
+
+      return {
+        ...tx,
+        items: updatedItemsStr,
+        soldItems: updatedSoldItems,
+        originalAmount: finalAmount,
+        amount: tx.status === 'PAID' && tx.isSettlement ? tx.amount : finalAmount
+      };
+    });
+
+    if (txsChanged) {
+      localStorage.setItem('canteen_txs', JSON.stringify(updatedTxs));
+      if (pushToCloud) {
+        pushToCloud('canteen_txs', updatedTxs).catch(() => {});
+      }
+
+      const deltaKeys = Object.keys(memberDueDelta);
+      if (deltaKeys.length > 0) {
+        deltaKeys.forEach((bd) => {
+          const delta = memberDueDelta[bd];
+          if (!delta) return;
+          const memKey = `canteen_member_${bd}`;
+          const memRaw = localStorage.getItem(memKey);
+          if (memRaw) {
+            try {
+              const memObj = JSON.parse(memRaw);
+              const nextDue = Math.max(0, (Number(memObj.Due) || 0) + delta);
+              memObj.Due = nextDue;
+              localStorage.setItem(memKey, JSON.stringify(memObj));
+            } catch {}
+          }
+        });
+
+        const memCacheRaw = localStorage.getItem('canteen_members_cache');
+        if (memCacheRaw) {
+          try {
+            const memList = JSON.parse(memCacheRaw);
+            if (Array.isArray(memList)) {
+              const updatedMemList = memList.map((m: any) => {
+                const mBd = String(m['BD No'] || m.bdNo || m.airman_id || '').replace(/^airman-/i, '');
+                if (memberDueDelta[mBd]) {
+                  return {
+                    ...m,
+                    Due: Math.max(0, (Number(m.Due) || 0) + memberDueDelta[mBd])
+                  };
+                }
+                return m;
+              });
+              localStorage.setItem('canteen_members_cache', JSON.stringify(updatedMemList));
+              if (pushToCloud) {
+                pushToCloud('canteen_members_cache', updatedMemList).catch(() => {});
+              }
+            }
+          } catch {}
+        }
+      }
+
+      window.dispatchEvent(new Event('canteen_txs_updated'));
+      window.dispatchEvent(new Event('canteen_tx_updated'));
+      window.dispatchEvent(new Event('canteen_members_updated'));
+      window.dispatchEvent(new Event('canteen_state_updated'));
+    }
+  } catch (err) {
+    console.warn('Error applying menu price update to transactions:', err);
+  }
+}
+
 

@@ -7,6 +7,7 @@ import {
   formatItemNameBn
 } from './canteenBengaliFormat';
 import { sortCanteenMenuItems } from './menuOrdering';
+import { getCanteenStatementTitle } from './canteenSettings';
 
 export interface StatementDateWiseCanvasRow {
   date: string;
@@ -242,9 +243,9 @@ export function generateStatementCanvas(data: StatementCanvasData): HTMLCanvasEl
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // "🍽️ ক্যাফে ইউএভি 🍽️"
+  // Dynamic Canteen Statement Title (e.g. "🍽️ ক্যাফে ইউএভি 🍽️" or custom Canteen Name)
   ctx.font = `bold 24px ${BENGALI_SUTONNY_FONT}`;
-  ctx.fillText('🍽️ ক্যাফে ইউএভি 🍽️', cardWidth / 2, 42);
+  ctx.fillText(`🍽️ ${getCanteenStatementTitle()} 🍽️`, cardWidth / 2, 42);
 
   // "মাসিক বিল বিবরণী"
   ctx.fillStyle = '#1e293b';

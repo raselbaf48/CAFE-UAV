@@ -1,41 +1,34 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy, startTransition } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { isFirebaseConfigured, isFirestoreQuotaExceeded } from '../../../firebase';
 import { fetchCanteenMembersFromFirebase, getPendingDeltaCount } from '../../../services/firebaseFirestoreService';
 import { localDb } from '../../../services/localDatabase';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../i18n';
-import { getCanteenConfig, resolveImageUrl, fetchCanteenConfigFromCloud, CanteenConfig } from '../utils/canteenSettings';
+import { getCanteenConfig, resolveImageUrl, fetchCanteenConfigFromCloud, CanteenConfig, getCleanCanteenName } from '../utils/canteenSettings';
 import { getCanteenMenuCache, fetchCanteenMenuOnce, getCanteenMembersCache, fetchCanteenMembersOnce } from '../utils/canteenMenuData';
 import { getRawInventoryItems } from '../utils/recipeManager';
 import { autoCheckInitialCleanSlate } from '../utils/resetCanteenData';
 import { initCanteenCloudSync, pullAllCanteenDataFromCloud, getCanteenCloudSyncStatus, CloudSyncStatus, preloadImage, preloadAllCanteenMedia } from '../utils/canteenCloudSync';
-import { FirebaseQuotaPopupModal } from '../../../components/FirebaseQuotaPopupModal';
-import { EmployeeDashboard } from '../pages/EmployeeDashboard';
-import { PersonalPortal } from '../pages/PersonalPortal';
-import { PlaceDemand } from '../pages/PlaceDemand';
-import { MyDemands } from '../pages/MyDemands';
-import { ManagerDashboard } from '../pages/ManagerDashboard';
-import { InventoryManagement } from '../pages/InventoryManagement';
-import { DemandManagement } from '../pages/DemandManagement';
-import { MenuManagement } from '../pages/MenuManagement';
-import { BillingManagement } from '../pages/BillingManagement';
-import { MyBill } from '../pages/MyBill';
-import { Reports } from '../pages/Reports';
-import { Settings } from '../pages/Settings';
-import { PosSales } from '../pages/PosSales';
-import { MemberDB } from '../pages/MemberDB';
-import { CanteenInventory } from '../pages/CanteenInventory';
-import { RawInventoryManagement } from '../pages/RawInventoryManagement';
-import { Expenditures } from '../pages/Expenditures';
-import { CanteenReports } from '../pages/CanteenReports';
-import { CanteenSettings } from '../pages/CanteenSettings';
-import { CanteenFund } from '../pages/CanteenFund';
-import { DueRegister } from '../pages/DueRegister';
-import { RawDistributionPage } from '../pages/RawDistributionPage';
-import { AirmanProfileModal } from '../../../components/AirmanProfileModal';
-import { DataRestoreModal } from './DataRestoreModal';
+import { preloadAllCanteenModules } from '../utils/preloadCanteen';
 import { useGlobalTheme } from '../../../utils/themeManager';
+
+const FirebaseQuotaPopupModal = lazy(() => import('../../../components/FirebaseQuotaPopupModal').then(m => ({ default: m.FirebaseQuotaPopupModal })));
+const EmployeeDashboard = lazy(() => import('../pages/EmployeeDashboard').then(m => ({ default: m.EmployeeDashboard })));
+const PersonalPortal = lazy(() => import('../pages/PersonalPortal').then(m => ({ default: m.PersonalPortal })));
+const ManagerDashboard = lazy(() => import('../pages/ManagerDashboard').then(m => ({ default: m.ManagerDashboard })));
+const PosSales = lazy(() => import('../pages/PosSales').then(m => ({ default: m.PosSales })));
+const MemberDB = lazy(() => import('../pages/MemberDB').then(m => ({ default: m.MemberDB })));
+const CanteenInventory = lazy(() => import('../pages/CanteenInventory').then(m => ({ default: m.CanteenInventory })));
+const RawInventoryManagement = lazy(() => import('../pages/RawInventoryManagement').then(m => ({ default: m.RawInventoryManagement })));
+const Expenditures = lazy(() => import('../pages/Expenditures').then(m => ({ default: m.Expenditures })));
+const CanteenReports = lazy(() => import('../pages/CanteenReports').then(m => ({ default: m.CanteenReports })));
+const CanteenSettings = lazy(() => import('../pages/CanteenSettings').then(m => ({ default: m.CanteenSettings })));
+const CanteenFund = lazy(() => import('../pages/CanteenFund').then(m => ({ default: m.CanteenFund })));
+const DueRegister = lazy(() => import('../pages/DueRegister').then(m => ({ default: m.DueRegister })));
+const RawDistributionPage = lazy(() => import('../pages/RawDistributionPage').then(m => ({ default: m.RawDistributionPage })));
+const AirmanProfileModal = lazy(() => import('../../../components/AirmanProfileModal').then(m => ({ default: m.AirmanProfileModal })));
+const DataRestoreModal = lazy(() => import('./DataRestoreModal').then(m => ({ default: m.DataRestoreModal })));
 
 import { Wallet, LayoutDashboard, Coffee, Search, List, CreditCard, ArrowLeft, Utensils, Wifi, HelpCircle, LogIn, Grid, Package as Pkg, ShoppingCart, Users, Banknote, BarChart2, Settings as SettingsIcon, PieChart, Package, UserCircle, X, Menu, User, Eye, EyeOff, Lock, Phone, UtensilsCrossed, Boxes, ClipboardList, Cloud, RefreshCw, Receipt, KeyRound, ChefHat, Landmark, Layers, History, PanelLeft, PanelLeftClose, ChevronDown, LogOut } from 'lucide-react';
 
@@ -61,7 +54,9 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
   const [activeTab, setActiveTab] = useState<string>(isManager ? 'manager_dashboard' : 'personal_portal');
 
   const switchTab = (tabId: string) => {
-    setActiveTab(tabId);
+    startTransition(() => {
+      setActiveTab(tabId);
+    });
     try {
       const container = document.getElementById('canteen-main-content');
       if (container) container.scrollTop = 0;
@@ -150,13 +145,19 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
   const [currentCustomerAirman, setCurrentCustomerAirman] = useState<any>(null);
   const [showRestoreModal, setShowRestoreModal] = useState(false);
 
+  // Dynamic document title synced with Canteen Name
+  useEffect(() => {
+    document.title = `${getCleanCanteenName(canteenConfig)} | Canteen Management`;
+  }, [canteenConfig.name]);
+
   // Cloud config synchronization & eager pre-warming on mount
   useEffect(() => {
-    document.title = 'CAFE UAV | Canteen Management';
+    document.title = `${getCleanCanteenName(canteenConfig)} | Canteen Management`;
     autoCheckInitialCleanSlate();
     const cleanupCloudSync = initCanteenCloudSync({ isLoginSync: true });
 
-    // Instant pre-warming of Members, Menu items (with DPs), Raw Inventory, and Media right after login
+    // Instant pre-warming of Members, Menu items (with DPs), Raw Inventory, Modules, and Media right after login
+    preloadAllCanteenModules();
     getCanteenMembersCache();
     getCanteenMenuCache();
     getRawInventoryItems();
@@ -434,17 +435,19 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
 
   const verifyManagerOtp = (pin: string) => {
     const validKey = (canteenConfig.password || (canteenConfig as any).adminPassword || '1111').trim();
+    const validMasterPin = String(canteenConfig.masterPin || '53539919').trim();
     const entered = pin.trim();
+    const matchedMaster = entered === validMasterPin;
 
-    if (entered === validKey) {
+    if (entered === validKey || matchedMaster) {
       setIsOtpSuccess(true);
       setIsOtpError(false);
       setLoginError('✓ System Key Matched! Logging in...');
       setTimeout(() => {
         setCurrentUser({
-          name: canteenConfig.managerName || 'Canteen Manager',
+          name: matchedMaster ? 'LAC Rizwan Islam' : (canteenConfig.managerName || 'Canteen Manager'),
           role: 'manager',
-          bdNo: canteenConfig.managerBdNo || ''
+          bdNo: matchedMaster ? '48456' : (canteenConfig.managerBdNo || '')
         });
         setActiveTab('manager_dashboard');
         setShowLogin(false);
@@ -635,7 +638,7 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
       case 'reports': return <CanteenReports />;
       case 'fund': return <CanteenFund />;
       case 'raw_distribution': return <RawDistributionPage />;
-      case 'settings': return <CanteenSettings onClose={() => switchTab('manager_dashboard')} />;
+      case 'settings': return <CanteenSettings onClose={() => switchTab('manager_dashboard')} isMasterManager={isMasterManager || String(currentUser?.bdNo || '').replace(/\D/g, '') === '48456'} />;
       default: return null;
     }
   };
@@ -740,7 +743,9 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
 
         const renderCanteenSidebarContent = (isMobileDrawer: boolean) => {
           const isCollapsed = isMobileDrawer ? false : sidebarCollapsed;
-          const brandName = canteenConfig.name.replace(/[^a-zA-Z0-9\s]/g, '').trim() || 'CAFEUAV';
+          const brandName = getCleanCanteenName(canteenConfig);
+          const unitLabel = (canteenConfig.unitName || '155 UASU').trim() || '155 UASU';
+          const baseLabel = (canteenConfig.baseName || 'BAF BASE ZHR').trim() || 'BAF BASE ZHR';
           return (
             <div className="flex flex-col h-full overflow-hidden">
               {/* Brand Header (Matches Office Sidebar) */}
@@ -793,7 +798,7 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
                         {brandName}
                       </div>
                       <div className="text-[10px] font-bold text-[#059669] dark:text-amber-400 uppercase tracking-wider truncate">
-                        Canteen • 155 UASU
+                        Canteen • {unitLabel}
                       </div>
                     </div>
                   </div>
@@ -1102,7 +1107,7 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
               {!isCollapsed && (
                 <div className="px-3 py-2 bg-[#dff0e7] dark:bg-[#042013] border-t border-[#cde7d8] dark:border-[#093c24] shrink-0">
                   <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-emerald-300/60">
-                    <span className="font-semibold truncate">{brandName} • BAF BASE ZHR</span>
+                    <span className="font-semibold truncate">{brandName} • {baseLabel}</span>
                     <span className="text-[10px] text-[#059669] dark:text-emerald-400/70 font-mono font-bold">v2.5</span>
                   </div>
                 </div>
@@ -1177,7 +1182,7 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
                   }}
                 />
                 <span className="font-black text-base text-slate-900 dark:text-white truncate max-w-[150px]">
-                  {canteenConfig.name.replace(/[^a-zA-Z0-9\s]/g, '').trim() || 'CAFEUAV'}
+                  {getCleanCanteenName(canteenConfig)}
                 </span>
               </div>
             </div>
@@ -1233,7 +1238,9 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
          {/* Content View - Zero Black Screen, Instant Tab Display */}
          <div id="canteen-main-content" className={`flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors ${activeTab === 'pos_sales' ? 'p-1.5 sm:p-2.5' : 'p-4 sm:p-8'}`}>
            <div className="w-full">
-             {renderContent()}
+             <Suspense fallback={null}>
+               {renderContent()}
+             </Suspense>
            </div>
          </div>
       
@@ -1357,31 +1364,33 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
         </div>
       )}
 
-      {/* Customer Airman Profile Modal */}
-      {showCustomerProfile && currentCustomerAirman && (
-        <AirmanProfileModal
-          airman={currentCustomerAirman}
-          onClose={() => setShowCustomerProfile(false)}
-          historyOnly={false}
-          role="USER"
-          allowEditDelete={false}
-          canteenOnly={true}
-        />
-      )}
+      <Suspense fallback={null}>
+        {/* Customer Airman Profile Modal */}
+        {showCustomerProfile && currentCustomerAirman && (
+          <AirmanProfileModal
+            airman={currentCustomerAirman}
+            onClose={() => setShowCustomerProfile(false)}
+            historyOnly={false}
+            role="USER"
+            allowEditDelete={false}
+            canteenOnly={true}
+          />
+        )}
 
-      {/* Cloud Quota & Data Recovery Center Modal */}
-      {showRestoreModal && (
-        <DataRestoreModal
-          isOpen={showRestoreModal}
-          onClose={() => setShowRestoreModal(false)}
-          onDataRestored={() => {
-            pullAllCanteenDataFromCloud().catch(() => {});
-          }}
-        />
-      )}
+        {/* Cloud Quota & Data Recovery Center Modal */}
+        {showRestoreModal && (
+          <DataRestoreModal
+            isOpen={showRestoreModal}
+            onClose={() => setShowRestoreModal(false)}
+            onDataRestored={() => {
+              pullAllCanteenDataFromCloud().catch(() => {});
+            }}
+          />
+        )}
 
-      {/* Firebase Quota Exceeded Notification Modal */}
-      <FirebaseQuotaPopupModal />
+        {/* Firebase Quota Exceeded Notification Modal */}
+        <FirebaseQuotaPopupModal />
+      </Suspense>
       </div>
     </div>
   );

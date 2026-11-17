@@ -528,7 +528,8 @@ export const PosSales: React.FC<PosSalesProps> = ({
       });
     }
 
-    const livePrice = matched ? Number(matched.price) : Number(item.price ?? item.unitPrice ?? 0);
+    const recordedPrice = Number(item.price ?? (item as any).rate ?? item.unitPrice ?? 0);
+    const livePrice = recordedPrice > 0 ? recordedPrice : (matched ? Number(matched.price) : 0);
     const liveName = matched
       ? (getMenuItemBanglaName(matched) || matched.name_bn || matched['Name (BN)'] || matched.name)
       : (getMenuItemBanglaName(rawName) || rawName);

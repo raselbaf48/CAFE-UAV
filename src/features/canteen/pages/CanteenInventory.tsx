@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../../../supabase';
 import { resolveImageUrl, fetchDirectImageUrl, getCanteenConfig, getItemDisplayName, CanteenConfig } from '../utils/canteenSettings';
-import { getCanteenMenuCache, setCanteenMenuCache, updateSingleMenuItemInCache, fetchCanteenMenuOnce, normalizeCatalogKey, deduplicateCanteenMenuItems, saveUserMenuOverride, getUserMenuOverrides } from '../utils/canteenMenuData';
+import { getCanteenMenuCache, setCanteenMenuCache, updateSingleMenuItemInCache, fetchCanteenMenuOnce, normalizeCatalogKey, deduplicateCanteenMenuItems, saveUserMenuOverride, getUserMenuOverrides, getRunningMonthKeyForMenu, applyMenuPriceUpdateToTransactions } from '../utils/canteenMenuData';
 import { processGalleryImage } from '../utils/imageUpload';
 import { SaveButton } from '../components/SaveButton';
 import { formatCanteenDate } from '../utils/dateUtils';
@@ -263,6 +263,7 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
   const [modalNotice, setModalNotice] = useState<string>('');
   const [historySearchTerm, setHistorySearchTerm] = useState('');
   const [historyDateFilter, setHistoryDateFilter] = useState(() => getTodayYMD());
+  const [priceApplyScope, setPriceApplyScope] = useState<'running_month' | 'initial'>('running_month');
 
   const handleOpenItemModal = (item: any) => {
     if (readOnly) return;
@@ -273,6 +274,7 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
     setModalNotice('');
     setHistorySearchTerm('');
     setHistoryDateFilter(getTodayYMD());
+    setPriceApplyScope('running_month');
     // 1. Resolve recipe by ID, name, or direct raw item
     let existingRecipe = getRecipeForMenuItem(item.id, item.name, recipes);
     if (!existingRecipe || existingRecipe.length === 0) {
@@ -494,6 +496,14 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
       );
     }
 
+    const oldPrice = Number(selectedItemForModal.price) || 0;
+    const oldBnName = selectedItemForModal.nameBn || selectedItemForModal.name_bn || selectedItemForModal['Name (BN)'] || getMenuItemBanglaName(selectedItemForModal) || '';
+    const runningMonthKey = getRunningMonthKeyForMenu();
+    const effectiveFromMonth = priceApplyScope === 'running_month' ? runningMonthKey : 'initial';
+    const resolvedPreviousPrice = priceApplyScope === 'running_month'
+      ? ((oldPrice > 0 && oldPrice !== parsedPrice) ? oldPrice : (Number(selectedItemForModal.previousPrice) || oldPrice || parsedPrice))
+      : parsedPrice;
+
     const updatedItem = { 
       ...selectedItemForModal, 
       ...payload,
@@ -504,6 +514,9 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
       cost: parsedCost,
       Cost: parsedCost,
       price: parsedPrice,
+      priceApplyScope,
+      priceEffectiveFromMonth: effectiveFromMonth,
+      previousPrice: resolvedPreviousPrice,
       updated_at: new Date().toISOString()
     };
 
@@ -514,6 +527,20 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
     saveUserMenuOverride({ ...updatedItem, oldNameEn: oldName });
     pushKeyToCloud('canteen_menu_items_catalog_v1', newItems).catch(() => {});
     pushKeyToCloud('canteen_user_menu_overrides', getUserMenuOverrides()).catch(() => {});
+
+    // Apply price/name updates to transactions according to selected scope (Running Month vs From Initial)
+    applyMenuPriceUpdateToTransactions({
+      itemId: selectedItemForModal.id,
+      nameEn: modalFormData.name.trim(),
+      nameBn: modalFormData.nameBn?.trim() || '',
+      oldNameEn: selectedItemForModal.name || '',
+      oldNameBn: oldBnName,
+      newPrice: parsedPrice,
+      oldPrice,
+      applyScope: priceApplyScope,
+      runningMonthKey,
+      pushToCloud: pushKeyToCloud
+    });
 
     // Immediate background sync to Supabase (never block the UI!)
     Promise.resolve(
@@ -566,6 +593,7 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
   const handleEdit = (item: any) => {
     setIsEditMode(true);
     setEditingId(item.id);
+    setPriceApplyScope('running_month');
     const existingRec = getRecipeForMenuItem(item.id, item.name);
     const rawList = availableRawItems.length > 0 ? availableRawItems : getRawInventoryItems();
     const recipeCost = calculateMenuItemCost(existingRec, rawList).totalCost;
@@ -631,6 +659,18 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
 
       let targetId = editingId;
       let updatedMenu: any[] = [];
+      const existingEditItem = isEditMode && editingId ? items.find(i => i.id === editingId) : null;
+      const oldPrice = Number(existingEditItem?.price) || 0;
+      const oldNameEn = existingEditItem?.name || '';
+      const oldNameBn = existingEditItem?.nameBn || existingEditItem?.name_bn || existingEditItem?.['Name (BN)'] || '';
+      const runningMonthKey = getRunningMonthKeyForMenu();
+      const effectiveFromMonth = isEditMode ? (priceApplyScope === 'running_month' ? runningMonthKey : 'initial') : 'initial';
+      const resolvedPreviousPrice = isEditMode
+        ? (priceApplyScope === 'running_month'
+            ? ((oldPrice > 0 && oldPrice !== parsedPrice) ? oldPrice : (Number(existingEditItem?.previousPrice) || oldPrice || parsedPrice))
+            : parsedPrice)
+        : parsedPrice;
+
       if (isEditMode && editingId) {
           const { error } = await supabase.from('Canteen_Menu').update(payload).eq('id', editingId);
           if (error) {
@@ -640,7 +680,10 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
             ...i, 
             ...payload, 
             nameBn: newItem.nameBn?.trim(), 
-            name_bn: newItem.nameBn?.trim() 
+            name_bn: newItem.nameBn?.trim(),
+            priceApplyScope,
+            priceEffectiveFromMonth: effectiveFromMonth,
+            previousPrice: resolvedPreviousPrice
           } : i));
           setItems(updatedMenu);
       } else {
@@ -669,78 +712,40 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
 
       // Save to local cache & localStorage
       saveUserMenuOverride({
-        id: targetId,
+        id: targetId || '',
         name: newItem.name.trim(),
         name_en: newItem.name.trim(),
         name_bn: newItem.nameBn?.trim(),
         nameBn: newItem.nameBn?.trim(),
         'Name (BN)': newItem.nameBn?.trim(),
         price: Number(newItem.price) || 0,
+        priceApplyScope: isEditMode ? priceApplyScope : 'initial',
+        priceEffectiveFromMonth: effectiveFromMonth,
+        previousPrice: resolvedPreviousPrice,
         DP: newItem.DP?.trim()
       });
       if (newItem.nameBn?.trim()) {
-        saveMenuItemBanglaName({ id: targetId, name: newItem.name.trim() }, newItem.nameBn.trim());
+        saveMenuItemBanglaName({ id: targetId || undefined, name: newItem.name.trim() }, newItem.nameBn.trim());
       }
       setCanteenMenuCache(updatedMenu);
       localStorage.setItem('canteen_menu_items_list', JSON.stringify(updatedMenu));
       pushKeyToCloud('canteen_menu_items_catalog_v1', updatedMenu);
+      pushKeyToCloud('canteen_user_menu_overrides', getUserMenuOverrides()).catch(() => {});
 
-      // Recalculate past transactions in canteen_txs so statements & history reflect new menu prices
-      try {
-        const rawTxs = localStorage.getItem('canteen_txs');
-        if (rawTxs) {
-          const txs = JSON.parse(rawTxs);
-          let txsChanged = false;
-          const updatedTxs = txs.map((tx: any) => {
-            let hasItem = false;
-            let newSoldItems = tx.soldItems;
-            if (Array.isArray(tx.soldItems) && tx.soldItems.length > 0) {
-              newSoldItems = tx.soldItems.map((si: any) => {
-                const matchesId = String(si.menuItemId || si.id) === String(targetId);
-                const normSi = normalizeCatalogKey(si.menuItemName || si.name || '');
-                const normEn = normalizeCatalogKey(newItem.name);
-                const normBn = normalizeCatalogKey(newItem.nameBn || getMenuItemBanglaName(newItem.name));
-                const matchesName = (normSi && (normSi === normEn || normSi === normBn || normSi.includes(normEn) || normEn.includes(normSi) || normSi.includes(normBn) || normBn.includes(normSi)));
-                if (matchesId || matchesName) {
-                  hasItem = true;
-                  txsChanged = true;
-                  return {
-                    ...si,
-                    menuItemId: targetId,
-                    menuItemName: newItem.nameBn?.trim() || newItem.name.trim(),
-                    price: parsedPrice
-                  };
-                }
-                return si;
-              });
-
-              if (hasItem) {
-                const totalGross = newSoldItems.reduce(
-                  (sum: number, si: any) => sum + (Number(si.price || 0) * Number(si.qty || si.quantity || 1)),
-                  0
-                );
-                const discount = Number(tx.discount || 0);
-                const newAmount = Math.max(0, totalGross - discount);
-                return {
-                  ...tx,
-                  soldItems: newSoldItems,
-                  items: newSoldItems.map((si: any) => `${si.menuItemName} (${si.qty || 1})`).join(', '),
-                  originalAmount: totalGross,
-                  amount: newAmount
-                };
-              }
-            }
-            return tx;
-          });
-
-          if (txsChanged) {
-            localStorage.setItem('canteen_txs', JSON.stringify(updatedTxs));
-            pushKeyToCloud('canteen_txs', updatedTxs).catch(() => {});
-            window.dispatchEvent(new Event('canteen_txs_updated'));
-          }
-        }
-      } catch (err) {
-        console.warn('Error updating previous transactions on menu change in CanteenInventory:', err);
+      // Recalculate transactions in canteen_txs according to selected Price Update Apply Scope
+      if (isEditMode && targetId) {
+        applyMenuPriceUpdateToTransactions({
+          itemId: targetId,
+          nameEn: newItem.name.trim(),
+          nameBn: newItem.nameBn?.trim() || '',
+          oldNameEn,
+          oldNameBn,
+          newPrice: parsedPrice,
+          oldPrice,
+          applyScope: priceApplyScope,
+          runningMonthKey,
+          pushToCloud: pushKeyToCloud
+        });
       }
 
       // Save Bengali name to dictionary, cloud sync & localStorage
@@ -1383,6 +1388,75 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
                               </div>
                            </div>
 
+                           {/* Price Update Apply Scope Option */}
+                           <div className="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-500/25 rounded-2xl p-3.5 space-y-2.5">
+                              <div className="flex items-center justify-between">
+                                 <label className="text-[10px] font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5">
+                                    <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                                    <span>Price Apply Option (নতুন মূল্য কার্যকর হবে)</span>
+                                 </label>
+                                 <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30">
+                                    {priceApplyScope === 'running_month' ? 'Running Month' : 'From Initial'}
+                                 </span>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                 <button
+                                    type="button"
+                                    onClick={() => setPriceApplyScope('running_month')}
+                                    className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+                                       priceApplyScope === 'running_month'
+                                          ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                                    }`}
+                                 >
+                                    <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                                       priceApplyScope === 'running_month' ? 'border-white bg-white/20' : 'border-slate-400 dark:border-slate-600'
+                                    }`}>
+                                       {priceApplyScope === 'running_month' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                                    </div>
+                                    <div className="min-w-0">
+                                       <div className="flex items-center gap-1.5">
+                                          <span className="text-[11px] font-black tracking-tight">Running Month (চলতি মাস থেকে)</span>
+                                          <span className={`text-[8px] font-black uppercase px-1.5 py-0.2 rounded ${
+                                             priceApplyScope === 'running_month'
+                                                ? 'bg-white/20 text-white'
+                                                : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                          }`}>Default</span>
+                                       </div>
+                                       <p className={`text-[10px] leading-snug mt-0.5 ${
+                                          priceApplyScope === 'running_month' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
+                                       }`}>
+                                          শুধু চলতি মাসের বিল নতুন দামে হবে, আগের মাসের বিল আগের দামেই থাকবে।
+                                       </p>
+                                    </div>
+                                 </button>
+
+                                 <button
+                                    type="button"
+                                    onClick={() => setPriceApplyScope('initial')}
+                                    className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+                                       priceApplyScope === 'initial'
+                                          ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                                    }`}
+                                 >
+                                    <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                                       priceApplyScope === 'initial' ? 'border-white bg-white/20' : 'border-slate-400 dark:border-slate-600'
+                                    }`}>
+                                       {priceApplyScope === 'initial' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                                    </div>
+                                    <div className="min-w-0">
+                                       <span className="text-[11px] font-black tracking-tight block">From Initial (শুরু থেকে)</span>
+                                       <p className={`text-[10px] leading-snug mt-0.5 ${
+                                          priceApplyScope === 'initial' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
+                                       }`}>
+                                          শুরু থেকে সকল মাসের বিল নতুন দামে আপডেট হবে।
+                                       </p>
+                                    </div>
+                                 </button>
+                              </div>
+                           </div>
+
                            {/* Photo Upload Section */}
                            <div className="bg-slate-100/90 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 space-y-3">
                               <label className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest block">Photo</label>
@@ -1955,6 +2029,76 @@ export const CanteenInventory: React.FC<{readOnly?: boolean}> = ({readOnly = fal
                         />
                      </div>
                   </div>
+
+                  {isEditMode && (
+                     <div className="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-500/25 rounded-2xl p-3.5 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                           <label className="text-[10px] font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5">
+                              <Calendar className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                              <span>Price Apply Option (নতুন মূল্য কার্যকর হবে)</span>
+                           </label>
+                           <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30">
+                              {priceApplyScope === 'running_month' ? 'Running Month' : 'From Initial'}
+                           </span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                           <button
+                              type="button"
+                              onClick={() => setPriceApplyScope('running_month')}
+                              className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+                                 priceApplyScope === 'running_month'
+                                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                              }`}
+                           >
+                              <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                                 priceApplyScope === 'running_month' ? 'border-white bg-white/20' : 'border-slate-400 dark:border-slate-600'
+                              }`}>
+                                 {priceApplyScope === 'running_month' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                              </div>
+                              <div className="min-w-0">
+                                 <div className="flex items-center gap-1.5">
+                                    <span className="text-[11px] font-black tracking-tight">Running Month (চলতি মাস থেকে)</span>
+                                    <span className={`text-[8px] font-black uppercase px-1.5 py-0.2 rounded ${
+                                       priceApplyScope === 'running_month'
+                                          ? 'bg-white/20 text-white'
+                                          : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                    }`}>Default</span>
+                                 </div>
+                                 <p className={`text-[10px] leading-snug mt-0.5 ${
+                                    priceApplyScope === 'running_month' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
+                                 }`}>
+                                    শুধু চলতি মাসের বিল নতুন দামে হবে, আগের মাসের বিল আগের দামেই থাকবে।
+                                 </p>
+                              </div>
+                           </button>
+
+                           <button
+                              type="button"
+                              onClick={() => setPriceApplyScope('initial')}
+                              className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
+                                 priceApplyScope === 'initial'
+                                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/20'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                              }`}
+                           >
+                              <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+                                 priceApplyScope === 'initial' ? 'border-white bg-white/20' : 'border-slate-400 dark:border-slate-600'
+                              }`}>
+                                 {priceApplyScope === 'initial' && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                              </div>
+                              <div className="min-w-0">
+                                 <span className="text-[11px] font-black tracking-tight block">From Initial (শুরু থেকে)</span>
+                                 <p className={`text-[10px] leading-snug mt-0.5 ${
+                                    priceApplyScope === 'initial' ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'
+                                 }`}>
+                                    শুরু থেকে সকল মাসের বিল নতুন দামে আপডেট হবে।
+                                 </p>
+                              </div>
+                           </button>
+                        </div>
+                     </div>
+                  )}
 
                   {/* Photo Upload (Browse Gallery only - No Link Box) */}
                   <div className="bg-slate-100/90 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">

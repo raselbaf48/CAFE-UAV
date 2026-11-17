@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { fetchDirectImageUrl, getCanteenConfig, fetchCanteenConfigFromCloud } from '../features/canteen/utils/canteenSettings';
 import { getCanteenMembersCache } from '../features/canteen/utils/canteenMembersCache';
 import { getCanteenMenuCache, fetchCanteenMenuOnce, fetchCanteenMembersOnce } from '../features/canteen/utils/canteenMenuData';
 import { getRawInventoryItems } from '../features/canteen/utils/recipeManager';
 import { syncCanteenMembersFromCloud, pullAllCanteenDataFromCloud, preloadAllCanteenMedia } from '../features/canteen/utils/canteenCloudSync';
+import { preloadCanteenLayout, prewarmCanteenRuntime } from '../features/canteen/utils/preloadCanteen';
 import { isFirebaseConfigured, isFirestoreQuotaExceeded } from '../firebase';
 import { fetchCanteenMembersFromFirebase } from '../services/firebaseFirestoreService';
 
@@ -12,9 +13,20 @@ import { Logo155UASU } from './Logo155UASU';
 import { X, Shield, ArrowRight, AlertCircle, CheckCircle2, Lock, LogIn, ChevronRight, ChevronUp, Eye, EyeOff, Building2, Coffee, Loader2, Sparkles, Check, Sun, Moon, Monitor } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { getAppConfig, isFeatureActive } from '../utils/appConfig';
-import { CanteenLayout } from '../features/canteen/components/CanteenLayout';
 import { useGlobalTheme } from '../utils/themeManager';
-import { AppUpdateModal } from './AppUpdateModal';
+
+const CanteenLayout = lazy(() =>
+  preloadCanteenLayout().then((m) => ({ default: m.CanteenLayout }))
+);
+const AppUpdateModal = lazy(() =>
+  import('./AppUpdateModal').then((m) => ({ default: m.AppUpdateModal }))
+);
+
+try {
+  if (typeof window !== 'undefined' && sessionStorage.getItem('baf_canteen_auth_state_v1')) {
+    preloadCanteenLayout().catch(() => {});
+  }
+} catch {}
 
 import { setUserSession, validateUserLogin, getDetailedUsers, saveDetailedUsers } from '../utils/authSession';
 import {
@@ -177,7 +189,13 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
       fetchCanteenConfigFromCloud().catch(() => {});
     }
 
+    // Background pre-load all Canteen layout, page modules, caches, and media immediately after login screen paints
+    const prewarmFrame = requestAnimationFrame(() => {
+      prewarmCanteenRuntime();
+    });
+
     return () => {
+      cancelAnimationFrame(prewarmFrame);
       window.removeEventListener('baf_portal_preference_changed', handlePortalChanged);
       window.removeEventListener('canteen_settings_updated', handleCfgUpdate);
       window.removeEventListener('storage', handleCfgUpdate);
@@ -235,10 +253,12 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
   const confirmPinRef = useRef<HTMLDivElement>(null);
   const lastAutoLoginPin = useRef<string>('');
 
-  // Reset auto-login flag when bdInput changes
+  // Reset auto-login flag when bdInput, passwordInput cleared, or logged out
   useEffect(() => {
-    lastAutoLoginPin.current = '';
-  }, [bdInput]);
+    if (!passwordInput || !isCanteenAuth) {
+      lastAutoLoginPin.current = '';
+    }
+  }, [bdInput, passwordInput, isCanteenAuth]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -259,8 +279,51 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
 
   // Auto Login Check: Auto logs in as soon as the manually entered PIN matches
   useEffect(() => {
-    if (activeTab !== 'Canteen' && passwordInput.length > 0 && bdInput.trim().length > 0 && !isLoading && !successAirman && !isResetMode) {
+    if (
+      passwordInput.length > 0 &&
+      bdInput.trim().length > 0 &&
+      !isLoading &&
+      !successAirman &&
+      !isResetMode &&
+      !(activeTab === 'Canteen' && isCanteenAuth)
+    ) {
       if (passwordInput === lastAutoLoginPin.current) return;
+
+      if (activeTab === 'Canteen') {
+        const cfg = getCanteenConfig();
+        const cleanInput = bdInput.replace(/^BD\/?/i, '').trim();
+        const cleanLower = cleanInput.toLowerCase();
+        const cleanDigits = cleanInput.replace(/\D/g, '').toLowerCase();
+        const currentMgrBd = (cfg.managerBdNo || '').replace(/^BD\/?/i, '').replace(/\D/g, '').trim().toLowerCase();
+        const isMasterManager = cleanLower === '48456' || cleanDigits === '48456';
+        const isCurrentManager = Boolean(currentMgrBd && (cleanLower === currentMgrBd || cleanDigits === currentMgrBd));
+
+        const canteenList = getCanteenMembersCache();
+        const matchedCanteenMember = canteenList.find((m: any) => {
+          const mBd = String(m['BD No'] || m.bdNo || '').replace(/\D/g, '').toLowerCase();
+          const mAid = String(m.airman_id || '').replace(/^airman-/i, '').toLowerCase();
+          const mBdRaw = String(m['BD No'] || m.bdNo || '').replace(/^BD\/?/i, '').trim().toLowerCase();
+          return (cleanDigits && mBd === cleanDigits) || mBdRaw === cleanLower || mAid === cleanLower;
+        });
+
+        const isRoleManager = String(matchedCanteenMember?.Role || matchedCanteenMember?.role || '').trim().toLowerCase() === 'manager';
+        const isDesignatedManagerLogin = isMasterManager || isCurrentManager || isRoleManager;
+
+        if (isDesignatedManagerLogin) {
+          const enteredPin = passwordInput.trim();
+          const expectedMgrKey = String(cfg.password || '1111').trim();
+          const expectedMasterPin = String(cfg.masterPin || '53539919').trim();
+          const isPinValid = isMasterManager
+            ? enteredPin === expectedMasterPin
+            : enteredPin === expectedMgrKey;
+
+          if (isPinValid) {
+            lastAutoLoginPin.current = passwordInput;
+            handleSubmit({ preventDefault: () => {} } as React.FormEvent);
+          }
+        }
+        return;
+      }
 
       const cleanInput = bdInput.replace(/^BD\/?/i, '').replace(/\s+/g, '').trim().toLowerCase();
       const cleanDigits = cleanInput.replace(/\D/g, '');
@@ -307,7 +370,7 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
         handleSubmit({ preventDefault: () => {} } as React.FormEvent);
       }
     }
-  }, [passwordInput, bdInput, isLoading, successAirman, isResetMode, airmen, activeTab]);
+  }, [passwordInput, bdInput, isLoading, successAirman, isResetMode, airmen, activeTab, isCanteenAuth]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -354,11 +417,16 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
           return;
         }
         const expectedMgrKey = String(cfg.password || '1111').trim();
-        const isPinValid =
-          enteredPin === expectedMgrKey ||
-          (isMasterManager && (enteredPin === '1124' || enteredPin === '48456' || enteredPin === '1111'));
+        const expectedMasterPin = String(cfg.masterPin || '53539919').trim();
+        const isPinValid = isMasterManager
+          ? enteredPin === expectedMasterPin
+          : enteredPin === expectedMgrKey;
         if (!isPinValid) {
-          setErrorMsg('ভুল ম্যানেজার পিন! সঠিক PIN প্রদান করুন (Invalid Manager PIN).');
+          setErrorMsg(
+            isMasterManager
+              ? 'ভুল মাস্টার পিন! সঠিক Master PIN প্রদান করুন (Invalid Master PIN).'
+              : 'ভুল ম্যানেজার পিন! সঠিক PIN প্রদান করুন (Invalid Manager PIN).'
+          );
           setPasswordInput('');
           return;
         }
@@ -543,6 +611,7 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
           JSON.stringify({
             isCanteenAuth: true,
             isCanteenManagerMode: isManager,
+            isMasterManager: isMasterManager,
             member: enrichedAirman,
           })
         );
@@ -743,8 +812,13 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
                   <span>{isResetMode ? 'PASSWORD RECOVERY' : (activeTab === 'Canteen' ? 'CANTEEN LOGIN PORTAL' : 'USER LOGIN PORTAL')}</span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center justify-center space-x-2">
-                  <span>{activeTab === 'Canteen' ? (canteenConfig.name || 'CAFE UAV') : '155 UASU BAF'}</span>
+                  <span>{activeTab === 'Canteen' ? (canteenConfig.name || 'CAFE UAV') : (canteenConfig.unitName || '155 UASU BAF')}</span>
                 </h1>
+                {(canteenConfig.unitName || canteenConfig.baseName) && activeTab === 'Canteen' && (
+                  <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-0.5">
+                    {[canteenConfig.unitName || '155 UASU', canteenConfig.baseName || 'BAF BASE ZHR'].filter(Boolean).join(' • ')}
+                  </p>
+                )}
                 {updateAvailable && (
                   <button
                     type="button"
@@ -800,7 +874,7 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
                     {successAirman?.rank} {successAirman?.fullName || successAirman?.name}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                    BD/{successAirman?.bdNo || bdInput} • 155 UASU BAF
+                    BD/{successAirman?.bdNo || bdInput} • {[canteenConfig.unitName || '155 UASU', canteenConfig.baseName].filter(Boolean).join(' • ')}
                   </p>
                 </div>
 
@@ -1221,39 +1295,43 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
         )}
 
         {activeTab === 'Canteen' && isCanteenAuth && (
-          <CanteenLayout 
-             initialMember={successAirman ? { 
-               name: (successAirman.rank && successAirman.name) ? (successAirman.rank + ' ' + successAirman.name) : (successAirman.name || successAirman.fullName || 'Guest'), 
-               bdNo: successAirman.bdNo, 
-               role: (isCanteenManagerMode || (successAirman as any)?.role === 'manager') ? 'manager' : 'employee', 
-               photoUrl: successAirman.photoUrl,
-               due: (successAirman as any)?.due
-             } : undefined}
-             onBack={() => { 
-               try {
-                 sessionStorage.removeItem('baf_canteen_auth_state_v1');
-               } catch {}
-               setIsCanteenAuth(false); 
-               setIsCanteenManagerMode(false); 
-               setBdInput((getLastUsedIdForPortal('Canteen') || canteenRecentLogins[0] || '').replace(/[^0-9]/g, '')); 
-               setPasswordInput(''); 
-               setSuccessAirman(null); 
-               setTargetAirman(null); 
-               setLastUsedPortal('Canteen');
-             }} 
-          />
+          <Suspense fallback={null}>
+            <CanteenLayout 
+               initialMember={successAirman ? { 
+                 name: (successAirman.rank && successAirman.name) ? (successAirman.rank + ' ' + successAirman.name) : (successAirman.name || successAirman.fullName || 'Guest'), 
+                 bdNo: successAirman.bdNo, 
+                 role: (isCanteenManagerMode || (successAirman as any)?.role === 'manager') ? 'manager' : 'employee', 
+                 photoUrl: successAirman.photoUrl,
+                 due: (successAirman as any)?.due
+               } : undefined}
+               onBack={() => { 
+                 try {
+                   sessionStorage.removeItem('baf_canteen_auth_state_v1');
+                 } catch {}
+                 setIsCanteenAuth(false); 
+                 setIsCanteenManagerMode(false); 
+                 setBdInput((getLastUsedIdForPortal('Canteen') || canteenRecentLogins[0] || '').replace(/[^0-9]/g, '')); 
+                 setPasswordInput(''); 
+                 setSuccessAirman(null); 
+                 setTargetAirman(null); 
+                 setLastUsedPortal('Canteen');
+               }} 
+            />
+          </Suspense>
         )}
       </div>
 
       {/* In-App Software Update Modal on Login Screen - ONLY in APK */}
-      {isRunningInApk() && (
-        <AppUpdateModal
-          isOpen={isUpdateModalOpen}
-          onClose={() => setIsUpdateModalOpen(false)}
-          latestVersion={updateAvailable}
-          currentVersionCode={appVersionInfo.versionCode}
-          currentVersionName={appVersionInfo.versionName}
-        />
+      {isRunningInApk() && isUpdateModalOpen && (
+        <Suspense fallback={null}>
+          <AppUpdateModal
+            isOpen={isUpdateModalOpen}
+            onClose={() => setIsUpdateModalOpen(false)}
+            latestVersion={updateAvailable}
+            currentVersionCode={appVersionInfo.versionCode}
+            currentVersionName={appVersionInfo.versionName}
+          />
+        </Suspense>
       )}
 
     </div>

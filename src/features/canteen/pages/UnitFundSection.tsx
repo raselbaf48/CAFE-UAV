@@ -9,6 +9,7 @@ import {
 import { formatCanteenDate } from '../utils/dateUtils';
 import { UnitFundInflow, UnitFundExpense, UnitFundTransfer } from '../types/fundTypes';
 import { playSuccessChime } from '../utils/audioFeedback';
+import { getCanteenConfig, CanteenConfig } from '../utils/canteenSettings';
 
 const UNIT_INFLOWS_KEY = 'baf_unit_fund_inflows';
 const UNIT_EXPENSES_KEY = 'baf_unit_fund_expenses';
@@ -35,9 +36,18 @@ const EXPENSE_CATEGORIES = [
 ];
 
 export const UnitFundSection: React.FC = () => {
+  const [canteenConfig, setCanteenConfig] = useState<CanteenConfig>(() => getCanteenConfig());
   const [inflows, setInflows] = useState<UnitFundInflow[]>([]);
   const [expenses, setExpenses] = useState<UnitFundExpense[]>([]);
   const [transfers, setTransfers] = useState<UnitFundTransfer[]>([]);
+
+  useEffect(() => {
+    const handleCfg = (e: any) => {
+      setCanteenConfig(e?.detail ? { ...getCanteenConfig(), ...e.detail } : getCanteenConfig());
+    };
+    window.addEventListener('canteen_settings_updated', handleCfg);
+    return () => window.removeEventListener('canteen_settings_updated', handleCfg);
+  }, []);
 
   const [activeTab, setActiveTab] = useState<'ALL' | 'INFLOW' | 'EXPENSE' | 'TRANSFER'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -385,7 +395,7 @@ export const UnitFundSection: React.FC = () => {
             <span>UNIT FUND (ইউনিট তহবিল)</span>
           </h2>
           <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest mt-0.5">
-            BAF 155 UASU OFFICIAL UNIT ALLOCATIONS, EXPENDITURES & WELFARE ACCOUNTS
+            {[canteenConfig.unitName || '155 UASU', canteenConfig.baseName || 'BAF BASE ZHR'].filter(Boolean).join(' • ')} OFFICIAL UNIT ALLOCATIONS, EXPENDITURES & WELFARE ACCOUNTS
           </p>
         </div>
 
