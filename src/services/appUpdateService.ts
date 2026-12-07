@@ -1,6 +1,7 @@
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
+import { getNativeBridge } from '../utils/nativeShell';
 
 export interface AppVersionRecord {
   id?: number;
@@ -29,6 +30,7 @@ const SKIPPED_VERSION_STORAGE_KEY = 'baf_skipped_version_code';
 export function isRunningInApk(): boolean {
   try {
     if (typeof window === 'undefined') return false;
+    if (getNativeBridge()) return true;
     if (Capacitor.isNativePlatform()) return true;
     if ((window as any).Capacitor?.isNative) return true;
     if (window.location.protocol === 'capacitor:' || window.location.protocol === 'ionic:') return true;
@@ -41,6 +43,13 @@ export function isRunningInApk(): boolean {
 }
 
 export async function getCurrentAppVersion(): Promise<{ versionCode: number; versionName: string }> {
+  try {
+    const bridge = getNativeBridge();
+    const bridgeCode = bridge?.getVersionCode?.();
+    if (bridgeCode) {
+      return { versionCode: bridgeCode, versionName: bridge?.getVersionName?.() || DEFAULT_CURRENT_APP.versionName };
+    }
+  } catch {}
   try {
     if (Capacitor.isPluginAvailable('App')) {
       const info = await App.getInfo();
@@ -70,6 +79,21 @@ export async function getCurrentAppVersion(): Promise<{ versionCode: number; ver
 }
 
 export async function fetchLatestAppVersion(): Promise<AppVersionRecord | null> {
+  // Published version on the website (OfficeMate pattern).
+  try {
+    const r = await fetch(`/app-version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) {
+      const info = await r.json();
+      if (info && typeof info.versionCode === 'number' && typeof info.apkUrl === 'string') {
+        return {
+          version_code: info.versionCode,
+          version_name: info.versionName || String(info.versionCode),
+          apk_url: info.apkUrl,
+          release_notes: info.notes || null,
+        };
+      }
+    }
+  } catch {}
   try {
     const raw = localStorage.getItem('baf_latest_app_version');
     if (raw) {
@@ -174,6 +198,14 @@ export async function publishNewAppVersion(version: Omit<AppVersionRecord, 'id' 
 }
 
 export async function downloadAppUpdate(apkUrl: string): Promise<boolean> {
+  const bridge = getNativeBridge();
+  try {
+    if (bridge?.getDistributionChannel?.() === 'play') return false;
+  } catch {}
+  if (bridge?.downloadUpdate) {
+    bridge.downloadUpdate(apkUrl);
+    return true;
+  }
   return await openDownloadUrl(apkUrl);
 }
 

@@ -5,11 +5,15 @@ import './index.css';
 import './features/canteen/i18n';
 import { installApiInterceptor } from './services/apiBridge';
 import { installSafeStorageProtection } from './utils/safeStorage';
+import { installNativeDownloadInterceptor, checkNativeAppUpdate } from './utils/nativeShell';
 
 // Initialize Universal API Bridge and Safe Storage Protection
 try {
   installSafeStorageProtection();
   installApiInterceptor();
+  // Android app shell: route exports to Downloads + check for app updates
+  installNativeDownloadInterceptor();
+  checkNativeAppUpdate();
 
   // Suppress false-positive Vite HMR WebSocket connection notices in iframe preview
   if (typeof window !== 'undefined') {

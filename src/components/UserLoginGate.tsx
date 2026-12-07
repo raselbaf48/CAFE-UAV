@@ -10,6 +10,7 @@ import { fetchCanteenMembersFromFirebase } from '../services/firebaseFirestoreSe
 
 import { Airman } from '../types';
 import { Logo155UASU } from './Logo155UASU';
+import { AppDownloadBlock } from './AppDownloadBlock';
 import { X, Shield, ArrowRight, AlertCircle, CheckCircle2, Lock, LogIn, ChevronRight, ChevronUp, Eye, EyeOff, Building2, Coffee, Loader2, Sparkles, Check, Sun, Moon, Monitor } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { getAppConfig, isFeatureActive } from '../utils/appConfig';
@@ -1291,6 +1292,7 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
                 </div>
               </form>
             )}
+            <AppDownloadBlock />
           </div>
         )}
 
