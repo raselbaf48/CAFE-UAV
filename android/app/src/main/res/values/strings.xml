@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CAFE UAV</string>
+    <string name="title_activity_main">CAFE UAV</string>
+    <string name="package_name">baf.cafeuav.app</string>
+    <string name="custom_url_scheme">baf.cafeuav.app</string>
+    <string name="asset_statements">[{"include": "https://cafe-uav.pages.dev/.well-known/assetlinks.json"}]</string>
+</resources>

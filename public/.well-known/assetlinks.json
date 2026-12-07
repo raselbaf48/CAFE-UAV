@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "baf.cafeuav.app", "sha256_cert_fingerprints": ["A5:0F:EE:CD:86:87:32:CD:F9:08:08:0F:83:E9:6F:3F:BB:5B:73:FB:66:C4:09:67:C4:84:6F:5E:D7:60:FB:1E"]}}]

@@ -1,0 +1,13 @@
+{
+  "appId": "baf.cafeuav.app",
+  "appName": "CAFE UAV",
+  "webDir": "dist",
+  "server": {
+    "url": "https://cafe-uav.pages.dev",
+    "cleartext": false
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#0f172a"
+  }
+}
