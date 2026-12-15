@@ -72,8 +72,21 @@ export const AppDownloadBlock: React.FC = () => {
     ('wails' in window ||
       'go' in window ||
       !!(window as unknown as { chrome?: { webview?: unknown } }).chrome?.webview);
+  // NOTE: never test `'Capacitor' in window` — this app's web bundle
+  // imports @capacitor/core (appUpdateService), which sets
+  // window.Capacitor on the plain web too and would hide the button
+  // everywhere. Only the native bridge / a true native platform counts.
+  const capacitorGlobal =
+    typeof window !== 'undefined'
+      ? (window as unknown as {
+          Capacitor?: { isNativePlatform?: () => boolean; isNative?: boolean };
+        }).Capacitor
+      : undefined;
   const isNativeApp =
-    typeof window !== 'undefined' && (!!getNativeBridge() || 'Capacitor' in window);
+    typeof window !== 'undefined' &&
+    (!!getNativeBridge() ||
+      capacitorGlobal?.isNativePlatform?.() === true ||
+      capacitorGlobal?.isNative === true);
   const isStandalonePwa =
     typeof window !== 'undefined' &&
     (window.matchMedia?.('(display-mode: standalone)').matches ||
