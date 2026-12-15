@@ -111,6 +111,11 @@ export const AppDownloadBlock: React.FC = () => {
     (!!getNativeBridge() ||
       capacitorGlobal?.isNativePlatform?.() === true ||
       capacitorGlobal?.isNative === true);
+  const isStandalonePwa =
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)').matches ||
+      (navigator as unknown as Record<string, unknown>).standalone === true);
+
   const showDownload =
     typeof window !== 'undefined' &&
     !isNativeApp &&
@@ -160,13 +165,19 @@ export const AppDownloadBlock: React.FC = () => {
                 ? 'Tap Install — the setup will download; open it to install CAFE UAV with a desktop shortcut. Same account.'
                 : 'Tap Install — the app will download; when it finishes, tap the download notification to install. Same account.')}
           </p>
-          <button
-            type="button"
-            onClick={rememberInstallClick}
-            className="mt-1 w-full text-center text-[11px] text-slate-400 dark:text-slate-500 underline underline-offset-2 cursor-pointer"
-          >
-            Already installed the app? Tap to hide this option
-          </button>
+          {/* Manual hide only inside the installed PWA, where auto
+              detection can fail on a cached manifest. On the web auto
+              detection works, so no manual option there (user rule
+              2026-12-15). */}
+          {isStandalonePwa ? (
+            <button
+              type="button"
+              onClick={rememberInstallClick}
+              className="mt-1 w-full text-center text-[11px] text-slate-400 dark:text-slate-500 underline underline-offset-2 cursor-pointer"
+            >
+              Already installed the app? Tap to hide this option
+            </button>
+          ) : null}
         </div>
       ) : null}
       {appVersionLabel ? (
