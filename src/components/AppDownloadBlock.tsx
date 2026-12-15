@@ -5,11 +5,10 @@ import { getNativeBridge } from '../utils/nativeShell';
 // Smart app-download block for the login portal (OfficeMate pattern):
 // Android visitors get the APK button, desktop visitors get the real
 // Windows .exe program, iPhone visitors get the Add-to-Home-Screen
-// hint. Hidden inside the native app and the Windows (Wails) shell.
-// In a browser tab it also hides when the installed Android app is
-// detected via getInstalledRelatedApps (verified through
-// assetlinks.json), but inside the installed PWA it always shows, so
-// PWA users can still get the real Android/PC app.
+// hint. Shown in browser and installed PWA alike; hidden inside the
+// native app, the Windows (Wails) shell, and whenever the installed
+// Android app is detected on the device via getInstalledRelatedApps
+// (verified through assetlinks.json) — user rule 2026-12-15.
 export const AppDownloadBlock: React.FC = () => {
   const [appInstalled, setAppInstalled] = useState(false);
   const [downloadHint, setDownloadHint] = useState('');
@@ -87,19 +86,11 @@ export const AppDownloadBlock: React.FC = () => {
     (!!getNativeBridge() ||
       capacitorGlobal?.isNativePlatform?.() === true ||
       capacitorGlobal?.isNative === true);
-  const isStandalonePwa =
-    typeof window !== 'undefined' &&
-    (window.matchMedia?.('(display-mode: standalone)').matches ||
-      (navigator as unknown as Record<string, unknown>).standalone === true);
-
-  // In a browser tab the button hides once the Android app is installed,
-  // but inside the installed PWA it always shows (user request
-  // 2026-12-15) so PWA users can still get the real Android/PC app.
   const showDownload =
     typeof window !== 'undefined' &&
     !isNativeApp &&
     !isWailsShell &&
-    (isStandalonePwa || !appInstalled);
+    !appInstalled;
 
   if (!showDownload && !appVersionLabel) return null;
 
@@ -113,7 +104,7 @@ export const AppDownloadBlock: React.FC = () => {
           {downloadPlatform === 'android' ? (
             <a href="/CafeUav.apk" download className={btnClass}>
               <Smartphone className="w-4 h-4" />
-              <span>Download Android App</span>
+              <span>Install Android App</span>
               <Download className="w-4 h-4" />
             </a>
           ) : downloadPlatform === 'ios' ? (
@@ -127,21 +118,21 @@ export const AppDownloadBlock: React.FC = () => {
               className={btnClass}
             >
               <Smartphone className="w-4 h-4" />
-              <span>Get the iPhone App</span>
+              <span>Install iPhone App</span>
               <Download className="w-4 h-4" />
             </button>
           ) : (
             <a href="/CafeUav-Setup.exe" download className={btnClass}>
               <Monitor className="w-4 h-4" />
-              <span>Download PC App</span>
+              <span>Install PC App</span>
               <Download className="w-4 h-4" />
             </a>
           )}
           <p className="mt-2 text-center text-[11px] text-slate-500 dark:text-slate-400">
             {downloadHint ||
               (downloadPlatform === 'desktop'
-                ? 'Get the CAFE UAV program for this computer — it installs with a desktop shortcut. Same account.'
-                : 'Get CAFE UAV on your phone — same account.')}
+                ? 'Tap Install — the setup will download; open it to install CAFE UAV with a desktop shortcut. Same account.'
+                : 'Tap Install — the app will download; when it finishes, tap the download notification to install. Same account.')}
           </p>
         </div>
       ) : null}
