@@ -5,9 +5,11 @@ import { getNativeBridge } from '../utils/nativeShell';
 // Smart app-download block for the login portal (OfficeMate pattern):
 // Android visitors get the APK button, desktop visitors get the real
 // Windows .exe program, iPhone visitors get the Add-to-Home-Screen
-// hint. Hidden inside the native app, the Windows (Wails) shell, an
-// installed PWA, and when the installed Android app is detected via
-// getInstalledRelatedApps (verified through assetlinks.json).
+// hint. Hidden inside the native app and the Windows (Wails) shell, and
+// when the installed Android app is detected via
+// getInstalledRelatedApps (verified through assetlinks.json). Shown in
+// an installed PWA too, so PWA users can still get the real
+// Android/PC app.
 export const AppDownloadBlock: React.FC = () => {
   const [appInstalled, setAppInstalled] = useState(false);
   const [downloadHint, setDownloadHint] = useState('');
@@ -63,10 +65,6 @@ export const AppDownloadBlock: React.FC = () => {
     return 'desktop';
   }, []);
 
-  const isStandalonePwa =
-    typeof window !== 'undefined' &&
-    (window.matchMedia?.('(display-mode: standalone)').matches ||
-      (navigator as unknown as Record<string, unknown>).standalone === true);
   // Inside the Windows (Wails/WebView2) desktop app the page also looks
   // like a desktop browser — detect the shell so the block hides.
   const isWailsShell =
@@ -81,7 +79,6 @@ export const AppDownloadBlock: React.FC = () => {
     typeof window !== 'undefined' &&
     !isNativeApp &&
     !isWailsShell &&
-    !isStandalonePwa &&
     !appInstalled;
 
   if (!showDownload && !appVersionLabel) return null;
