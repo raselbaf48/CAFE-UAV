@@ -9,8 +9,28 @@ import { getNativeBridge } from '../utils/nativeShell';
 // native app, the Windows (Wails) shell, and whenever the installed
 // Android app is detected on the device via getInstalledRelatedApps
 // (verified through assetlinks.json) — user rule 2026-12-15.
+// Detection is Chrome-only and an already-installed PWA can cache the
+// old manifest, so it can silently fail (user's phone, 2026-12-15:
+// native app installed, button still showed). Fallback: once the user
+// taps Install here, remember it in localStorage and hide the button
+// from then on in this browser/PWA.
 export const AppDownloadBlock: React.FC = () => {
   const [appInstalled, setAppInstalled] = useState(false);
+  const [installClicked, setInstallClicked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cafeuav_app_install_clicked_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const rememberInstallClick = () => {
+    try {
+      localStorage.setItem('cafeuav_app_install_clicked_v1', '1');
+    } catch {
+      // storage unavailable — button simply stays visible
+    }
+    setInstallClicked(true);
+  };
   const [downloadHint, setDownloadHint] = useState('');
   const [appVersionLabel, setAppVersionLabel] = useState('');
 
@@ -90,7 +110,8 @@ export const AppDownloadBlock: React.FC = () => {
     typeof window !== 'undefined' &&
     !isNativeApp &&
     !isWailsShell &&
-    !appInstalled;
+    !appInstalled &&
+    !installClicked;
 
   if (!showDownload && !appVersionLabel) return null;
 
@@ -102,7 +123,7 @@ export const AppDownloadBlock: React.FC = () => {
       {showDownload ? (
         <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           {downloadPlatform === 'android' ? (
-            <a href="/CafeUav.apk" download className={btnClass}>
+            <a href="/CafeUav.apk" download onClick={rememberInstallClick} className={btnClass}>
               <Smartphone className="w-4 h-4" />
               <span>Install Android App</span>
               <Download className="w-4 h-4" />
@@ -122,7 +143,7 @@ export const AppDownloadBlock: React.FC = () => {
               <Download className="w-4 h-4" />
             </button>
           ) : (
-            <a href="/CafeUav-Setup.exe" download className={btnClass}>
+            <a href="/CafeUav-Setup.exe" download onClick={rememberInstallClick} className={btnClass}>
               <Monitor className="w-4 h-4" />
               <span>Install PC App</span>
               <Download className="w-4 h-4" />
