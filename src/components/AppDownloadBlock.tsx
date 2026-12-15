@@ -5,11 +5,11 @@ import { getNativeBridge } from '../utils/nativeShell';
 // Smart app-download block for the login portal (OfficeMate pattern):
 // Android visitors get the APK button, desktop visitors get the real
 // Windows .exe program, iPhone visitors get the Add-to-Home-Screen
-// hint. Hidden inside the native app and the Windows (Wails) shell, and
-// when the installed Android app is detected via
-// getInstalledRelatedApps (verified through assetlinks.json). Shown in
-// an installed PWA too, so PWA users can still get the real
-// Android/PC app.
+// hint. Hidden inside the native app and the Windows (Wails) shell.
+// In a browser tab it also hides when the installed Android app is
+// detected via getInstalledRelatedApps (verified through
+// assetlinks.json), but inside the installed PWA it always shows, so
+// PWA users can still get the real Android/PC app.
 export const AppDownloadBlock: React.FC = () => {
   const [appInstalled, setAppInstalled] = useState(false);
   const [downloadHint, setDownloadHint] = useState('');
@@ -74,12 +74,19 @@ export const AppDownloadBlock: React.FC = () => {
       !!(window as unknown as { chrome?: { webview?: unknown } }).chrome?.webview);
   const isNativeApp =
     typeof window !== 'undefined' && (!!getNativeBridge() || 'Capacitor' in window);
+  const isStandalonePwa =
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)').matches ||
+      (navigator as unknown as Record<string, unknown>).standalone === true);
 
+  // In a browser tab the button hides once the Android app is installed,
+  // but inside the installed PWA it always shows (user request
+  // 2026-12-15) so PWA users can still get the real Android/PC app.
   const showDownload =
     typeof window !== 'undefined' &&
     !isNativeApp &&
     !isWailsShell &&
-    !appInstalled;
+    (isStandalonePwa || !appInstalled);
 
   if (!showDownload && !appVersionLabel) return null;
 
