@@ -24,13 +24,14 @@ const RawInventoryManagement = lazy(() => import('../pages/RawInventoryManagemen
 const Expenditures = lazy(() => import('../pages/Expenditures').then(m => ({ default: m.Expenditures })));
 const CanteenReports = lazy(() => import('../pages/CanteenReports').then(m => ({ default: m.CanteenReports })));
 const CanteenSettings = lazy(() => import('../pages/CanteenSettings').then(m => ({ default: m.CanteenSettings })));
+const MasterControlPanel = lazy(() => import('../pages/MasterControlPanel').then(m => ({ default: m.MasterControlPanel })));
 const CanteenFund = lazy(() => import('../pages/CanteenFund').then(m => ({ default: m.CanteenFund })));
 const DueRegister = lazy(() => import('../pages/DueRegister').then(m => ({ default: m.DueRegister })));
 const RawDistributionPage = lazy(() => import('../pages/RawDistributionPage').then(m => ({ default: m.RawDistributionPage })));
 const AirmanProfileModal = lazy(() => import('../../../components/AirmanProfileModal').then(m => ({ default: m.AirmanProfileModal })));
 const DataRestoreModal = lazy(() => import('./DataRestoreModal').then(m => ({ default: m.DataRestoreModal })));
 
-import { Wallet, LayoutDashboard, Coffee, Search, List, CreditCard, ArrowLeft, Utensils, Wifi, HelpCircle, LogIn, Grid, Package as Pkg, ShoppingCart, Users, Banknote, BarChart2, Settings as SettingsIcon, PieChart, Package, UserCircle, X, Menu, User, Eye, EyeOff, Lock, Phone, UtensilsCrossed, Boxes, ClipboardList, Cloud, RefreshCw, Receipt, KeyRound, ChefHat, Landmark, Layers, History, PanelLeft, PanelLeftClose, ChevronDown, LogOut } from 'lucide-react';
+import { Wallet, LayoutDashboard, Coffee, Search, List, CreditCard, ArrowLeft, Utensils, Wifi, HelpCircle, LogIn, Grid, Package as Pkg, ShoppingCart, Users, Banknote, BarChart2, Settings as SettingsIcon, PieChart, Package, UserCircle, X, Menu, User, Eye, EyeOff, Lock, Phone, UtensilsCrossed, Boxes, ClipboardList, Cloud, RefreshCw, Receipt, KeyRound, ChefHat, Landmark, Layers, History, PanelLeft, PanelLeftClose, ChevronDown, LogOut, ShieldCheck } from 'lucide-react';
 
 interface CanteenLayoutProps {
   initialMember?: { name: string, bdNo: string, role?: 'employee'|'manager', photoUrl?: string, due?: number };
@@ -639,13 +640,17 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
       case 'fund': return <CanteenFund />;
       case 'raw_distribution': return <RawDistributionPage />;
       case 'settings': return <CanteenSettings onClose={() => switchTab('manager_dashboard')} isMasterManager={isMasterManager || String(currentUser?.bdNo || '').replace(/\D/g, '') === '48456'} />;
+      case 'master_control':
+        return (isMasterManager || String(currentUser?.bdNo || '').replace(/\D/g, '') === '48456')
+          ? <MasterControlPanel onClose={() => switchTab('manager_dashboard')} />
+          : <div className="text-center p-10 font-bold text-slate-400">Master Control Panel শুধু Master ID 48456-এর জন্য।</div>;
       default: return null;
     }
   };
 
   const renderContent = () => {
     // If not a manager, prevent access to any manager tabs
-    const managerTabs = ['manager_dashboard', 'pos_sales', 'pos_history', 'unit_fund', 'others', 'member_db', 'due_register', 'expenditures', 'reports', 'fund', 'raw_distribution', 'settings'];
+    const managerTabs = ['manager_dashboard', 'pos_sales', 'pos_history', 'unit_fund', 'others', 'member_db', 'due_register', 'expenditures', 'reports', 'fund', 'raw_distribution', 'settings', 'master_control'];
     if (currentUser.role !== 'manager' && managerTabs.includes(activeTab)) {
       return (
         <PersonalPortal 
@@ -727,6 +732,15 @@ export const CanteenLayout: React.FC<CanteenLayoutProps> = ({ onBack, initialMem
                   { id: 'fund', name: 'Capital', icon: Wallet },
                 ],
               },
+              ...((isMasterManager || String(currentUser?.bdNo || '').replace(/\D/g, '') === '48456')
+                ? [{
+                    key: 'master',
+                    title: 'MASTER',
+                    items: [
+                      { id: 'master_control', name: 'Master Control', icon: ShieldCheck },
+                    ],
+                  }]
+                : []),
             ]
           : [
               {
