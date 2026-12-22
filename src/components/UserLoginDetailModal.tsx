@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Airman, DetailedUserLogin, UserLoginRole, UserLoginStatus } from '../types';
 import { X, Search, Activity, ShieldCheck, UserCheck, ChevronLeft, Save, AlertCircle } from 'lucide-react';
-import { getDetailedUsers, saveDetailedUsers } from '../utils/authSession';
+import { getDetailedUsers, saveDetailedUsers, isMasterUserId, syncMasterPinEverywhere } from '../utils/authSession';
 
 interface UserLoginDetailModalProps {
   isOpen: boolean;
@@ -199,8 +199,12 @@ export const UserLoginDetailModal: React.FC<UserLoginDetailModalProps> = ({
     }
     
     saveDetailedUsers(updatedDetailedUsers);
-    setDetailedUsers(updatedDetailedUsers);
-    
+    if (isMasterUserId(selectedUser.cleanBd)) {
+      const masterPin = (editAdminPass || editPassword || '').trim();
+      if (masterPin) syncMasterPinEverywhere(masterPin);
+    }
+    setDetailedUsers(getDetailedUsers(nominalAirmen));
+
     if (selectedUser.role !== editRole) {
       fetch('/api/system/log-action', {
         method: 'POST',

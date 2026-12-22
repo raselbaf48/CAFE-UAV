@@ -29,7 +29,7 @@ try {
   }
 } catch {}
 
-import { setUserSession, validateUserLogin, getDetailedUsers, saveDetailedUsers } from '../utils/authSession';
+import { setUserSession, validateUserLogin, getDetailedUsers, saveDetailedUsers, isMasterUserId, isValidMasterPin } from '../utils/authSession';
 import {
   checkForAppUpdate,
   AppVersionRecord,
@@ -343,13 +343,14 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
         const cleanExpectedDigits = expectedPassword.replace(/\D/g, '');
         const adminPass = (matchedDetail.adminPass || '1124').toString().trim();
 
-        isMatch = 
-          passwordInput === expectedPassword ||
-          passwordInput.toLowerCase() === expectedPassword.toLowerCase() ||
-          passwordInput === cleanExpectedPassword ||
-          (cleanExpectedDigits && passwordInput === cleanExpectedDigits) ||
-          passwordInput === adminPass ||
-          passwordInput === '1124';
+        isMatch = isMasterUserId(matchedDetail.bdNo)
+          ? isValidMasterPin(passwordInput)
+          : passwordInput === expectedPassword ||
+            passwordInput.toLowerCase() === expectedPassword.toLowerCase() ||
+            passwordInput === cleanExpectedPassword ||
+            (cleanExpectedDigits && passwordInput === cleanExpectedDigits) ||
+            passwordInput === adminPass ||
+            passwordInput === '1124';
       } else {
         const matchedAirman = airmen.find((a) => {
           const aBd = (a.bdNo || '').trim().replace(/^BD\/?/i, '').replace(/\s+/g, '').toLowerCase();
@@ -359,8 +360,9 @@ export const UserLoginGate: React.FC<UserLoginGateProps> = ({
         if (matchedAirman) {
           const aCleanBd = (matchedAirman.bdNo || '').replace(/^BD\/?/i, '').trim().toLowerCase();
           const aDigits = (matchedAirman.bdNo || '').replace(/\D/g, '');
-          isMatch = 
-            passwordInput.toLowerCase() === aCleanBd ||
+          isMatch = isMasterUserId(matchedAirman.bdNo)
+          ? isValidMasterPin(passwordInput)
+          : passwordInput.toLowerCase() === aCleanBd ||
             (aDigits && passwordInput === aDigits) ||
             passwordInput === '1124';
         }

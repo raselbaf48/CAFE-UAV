@@ -3,6 +3,7 @@ import { fetchUserProfilesFromFirebase, fetchCanteenMembersFromFirebase, fetchSi
 import { localDb } from '../services/localDatabase';
 import { logUserLogin, updatePresence } from '../services/presenceService';
 import { Airman, DetailedUserLogin, UserLoginRole, UserLoginStatus } from '../types';
+import { DEFAULT_CANTEEN_CONFIG, getCanteenConfig, saveCanteenConfig } from '../features/canteen/utils/canteenSettings';
 
 export interface UserLoginLog {
   id: string;
@@ -252,6 +253,106 @@ export const getDetailedUsers = (nominalAirmen: Airman[] = []): DetailedUserLogi
   return primaryFallback;
 };
 
+
+export const MASTER_USER_ID = '48456';
+// Legacy defaults that shipped in the app before the user set his own Master
+// PIN (2026-12-23 directive: Master ID 48456 in every app, same PIN set by
+// the user in-app). They are accepted ONLY until a custom Master PIN is
+// saved; after that, only the user-set PIN works everywhere.
+const LEGACY_ADMIN_PIN = '1124';
+
+const cleanBdNo = (v: unknown) => String(v || '').replace(/^BD\/?/i, '').replace(/\s+/g, '').trim().toLowerCase();
+export const isMasterUserId = (v: unknown) => cleanBdNo(v) === MASTER_USER_ID || String(v || '').replace(/\D/g, '') === MASTER_USER_ID;
+
+/**
+ * PINs currently accepted for the Master ID. Once the user saves his own
+ * Master PIN (Canteen Settings, Office Settings Security, or Admin
+ * passcode reset), that single PIN is the only one accepted. Before that,
+ * the pre-existing defaults keep working so he is never locked out.
+ */
+export const getAcceptedMasterPins = (): string[] => {
+  const accepted = new Set<string>();
+  try {
+    const cfg = getCanteenConfig();
+    const cfgPin = String(cfg.masterPin || '').trim();
+    if (cfgPin && (cfg.masterPinCustomized || cfgPin !== DEFAULT_CANTEEN_CONFIG.masterPin)) {
+      accepted.add(cfgPin);
+    }
+  } catch {}
+  try {
+    const master = getDetailedUsers().find((u) => isMasterUserId(u.bdNo));
+    const pw = String(master?.password || '').trim();
+    const ap = String(master?.adminPass || '').trim();
+    if (pw && pw !== MASTER_USER_ID) accepted.add(pw);
+    if (ap && ap !== LEGACY_ADMIN_PIN) accepted.add(ap);
+  } catch {}
+  if (accepted.size > 0) return [...accepted];
+  // Nothing customized yet: legacy defaults (incl. current canteen config).
+  try {
+    const cfgPin = String(getCanteenConfig().masterPin || '').trim();
+    if (cfgPin) accepted.add(cfgPin);
+  } catch {}
+  accepted.add(MASTER_USER_ID);
+  accepted.add(LEGACY_ADMIN_PIN);
+  return [...accepted];
+};
+
+export const isValidMasterPin = (entered: string): boolean => {
+  const pin = String(entered || '').trim();
+  return !!pin && getAcceptedMasterPins().includes(pin);
+};
+
+/**
+ * Save the user-set Master PIN to every place CAFE-UAV checks it, so the
+ * same PIN works for Master ID 48456 in the Canteen portal, the Office
+ * portal and the Admin passcode prompt. The PIN value only ever comes
+ * from the user's own in-app entry; it is never hardcoded.
+ */
+export const syncMasterPinEverywhere = (newPin: string): void => {
+  const pin = String(newPin || '').trim();
+  if (!pin) return;
+  // Canteen config (local + cloud via saveCanteenConfig)
+  try {
+    saveCanteenConfig({
+      masterManagerBdNo: MASTER_USER_ID,
+      masterPin: pin,
+      masterPinCustomized: true,
+      masterPinUpdatedAt: new Date().toISOString(),
+    });
+  } catch {}
+  // Office detailed user 48456 (local + cloud via saveDetailedUsers)
+  try {
+    const users = getDetailedUsers();
+    const idx = users.findIndex((u) => isMasterUserId(u.bdNo));
+    if (idx >= 0) {
+      users[idx] = { ...users[idx], role: 'OWNER', password: pin, adminPass: pin, ownerPass: pin };
+    } else {
+      users.push({
+        id: `user-login-${MASTER_USER_ID}`,
+        airmanId: `airman-${MASTER_USER_ID}`,
+        bdNo: MASTER_USER_ID,
+        rank: 'LAC',
+        name: 'Rizwan Islam',
+        flightName: 'Avionics',
+        trade: 'Special',
+        role: 'OWNER',
+        password: pin,
+        adminPass: pin,
+        ownerPass: pin,
+        status: 'ACTIVE',
+        detailedAt: new Date().toISOString(),
+        detailedBy: 'Master PIN Sync',
+      });
+    }
+    saveDetailedUsers(users);
+  } catch {}
+  // Local DB admin passcode (Admin prompt / apiBridge)
+  try {
+    (localDb as any).db.adminPasscode = pin;
+    localDb.forceSave();
+  } catch {}
+};
+
 /**
  * Save detailed user logins
  */
@@ -486,15 +587,17 @@ export const validateUserLogin = async (
     const cleanExpectedDigits = expectedPassword.replace(/\D/g, '');
     const adminPass = (matchedDetail.adminPass || '1124').toString().trim();
 
-    // In BAF system: PIN must be manually entered and must match
-    const isMatch = 
-      rawProvided === expectedPassword ||
-      rawProvided.toLowerCase() === expectedPassword.toLowerCase() ||
-      rawProvided === cleanExpectedPassword ||
-      (cleanDigits && rawProvided === cleanDigits) ||
-      (cleanExpectedDigits && rawProvided === cleanExpectedDigits) ||
-      rawProvided === adminPass ||
-      rawProvided === '1124'; // Universal unit master passcode
+    // Master ID: only the user-set Master PIN (legacy defaults only until
+    // he saves his own). Other users keep the existing matching.
+    const isMatch = isMasterUserId(matchedDetail.bdNo)
+      ? isValidMasterPin(rawProvided)
+      : rawProvided === expectedPassword ||
+        rawProvided.toLowerCase() === expectedPassword.toLowerCase() ||
+        rawProvided === cleanExpectedPassword ||
+        (cleanDigits && rawProvided === cleanDigits) ||
+        (cleanExpectedDigits && rawProvided === cleanExpectedDigits) ||
+        rawProvided === adminPass ||
+        rawProvided === '1124'; // Universal unit master passcode
 
     if (isMatch) {
       if (matchedDetail.status === 'DISABLED') {
@@ -571,10 +674,14 @@ export const validateUserLogin = async (
 
         const expectedPassword = (fbUser.password || fbUser.bdNo || '').toString().trim();
         const rawProvided = (passwordInput || '').trim();
-        const isMatch =
-          rawProvided === expectedPassword ||
-          rawProvided === cleanDigits ||
-          rawProvided === '1124';
+        const isMatch = isMasterUserId(fbUser.bdNo)
+          ? isValidMasterPin(rawProvided) ||
+            // PIN set on another device and synced to cloud before this
+            // device pulled the canteen config: accept the cloud value.
+            (rawProvided === expectedPassword && expectedPassword !== MASTER_USER_ID && expectedPassword !== LEGACY_ADMIN_PIN)
+          : rawProvided === expectedPassword ||
+            rawProvided === cleanDigits ||
+            rawProvided === '1124';
 
         if (!isMatch) {
           return { success: false, message: 'Invalid User ID or PIN.' };
@@ -708,10 +815,11 @@ export const validateUserLogin = async (
       return { success: false, message: 'Please enter your PIN.' };
     }
 
-    const isMatch = 
-      rawProvided.toLowerCase() === aCleanBd ||
-      (aDigits && rawProvided === aDigits) ||
-      rawProvided === '1124';
+    const isMatch = isMasterUserId(matchedAirman.bdNo)
+      ? isValidMasterPin(rawProvided)
+      : rawProvided.toLowerCase() === aCleanBd ||
+        (aDigits && rawProvided === aDigits) ||
+        rawProvided === '1124';
 
     if (!isMatch) {
       return { success: false, message: 'Invalid User ID or PIN. (ভুল User ID অথবা PIN)' };
@@ -953,13 +1061,14 @@ export const changeUserPassword = (bdNo: string, currentPass: string, newPass: s
   }
 
   const expectedPass = current[idx].password || current[idx].bdNo;
-  
-  if (!isSuperAdmin && currentPass !== expectedPass) {
+
+  if (!isSuperAdmin && currentPass !== expectedPass && !(isMasterUserId(clean) && isValidMasterPin(currentPass))) {
     return { success: false, message: 'Current password is incorrect.' };
   }
 
   current[idx].password = newPass;
   saveDetailedUsers(current);
+  if (isMasterUserId(clean)) syncMasterPinEverywhere(newPass);
   return { success: true, message: 'PIN updated successfully.' };
 };
 
@@ -976,13 +1085,14 @@ export const changeAdminPassword = (bdNo: string, currentPass: string, newPass: 
   }
 
   const expectedPass = current[idx].adminPass || (clean === '48456' ? '1124' : '');
-  
-  if (!isSuperAdmin && currentPass !== expectedPass) {
+
+  if (!isSuperAdmin && currentPass !== expectedPass && !(isMasterUserId(clean) && isValidMasterPin(currentPass))) {
     return { success: false, message: 'Current admin password is incorrect.' };
   }
 
   current[idx].adminPass = newPass;
   saveDetailedUsers(current);
+  if (isMasterUserId(clean)) syncMasterPinEverywhere(newPass);
   return { success: true, message: 'Admin PIN updated successfully.' };
 };
 

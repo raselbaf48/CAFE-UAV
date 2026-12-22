@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, ShieldCheck, Loader2, Unlock, AlertCircle, ChevronRight, Eye, EyeOff, RotateCcw } from 'lucide-react';
-import { getDetailedUsers, saveDetailedUsers } from '../utils/authSession';
+import { getDetailedUsers, saveDetailedUsers, isMasterUserId, isValidMasterPin, syncMasterPinEverywhere } from '../utils/authSession';
 import { INITIAL_AIRMEN } from '../data/initialAirmen';
 import { localDb } from '../services/localDatabase';
 import { Airman, UserRole } from '../types';
@@ -102,7 +102,8 @@ export const AdminPasscodeModal: React.FC<AdminPasscodeModalProps> = ({
       const isDefaultOwner = cleanBd === '48456';
 
       const actualAdminPass = user?.adminPass || (isDefaultOwner ? '1124' : '');
-      const isMasterMatch = code === '1124' || (typeof localDb?.verifyPasscode === 'function' && localDb.verifyPasscode(code));
+      // Master PIN: user-set PIN only once saved (legacy defaults before).
+      const isMasterMatch = isValidMasterPin(code);
       const isUserMatch = !!actualAdminPass && code === actualAdminPass;
 
       if (isUserMatch || isMasterMatch) {
@@ -324,6 +325,7 @@ export const AdminPasscodeModal: React.FC<AdminPasscodeModalProps> = ({
       }
 
       saveDetailedUsers(users);
+      if (isMasterUserId(cleanBd)) syncMasterPinEverywhere(newPass);
 
       setIsSuccess(true);
       setTimeout(() => {

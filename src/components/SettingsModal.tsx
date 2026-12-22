@@ -1502,7 +1502,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           </div>
                           <div>
                             <h4 className="text-base font-bold text-slate-900 dark:text-white">Admin Access Password</h4>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Used for elevated operations</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Used for elevated operations. Master ID 48456: ekhane PIN change korle Canteen portal-eo eki Master PIN hobe.</p>
                           </div>
                         </div>
                         {editingPasswordType === 'admin' ? (

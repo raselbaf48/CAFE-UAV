@@ -3717,7 +3717,7 @@ export class LocalDatabaseEngine {
   public verifyPasscode(code: string): boolean {
     const trimmed = (code || '').trim();
     const stored = (this.db.adminPasscode || DEFAULT_ADMIN_PASSCODE).trim();
-    return trimmed === stored || trimmed === DEFAULT_ADMIN_PASSCODE;
+    return trimmed === stored;
   }
 
   public changePasscode(current: string, newCode: string): boolean {

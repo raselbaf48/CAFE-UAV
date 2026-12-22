@@ -30,6 +30,7 @@ import { SaveButton } from '../components/SaveButton';
 import { CanteenMemberDB } from './CanteenMemberDB';
 import { DueRegisterSettingsSection } from '../components/DueRegisterSettingsSection';
 import { getDueShops, DueShopConfig } from '../utils/dueShopsConfig';
+import { syncMasterPinEverywhere } from '../../../utils/authSession';
 import { Store } from 'lucide-react';
 
 export type CanteenSettingSection = 'identity' | 'display_lang' | 'timing' | 'due_register' | 'member_db' | 'cloudsync' | 'factory_reset';
@@ -250,13 +251,17 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose, isMas
       ...settings,
       masterManagerName: 'LAC Rizwan Islam',
       masterManagerBdNo: '48456',
-      masterPin: cleanPin
+      masterPin: cleanPin,
+      masterPinCustomized: true,
+      masterPinUpdatedAt: new Date().toISOString()
     };
     setSettings(updated);
     setMasterPinInput(cleanPin);
     saveCanteenConfig(updated);
+    // Same Master PIN for Office portal + Admin prompt (Master ID 48456)
+    syncMasterPinEverywhere(cleanPin);
     setMasterPinSaveSuccess(true);
-    showToast(`মাস্টার পিন সফলভাবে পরিবর্তন করা হয়েছে: ${cleanPin}`);
+    showToast('মাস্টার পিন সফলভাবে পরিবর্তন করা হয়েছে। এখন Canteen ও Office — দুই জায়গাতেই Master ID 48456-তে এই PIN কাজ করবে।');
     setTimeout(() => setMasterPinSaveSuccess(false), 3000);
   };
 
@@ -723,7 +728,7 @@ export const CanteenSettings: React.FC<CanteenSettingsProps> = ({ onClose, isMas
                           LAC Rizwan Islam
                         </h3>
                         <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
-                          Master PIN দিয়ে লগইন ও Factory Reset অনুমোদন করা যাবে
+                          Master PIN দিয়ে Canteen ও Office — দুই portal-এই Master ID 48456 লগইন ও Factory Reset অনুমোদন করা যাবে
                         </p>
                       </div>
                     </div>

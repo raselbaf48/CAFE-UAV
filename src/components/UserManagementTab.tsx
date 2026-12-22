@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Airman, DetailedUserLogin, UserLoginRole, UserLoginStatus } from '../types';
 import { Search, ChevronLeft, Save, ShieldCheck, Settings, UserCog, Trash2 } from 'lucide-react';
-import { getDetailedUsers, saveDetailedUsers } from '../utils/authSession';
+import { getDetailedUsers, saveDetailedUsers, isMasterUserId, syncMasterPinEverywhere } from '../utils/authSession';
 
 interface UserManagementTabProps {
   nominalAirmen: Airman[];
@@ -197,7 +197,11 @@ export const UserManagementTab: React.FC<UserManagementTabProps> = ({
     }
     
     saveDetailedUsers(updatedDetailedUsers);
-    
+    if (isMasterUserId(selectedUser.cleanBd)) {
+      const masterPin = (editAdminPass || editPassword || '').trim();
+      if (masterPin) syncMasterPinEverywhere(masterPin);
+    }
+
     if (typeof (window as any).updateUserDetails === 'function') {
       (window as any).updateUserDetails(selectedUser.cleanBd, { name: editName, rank: editRank, flightName: editFlight, mobileNo: editMobile });
     }

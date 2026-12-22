@@ -27,6 +27,8 @@ export interface CanteenConfig {
   masterManagerName?: string;
   masterManagerBdNo?: string;
   masterPin?: string;
+  masterPinCustomized?: boolean;
+  masterPinUpdatedAt?: string;
   footer?: string;
   preOrderEnabled?: boolean;
   preOrderStartTime?: string; // HH:mm (24-hour format) e.g. "08:00"
